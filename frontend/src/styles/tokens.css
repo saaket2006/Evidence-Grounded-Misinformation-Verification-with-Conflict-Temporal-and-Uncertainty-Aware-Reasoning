@@ -1,0 +1,90 @@
+/* Design Tokens — Evidence-Grounded Misinformation Verification System
+   Direction: Archival Paper & Ink Precision Instrument
+   All colors, fonts, radii, spacing (4px grid), and motion live here. */
+
+:root {
+  /* Neutral Surface & Text Ramp (Warm Graphite / Archival Paper) */
+  --bg-canvas: #f7f6f2;
+  --bg-surface: #ffffff;
+  --bg-surface-subtle: #f1efe9;
+  --bg-surface-muted: #ebe8e0;
+  --bg-sidebar: #fcfbf8;
+
+  --text-primary: #18181b;
+  --text-secondary: #4b4b53;
+  --text-muted: #6e6e77;
+  --text-inverse: #ffffff;
+
+  /* Hairline Borders */
+  --border-subtle: rgba(24, 24, 27, 0.08);
+  --border-default: rgba(24, 24, 27, 0.14);
+  --border-strong: rgba(24, 24, 27, 0.24);
+
+  /* Quiet Cobalt Accent */
+  --accent-primary: #1d4ed8;
+  --accent-primary-hover: #1e40af;
+  --accent-soft: #eff6ff;
+  --accent-border: rgba(29, 78, 216, 0.28);
+
+  /* Semantic Verdict & Evidence Stance Tokens (paired with icons & text) */
+  --status-supported-fg: #065f46;
+  --status-supported-bg: #ecfdf5;
+  --status-supported-border: #6ee7b7;
+
+  --status-contradicted-fg: #991b1b;
+  --status-contradicted-bg: #fef2f2;
+  --status-contradicted-border: #fca5a5;
+
+  --status-insufficient-fg: #92400e;
+  --status-insufficient-bg: #fffbeb;
+  --status-insufficient-border: #fcd34d;
+
+  --status-neutral-fg: #3f3f46;
+  --status-neutral-bg: #f4f4f5;
+  --status-neutral-border: #d4d4d8;
+
+  --status-error-fg: #991b1b;
+  --status-error-bg: #fef2f2;
+  --status-error-border: #f87171;
+
+  /* Typography */
+  --font-sans: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-lg: 1.125rem;     /* 18px */
+  --text-xl: 1.375rem;     /* 22px */
+  --text-2xl: 1.75rem;     /* 28px */
+
+  /* Spacing Scale (4px grid) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Radii (Nested scale) */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 14px;
+
+  /* Elevation (Neutral, quiet) */
+  --shadow-xs: 0 1px 2px rgba(24, 24, 27, 0.04);
+  --shadow-sm: 0 1px 3px rgba(24, 24, 27, 0.06), 0 1px 2px rgba(24, 24, 27, 0.04);
+
+  /* Layout */
+  --sidebar-width: 256px;
+  --content-max-width: 1200px;
+
+  /* Motion */
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 140ms;
+  --duration-base: 240ms;
+}
