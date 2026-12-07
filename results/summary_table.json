@@ -7,41 +7,41 @@
     "MRR": 0.0,
     "ECE": 0.3333,
     "Brier (MC)": 1.3333,
-    "Coverage": 0.0,
-    "Selective Acc": 0.0
+    "Coverage": 1.0,
+    "Selective Acc": 0.3333
   },
   {
     "Experiment": "Experiment B: Evidence-Aware (Retrieval + NLI)",
-    "Accuracy": 0.4333,
-    "Macro-F1": 0.3341,
+    "Accuracy": 0.4167,
+    "Macro-F1": 0.3231,
     "Recall@5": 0.225,
     "MRR": 0.225,
-    "ECE": 0.3514,
-    "Brier (MC)": 1.2377,
+    "ECE": 0.4155,
+    "Brier (MC)": 1.1807,
     "Coverage": 1.0,
-    "Selective Acc": 0.4333
+    "Selective Acc": 0.4167
   },
   {
     "Experiment": "Experiment C: Conflict- & Temporal-Aware",
-    "Accuracy": 0.4333,
-    "Macro-F1": 0.3341,
+    "Accuracy": 0.4167,
+    "Macro-F1": 0.324,
     "Recall@5": 0.225,
     "MRR": 0.225,
-    "ECE": 0.356,
-    "Brier (MC)": 1.2544,
+    "ECE": 0.4036,
+    "Brier (MC)": 1.1504,
     "Coverage": 1.0,
-    "Selective Acc": 0.4333
+    "Selective Acc": 0.4167
   },
   {
     "Experiment": "Experiment D: Full Proposed System (with Uncertainty & Abstention)",
-    "Accuracy": 0.3667,
-    "Macro-F1": 0.278,
+    "Accuracy": 0.4333,
+    "Macro-F1": 0.3841,
     "Recall@5": 0.225,
     "MRR": 0.225,
-    "ECE": 0.3481,
-    "Brier (MC)": 1.2544,
-    "Coverage": 0.1333,
-    "Selective Acc": 0.5
+    "ECE": 0.2675,
+    "Brier (MC)": 1.1504,
+    "Coverage": 0.2667,
+    "Selective Acc": 0.625
   },
   {
     "Experiment": "Experiment E: Full System + LLM Reasoning Advisor [NOT EVALUATED - No API Key]",

@@ -18,7 +18,7 @@ Prior to this audit, several critical flaws existed in the repository:
 4. **BM25 Normalization Distortion:** BM25 normalized hits by dividing by `max(scores)`, giving irrelevant single-word incidental hits an artificial 1.0 retrieval score.
 5. **Temporal Reasoning Flaw:** Historical claims describing events in the past were incorrectly penalized when evidence came from newer modern Wikipedia articles.
 
-All identified defects have been systematically corrected, verified with 48 passing unit and integration tests, and benchmarked on 60 authentic held-out claims from the official FEVER development release grounded in authentic Wikipedia evidence.
+All identified defects have been systematically corrected, verified with 89 passing unit and integration tests, and benchmarked on 60 authentic held-out claims from the official FEVER development release grounded in authentic Wikipedia evidence.
 
 ---
 
@@ -26,11 +26,11 @@ All identified defects have been systematically corrected, verified with 48 pass
 
 | Pipeline Component | Source Module | Primary Class / Method | Configuration Key | Unit / Integration Test | Evaluation Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Claim Decomposition** | `src/decomposition/decomposer.py` | `ClaimDecomposer.decompose()` | `claim_processing.enable_decomposition`, `min_tokens_for_split` | `tests/test_claim_processing.py` | Implemented & Tested |
+| **Claim Decomposition** | `src/claim_processing/decomposer.py` | `RuleBasedClaimDecomposer.decompose()` | `claim_processing.enable_decomposition`, `min_tokens_for_split` | `tests/test_claim_processing.py` | Implemented & Tested |
 | **Lexical Retrieval** | `src/retrieval/bm25.py` | `BM25Retriever.search()` | `retrieval.bm25_index_path` | `tests/test_retrieval.py` | Implemented, Tested, & Benchmarked |
 | **Dense Semantic Retrieval** | `src/retrieval/dense.py` | `DenseRetriever.search()` | `retrieval.dense_model_name`, `retrieval.dense_index_path` | `tests/test_retrieval.py` | Implemented, Tested, & Benchmarked |
 | **Hybrid Fusion** | `src/retrieval/hybrid.py` | `HybridRetriever.search()` | `retrieval.hybrid_weight_bm25`, `retrieval.hybrid_weight_dense` | `tests/test_retrieval.py` | Implemented, Tested, & Benchmarked |
-| **Cross-Encoder Reranking**| `src/reranking/reranker.py` | `CrossEncoderReranker.rerank()` | `reranking.enabled`, `reranking.top_k` | `tests/test_retrieval.py` | Implemented, Tested, & Benchmarked |
+| **Cross-Encoder Reranking**| `src/reranking/cross_encoder.py` | `CrossEncoderReranker.rerank()` | `reranking.enabled`, `reranking.top_k` | `tests/test_retrieval.py` | Implemented, Tested, & Benchmarked |
 | **Claim-Evidence NLI** | `src/nli/classifier.py` | `NLIClassifier.evaluate_passages()` | `nli.model_name`, `nli.batch_size` | `tests/test_nli.py` | Implemented, Tested, & Benchmarked |
 | **Temporal Analysis** | `src/temporal/analyzer.py` | `TemporalAnalyzer.analyze()` | `temporal.enabled`, `outdated_penalty` | `tests/test_temporal.py` | Implemented, Tested, & Benchmarked |
 | **Conflict Detection** | `src/conflict/detector.py` | `ConflictDetector.analyze()` | `conflict.enabled`, `balance_threshold` | `tests/test_conflict.py` | Implemented, Tested, & Benchmarked |
@@ -45,7 +45,7 @@ All identified defects have been systematically corrected, verified with 48 pass
 ## 3. Detailed Stage Audits
 
 ### 3.1 Claim Decomposition
-- **Module:** `src/decomposition/decomposer.py`
+- **Module:** `src/claim_processing/decomposer.py`
 - **Schema:** Input `str` (Claim) -> Output `List[SubClaim]`
 - **Implementation:** Rule-based syntactic proposition splitting using coordinating conjunctions (`and`, `while`, `but`), semicolons, and relative clauses. Guarded by token-length threshold (`min_tokens_for_split: 8`).
 - **Audit Findings:** Operates correctly as a deterministic proposition splitter. Handles edge cases (empty strings, short simple claims) by returning a single atomic proposition. Verified by unit tests.
@@ -69,7 +69,7 @@ All identified defects have been systematically corrected, verified with 48 pass
 - **Audit Findings:** Verified. Handles empty candidates gracefully and rescales combined scores consistently.
 
 ### 3.5 Cross-Encoder Reranking
-- **Module:** `src/reranking/reranker.py`
+- **Module:** `src/reranking/cross_encoder.py`
 - **Schema:** Input `query: str, candidates: List[EvidencePassage], top_k: int` -> Output `List[EvidencePassage]`
 - **Implementation:** `cross-encoder/ms-marco-MiniLM-L-6-v2` scoring claim-passage joint tokens via sequence classification logits mapped through sigmoid to $[0, 1]$.
 - **Audit Findings:** Operates correctly, filters irrelevant candidate passages, and updates `relevance_score` on evidence passages.

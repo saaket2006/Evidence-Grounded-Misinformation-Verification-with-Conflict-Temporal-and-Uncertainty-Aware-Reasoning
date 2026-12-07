@@ -118,9 +118,10 @@ class MisinformationVerifier:
 
         # 6. Conflict
         conf_cfg = self.config.get("conflict", {})
+        thresh_cfg = self.config.get("thresholds", {})
         self.use_conflict = conf_cfg.get("enabled", True)
         self.conflict_detector = ConflictDetector(
-            balance_threshold=conf_cfg.get("balance_threshold", 0.3)
+            balance_threshold=conf_cfg.get("balance_threshold", thresh_cfg.get("contradiction_ratio", 0.3))
         )
 
         # 7. Aggregator
@@ -142,13 +143,12 @@ class MisinformationVerifier:
         )
 
         # 9. Decider & Abstention
-        thresh_cfg = self.config.get("thresholds", {})
         self.decider = VerificationDecider(
-            support_threshold=thresh_cfg.get("support_threshold", 0.55),
-            contradict_threshold=thresh_cfg.get("contradict_threshold", 0.55),
-            max_uncertainty_threshold=thresh_cfg.get("max_uncertainty_threshold", 0.60),
+            support_threshold=thresh_cfg.get("support_threshold", thresh_cfg.get("confidence", 0.55)),
+            contradict_threshold=thresh_cfg.get("contradict_threshold", thresh_cfg.get("confidence", 0.55)),
+            max_uncertainty_threshold=thresh_cfg.get("max_uncertainty_threshold", thresh_cfg.get("abstention_uncertainty", 0.60)),
             min_relevance_score=thresh_cfg.get("min_relevance_score", 0.10),
-            enable_abstention=self.config.get("experiments", {}).get("use_abstention", True),
+            enable_abstention=self.config.get("experiments", {}).get("use_abstention", self.use_uncertainty),
         )
 
         # 10. Reasoning engine advisor
@@ -215,10 +215,27 @@ class MisinformationVerifier:
         aggregation = self.aggregator.aggregate(passages)
 
         # Stage 7: Uncertainty Estimation
-        log_stage("UNCERTAINTY", "Computing multi-signal calibrated uncertainty")
-        uncertainty_profile = self.uncertainty_estimator.estimate(
-            aggregation, conflict_report, temporal_report, passages
-        )
+        if getattr(self, "use_uncertainty", True):
+            log_stage("UNCERTAINTY", "Computing multi-signal calibrated uncertainty")
+            uncertainty_profile = self.uncertainty_estimator.estimate(
+                aggregation, conflict_report, temporal_report, passages
+            )
+        else:
+            from src.uncertainty.estimator import UncertaintyProfile
+            raw_conf = (
+                round(float(max(aggregation.support_prob, aggregation.contradict_prob, aggregation.neutral_prob)), 4)
+                if aggregation.effective_mass > 0
+                else 0.0
+            )
+            uncertainty_profile = UncertaintyProfile(
+                total_uncertainty=0.0,
+                calibrated_confidence=raw_conf,
+                entropy_uncertainty=0.0,
+                conflict_uncertainty=0.0,
+                retrieval_deficit_uncertainty=0.0,
+                temporal_uncertainty=0.0,
+                component_weights={},
+            )
 
         # Stage 8: Verdict Decision & Abstention
         log_stage("VERDICT", "Evaluating verification thresholds and abstention criteria")
@@ -354,7 +371,19 @@ class MisinformationVerifier:
             reasoning = "Compound claim has INSUFFICIENT_EVIDENCE because one or more subclaims could not be definitively verified."
 
         avg_confidence = round(sum(confidences) / len(confidences), 4) if confidences else 0.5
-        avg_uncertainty = round(1.0 - avg_confidence, 4)
+        uncertainties = [res["uncertainty"] for res in subclaim_results]
+        avg_uncertainty = round(sum(uncertainties) / len(uncertainties), 4) if uncertainties else 0.5
+
+        n_sub = len(subclaim_results)
+        agg_list = [r["aggregation"] for r in subclaim_results]
+        sup_avg = round(sum(a.support_prob for a in agg_list) / n_sub, 4)
+        con_avg = round(sum(a.contradict_prob for a in agg_list) / n_sub, 4)
+        neu_avg = round(sum(a.neutral_prob for a in agg_list) / n_sub, 4)
+        dom_map = {"SUPPORT": sup_avg, "CONTRADICT": con_avg, "NEUTRAL": neu_avg}
+
+        conf_list = [r["conflict_report"] for r in subclaim_results]
+        temp_list = [r["temporal_report"] for r in subclaim_results]
+        unc_list = [r["uncertainty_profile"] for r in subclaim_results]
 
         return VerificationResult(
             claim=claim,
@@ -366,7 +395,47 @@ class MisinformationVerifier:
             evidence=unique_evidence,
             reasoning=reasoning,
             metadata={
+                "aggregation": {
+                    "support_prob": sup_avg,
+                    "contradict_prob": con_avg,
+                    "neutral_prob": neu_avg,
+                    "effective_mass": round(sum(a.effective_mass for a in agg_list), 4),
+                    "num_supporting": sum(a.num_supporting for a in agg_list),
+                    "num_contradicting": sum(a.num_contradicting for a in agg_list),
+                    "num_neutral": sum(a.num_neutral for a in agg_list),
+                    "num_documents": len({p.doc_id or p.id.split("#")[0] for p in unique_evidence}),
+                    "dominant_label": max(dom_map, key=dom_map.get),
+                },
+                "conflict_report": {
+                    "conflict_detected": any_conflict,
+                    "conflict_score": max((c.conflict_score for c in conf_list), default=0.0),
+                    "support_mass": round(sum(c.support_mass for c in conf_list), 4),
+                    "contradict_mass": round(sum(c.contradict_mass for c in conf_list), 4),
+                },
+                "temporal_report": {
+                    "has_temporal_mismatch": any(t.has_temporal_mismatch for t in temp_list),
+                    "temporal_uncertainty_penalty": max((t.temporal_uncertainty_penalty for t in temp_list), default=0.0),
+                    "notes": "; ".join(dict.fromkeys(t.notes for t in temp_list if t.notes)),
+                },
+                "uncertainty_profile": {
+                    "total_uncertainty": avg_uncertainty,
+                    "calibrated_confidence": avg_confidence,
+                    "entropy_uncertainty": round(sum(u.entropy_uncertainty for u in unc_list) / n_sub, 4),
+                    "conflict_uncertainty": round(sum(u.conflict_uncertainty for u in unc_list) / n_sub, 4),
+                    "retrieval_deficit_uncertainty": round(sum(u.retrieval_deficit_uncertainty for u in unc_list) / n_sub, 4),
+                    "temporal_uncertainty": round(sum(u.temporal_uncertainty for u in unc_list) / n_sub, 4),
+                },
                 "subclaim_count": len(subclaims),
                 "subclaim_verdicts": [v.value for v in verdicts],
+                "subclaim_results": [
+                    {
+                        "claim": r["claim"],
+                        "verdict": r["verdict"].value,
+                        "confidence": r["confidence"],
+                        "uncertainty": r["uncertainty"],
+                        "conflict_detected": r["conflict_detected"],
+                    }
+                    for r in subclaim_results
+                ],
             },
         )

@@ -1,46 +1,46 @@
 [
   {
     "Experiment": "Experiment A: Baseline Direct Classifier",
-    "Accuracy": 0.2222,
-    "Macro-F1": 0.1212,
+    "Accuracy": 0.3333,
+    "Macro-F1": 0.1667,
     "Recall@5": 0.0,
     "MRR": 0.0,
-    "ECE": 0.2222,
+    "ECE": 0.3333,
     "Brier (MC)": 1.5556,
-    "Coverage": 0.0,
-    "Selective Acc": 0.0
+    "Coverage": 1.0,
+    "Selective Acc": 0.3333
   },
   {
     "Experiment": "Experiment B: Evidence-Aware (Retrieval + NLI)",
     "Accuracy": 0.7778,
-    "Macro-F1": 0.5833,
+    "Macro-F1": 0.582,
     "Recall@5": 1.0,
     "MRR": 1.0,
-    "ECE": 0.0426,
-    "Brier (MC)": 0.5995,
+    "ECE": 0.1661,
+    "Brier (MC)": 0.3346,
     "Coverage": 1.0,
     "Selective Acc": 0.7778
   },
   {
     "Experiment": "Experiment C: Conflict- & Temporal-Aware",
     "Accuracy": 0.6667,
-    "Macro-F1": 0.4868,
+    "Macro-F1": 0.4889,
     "Recall@5": 1.0,
     "MRR": 1.0,
-    "ECE": 0.158,
-    "Brier (MC)": 0.7115,
+    "ECE": 0.2112,
+    "Brier (MC)": 0.2935,
     "Coverage": 1.0,
     "Selective Acc": 0.6667
   },
   {
     "Experiment": "Experiment D: Full Proposed System (with Uncertainty & Abstention)",
-    "Accuracy": 0.6667,
-    "Macro-F1": 0.6794,
+    "Accuracy": 0.8889,
+    "Macro-F1": 0.8667,
     "Recall@5": 1.0,
     "MRR": 1.0,
-    "ECE": 0.3909,
-    "Brier (MC)": 0.7115,
-    "Coverage": 0.4444,
+    "ECE": 0.2961,
+    "Brier (MC)": 0.2935,
+    "Coverage": 0.6667,
     "Selective Acc": 1.0
   },
   {

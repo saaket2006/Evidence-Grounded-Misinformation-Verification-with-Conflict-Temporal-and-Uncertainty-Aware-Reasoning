@@ -20,6 +20,7 @@ from src.evaluation.metrics import (
     compute_calibration_metrics,
     compute_retrieval_metrics,
     compute_verification_metrics,
+    extract_document_ids,
 )
 from src.pipeline.verifier import MisinformationVerifier
 from src.utils.config import load_config
@@ -172,7 +173,7 @@ def run_experiment(
         if "LLM_STRUCTURED_RESPONSE" in advice_flags or "LLM_RAW_TEXT_RESPONSE" in advice_flags:
             llm_actually_executed_count += 1
 
-        ret_ev = [p.id for p in res.evidence]
+        ret_ev = extract_document_ids(res.evidence)
         gold_ids.append(gold_ev)
         retrieved_ids.append(ret_ev)
 

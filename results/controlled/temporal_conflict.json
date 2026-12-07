@@ -6,8 +6,8 @@
   "llm_calls_succeeded": 0,
   "verification_metrics": {
     "accuracy": 0.6667,
-    "macro_f1": 0.4868,
-    "macro_precision": 0.4333,
+    "macro_f1": 0.4889,
+    "macro_precision": 0.4444,
     "macro_recall": 0.5556,
     "confusion_matrix": [
       [
@@ -21,8 +21,8 @@
         0
       ],
       [
-        2,
-        0,
+        1,
+        1,
         0
       ]
     ],
@@ -33,15 +33,15 @@
     ],
     "per_class": {
       "SUPPORTED": {
-        "precision": 0.5,
+        "precision": 0.6667,
         "recall": 0.6667,
-        "f1": 0.5714,
+        "f1": 0.6667,
         "support": 3
       },
       "CONTRADICTED": {
-        "precision": 0.8,
+        "precision": 0.6667,
         "recall": 1.0,
-        "f1": 0.8889,
+        "f1": 0.8,
         "support": 4
       },
       "INSUFFICIENT_EVIDENCE": {
@@ -59,10 +59,10 @@
     "mrr": 1.0
   },
   "calibration_metrics": {
-    "ece": 0.158,
-    "brier_score": 0.7115,
-    "multiclass_brier": 0.7115,
-    "normalized_brier": 0.3557
+    "ece": 0.2112,
+    "brier_score": 0.2935,
+    "multiclass_brier": 0.2935,
+    "normalized_brier": 0.1468
   },
   "abstention_metrics": {
     "coverage": 1.0,
@@ -80,8 +80,8 @@
       "true_label": "SUPPORTED",
       "pred_label": "CONTRADICTED",
       "correct": false,
-      "confidence": 0.9684,
-      "uncertainty": 0.0316,
+      "confidence": 0.8549,
+      "uncertainty": 0.0,
       "conflict_detected": false,
       "reasoning": "Compound claim is CONTRADICTED because at least one constitutive subclaim was refuted by evidence."
     },
@@ -91,10 +91,10 @@
       "true_label": "CONTRADICTED",
       "pred_label": "CONTRADICTED",
       "correct": true,
-      "confidence": 0.8007,
-      "uncertainty": 0.1993,
+      "confidence": 0.6592,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'The Eiffel Tower is located in Berlin, Germany.'\n- Evaluated 5 external evidence passage(s) across 4 source(s).\n- Aggregate Evidence Signal: 6.6% Support, 13.2% Contradict, 80.2% Neutral.\n- Final Grounded Verdict: CONTRADICTED."
+      "reasoning": "Claim verification analysis for: 'The Eiffel Tower is located in Berlin, Germany.'\n- Evaluated 5 external evidence passage(s) across 4 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 65.9% Contradict, 34.1% Neutral.\n- Final Grounded Verdict: CONTRADICTED."
     },
     {
       "id": "ctrl_claim_12",
@@ -102,10 +102,10 @@
       "true_label": "SUPPORTED",
       "pred_label": "SUPPORTED",
       "correct": true,
-      "confidence": 0.8691,
-      "uncertainty": 0.1309,
+      "confidence": 0.9949,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'The James Webb Space Telescope was launched in December 2021 on an Ariane 5 rocket.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Chronology Note: Timeline gap: evidence refers to [2024], while claim specifies 2021.; Timeline gap: evidence refers to [2023], while claim specifies 2021.; Timeline gap: evidence refers to [1880, 2023], while claim specifies 2021.\n- Aggregate Evidence Signal: 95.0% Support, 2.0% Contradict, 3.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
+      "reasoning": "Claim verification analysis for: 'The James Webb Space Telescope was launched in December 2021 on an Ariane 5 rocket.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Chronology Note: Timeline gap: evidence refers to [2024], while claim specifies 2021.; Timeline gap: evidence refers to [2023], while claim specifies 2021.\n- Aggregate Evidence Signal: 99.5% Support, 0.2% Contradict, 0.3% Neutral.\n- Final Grounded Verdict: SUPPORTED."
     },
     {
       "id": "ctrl_claim_13",
@@ -113,8 +113,8 @@
       "true_label": "SUPPORTED",
       "pred_label": "SUPPORTED",
       "correct": true,
-      "confidence": 0.9305,
-      "uncertainty": 0.0695,
+      "confidence": 0.8889,
+      "uncertainty": 0.0,
       "conflict_detected": false,
       "reasoning": "Compound claim is SUPPORTED because all constituent propositions are verified by evidence."
     },
@@ -124,21 +124,21 @@
       "true_label": "CONTRADICTED",
       "pred_label": "CONTRADICTED",
       "correct": true,
-      "confidence": 0.7442,
-      "uncertainty": 0.2558,
+      "confidence": 0.9997,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'The Martian rover Perseverance landed in Gusev Crater.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 10.0% Support, 20.0% Contradict, 70.0% Neutral.\n- Final Grounded Verdict: CONTRADICTED."
+      "reasoning": "Claim verification analysis for: 'The Martian rover Perseverance landed in Gusev Crater.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 100.0% Contradict, 0.0% Neutral.\n- Final Grounded Verdict: CONTRADICTED."
     },
     {
       "id": "ctrl_claim_15",
       "claim": "NovaTech enterprise platform generated $10 million in undisputed 2024 earnings.",
       "true_label": "INSUFFICIENT_EVIDENCE",
-      "pred_label": "SUPPORTED",
+      "pred_label": "CONTRADICTED",
       "correct": false,
-      "confidence": 0.3643,
-      "uncertainty": 0.6357,
+      "confidence": 0.4995,
+      "uncertainty": 0.0,
       "conflict_detected": true,
-      "reasoning": "Claim verification analysis for: 'NovaTech enterprise platform generated $10 million in undisputed 2024 earnings.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Conflict Warning: Detected opposing evidence pools (conflict score: 0.98). 1 passage(s) support while 1 passage(s) contradict.\n- Chronology Note: Timeline gap: evidence refers to [2021], while claim specifies 2024.; Timeline gap: evidence refers to [2019], while claim specifies 2024.\n- Aggregate Evidence Signal: 50.8% Support, 47.5% Contradict, 1.7% Neutral.\n- Final Grounded Verdict: SUPPORTED."
+      "reasoning": "Claim verification analysis for: 'NovaTech enterprise platform generated $10 million in undisputed 2024 earnings.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Conflict Warning: Detected opposing evidence pools (conflict score: 1.00). 1 passage(s) support while 1 passage(s) contradict.\n- Chronology Note: Timeline gap: evidence refers to [2019], while claim specifies 2024.\n- Aggregate Evidence Signal: 49.8% Support, 50.0% Contradict, 0.2% Neutral.\n- Final Grounded Verdict: CONTRADICTED."
     },
     {
       "id": "ctrl_claim_16",
@@ -146,10 +146,10 @@
       "true_label": "CONTRADICTED",
       "pred_label": "CONTRADICTED",
       "correct": true,
-      "confidence": 0.6683,
-      "uncertainty": 0.3317,
+      "confidence": 0.6777,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'Acme Corporation continues to dominate as the number one drone delivery firm in 2024.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Chronology Note: Timeline gap: evidence refers to [2019], while claim specifies 2024.\n- Aggregate Evidence Signal: 6.6% Support, 52.1% Contradict, 41.3% Neutral.\n- Final Grounded Verdict: CONTRADICTED."
+      "reasoning": "Claim verification analysis for: 'Acme Corporation continues to dominate as the number one drone delivery firm in 2024.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Chronology Note: Timeline gap: evidence refers to [2019], while claim specifies 2024.\n- Aggregate Evidence Signal: 4.3% Support, 67.8% Contradict, 27.9% Neutral.\n- Final Grounded Verdict: CONTRADICTED."
     },
     {
       "id": "ctrl_claim_17",
@@ -157,10 +157,10 @@
       "true_label": "CONTRADICTED",
       "pred_label": "CONTRADICTED",
       "correct": true,
-      "confidence": 0.9013,
-      "uncertainty": 0.0987,
+      "confidence": 0.9995,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'Alan Turing made no contribution to World War II cryptanalysis.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 2.0% Support, 95.0% Contradict, 3.0% Neutral.\n- Final Grounded Verdict: CONTRADICTED."
+      "reasoning": "Claim verification analysis for: 'Alan Turing made no contribution to World War II cryptanalysis.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 100.0% Contradict, 0.1% Neutral.\n- Final Grounded Verdict: CONTRADICTED."
     },
     {
       "id": "ctrl_claim_18",
@@ -169,7 +169,7 @@
       "pred_label": "SUPPORTED",
       "correct": false,
       "confidence": 0.0,
-      "uncertainty": 1.0,
+      "uncertainty": 0.0,
       "conflict_detected": false,
       "reasoning": "Claim verification analysis for: 'A secret ancient underwater civilization generated electricity on Mars in 1000 BC.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
     }

@@ -7,6 +7,23 @@ from sklearn.metrics import accuracy_score, confusion_matrix as sklearn_confusio
 CANONICAL_LABELS = ["SUPPORTED", "CONTRADICTED", "INSUFFICIENT_EVIDENCE"]
 
 
+def extract_document_ids(passages: List[Any]) -> List[str]:
+    """Extract unique parent document IDs from segmented or unsegmented passages in rank order."""
+    seen = set()
+    doc_ids: List[str] = []
+    for p in passages:
+        if hasattr(p, "doc_id"):
+            doc_id = p.doc_id or str(p.id).split("#")[0]
+        elif isinstance(p, dict):
+            doc_id = p.get("doc_id") or str(p.get("id", "")).split("#")[0]
+        else:
+            doc_id = str(p).split("#")[0]
+        if doc_id and doc_id not in seen:
+            seen.add(doc_id)
+            doc_ids.append(doc_id)
+    return doc_ids
+
+
 def compute_verification_metrics(
     y_true: List[str],
     y_pred: List[str],

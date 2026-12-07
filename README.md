@@ -99,7 +99,7 @@ The benchmark includes gold claims across diverse categories:
 
 Corpus and splits are stored in `data/processed/`:
 - `corpus.jsonl`: Indexed reference passages with titles and publication dates.
-- `train.jsonl`, `dev.jsonl`, `test.jsonl`: Reproducible claim splits.
+- `dev.jsonl`, `test.jsonl`: Reproducible claim splits (`dataset_info.json` records provenance and coverage).
 
 ---
 
@@ -189,10 +189,10 @@ Evaluated on 60 held-out balanced claims from the official FEVER development rel
 
 | Experiment | Accuracy | Macro-F1 | Recall@5 | MRR | ECE | Brier (MC) | Coverage | Selective Acc |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **A: Baseline (Claim-Only)** | 0.3333 | 0.1667 | 0.0000 | 0.0000 | 0.3333 | 1.3333 | 0.0000 | 0.0000 |
-| **B: Evidence-Aware (Hybrid + NLI)** | 0.4333 | 0.3341 | 0.2250 | 0.2250 | 0.3514 | 1.2377 | 1.0000 | 0.4333 |
-| **C: Conflict- & Temporal-Aware** | 0.4333 | 0.3341 | 0.2250 | 0.2250 | 0.3560 | 1.2544 | 1.0000 | 0.4333 |
-| **D: Full Proposed System** | 0.3667 | 0.2780 | 0.2250 | 0.2250 | 0.3481 | 1.2544 | 0.1333 | **0.5000** |
+| **A: Baseline (Claim-Only)** | 0.3333 | 0.1667 | 0.0000 | 0.0000 | 0.3333 | 1.3333 | 1.0000 | 0.3333 |
+| **B: Evidence-Aware (Hybrid + NLI)** | 0.4167 | 0.3231 | 0.2250 | 0.2250 | 0.4155 | 1.1807 | 1.0000 | 0.4167 |
+| **C: Conflict- & Temporal-Aware** | 0.4167 | 0.3240 | 0.2250 | 0.2250 | 0.4036 | 1.1504 | 1.0000 | 0.4167 |
+| **D: Full Proposed System** | 0.4333 | 0.3841 | 0.2250 | 0.2250 | 0.2675 | 1.1504 | 0.2667 | **0.6250** |
 | **E: LLM-Assisted [NOT EVALUATED]** | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
 
 *Benchmark Integrity Notes:*
@@ -286,7 +286,7 @@ thresholds:
 
 ## 12. Running Tests
 
-Execute the comprehensive unit and integration test suite (48 tests passing, 0 failures):
+Execute the comprehensive unit and integration test suite (89 tests passing, 0 failures):
 ```bash
 python -m pytest tests/ -v
 ```

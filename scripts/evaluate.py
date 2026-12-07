@@ -12,6 +12,7 @@ from src.evaluation.metrics import (
     compute_calibration_metrics,
     compute_retrieval_metrics,
     compute_verification_metrics,
+    extract_document_ids,
 )
 from src.pipeline.verifier import MisinformationVerifier
 
@@ -29,6 +30,7 @@ def evaluate(config_path: str, dataset_path: str, output_path: str) -> None:
     y_pred = []
     confidences = []
     accuracies = []
+    prob_vectors = []
     gold_ids = []
     retrieved_ids = []
 
@@ -41,13 +43,30 @@ def evaluate(config_path: str, dataset_path: str, output_path: str) -> None:
         y_pred.append(res.verdict.value)
         confidences.append(res.confidence)
         accuracies.append(1 if res.verdict.value == true_label else 0)
-        gold_ids.append(item.get("evidence_ids", []))
-        retrieved_ids.append([p.id for p in res.evidence])
+
+        agg_meta = res.metadata.get("aggregation", {})
+        prob_vectors.append([
+            float(agg_meta.get("support_prob", 0.0)),
+            float(agg_meta.get("contradict_prob", 0.0)),
+            float(agg_meta.get("neutral_prob", 0.0)),
+        ])
+
+        gold_ev = item.get("evidence_sets")
+        if gold_ev is None:
+            raw_ids = item.get("evidence_ids", [])
+            gold_ev = [raw_ids] if raw_ids else []
+        gold_ids.append(gold_ev)
+        retrieved_ids.append(extract_document_ids(res.evidence))
 
     metrics = {
         "verification": compute_verification_metrics(y_true, y_pred),
         "retrieval": compute_retrieval_metrics(gold_ids, retrieved_ids, k=5),
-        "calibration": compute_calibration_metrics(confidences, accuracies),
+        "calibration": compute_calibration_metrics(
+            confidences,
+            accuracies,
+            y_true=y_true,
+            prob_vectors=prob_vectors,
+        ),
         "abstention": compute_abstention_metrics(y_true, y_pred),
     }
 

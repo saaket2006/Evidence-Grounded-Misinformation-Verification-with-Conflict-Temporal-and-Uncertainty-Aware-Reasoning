@@ -26,7 +26,7 @@ The experimental progression isolates each algorithmic contribution:
    $$\text{Macro-F1} = \frac{1}{3} \sum_{c \in \{\text{SUP}, \text{REF}, \text{NEI}\}} F1_c$$
 3. **Multiclass Brier Score:**
    $$\text{BS} = \frac{1}{N} \sum_{i=1}^N \sum_{k=1}^3 (p_{ik} - y_{ik})^2 \in [0, 2]$$
-4. **Expected Calibration Error (ECE):** Top-class confidence binning into 10 equal-width bins $[0, 1]$:
+4. **Expected Calibration Error (ECE):** Top-class confidence binning into 5 equal-width bins $[0, 1]$ (standardized with `src/evaluation/metrics.py` `num_bins=5` for reliable per-bin sample density on $N=60$ and $N=9$):
    $$\text{ECE} = \sum_{m=1}^M \frac{|B_m|}{N} |\text{acc}(B_m) - \text{conf}(B_m)|$$
 5. **Coverage:** Fraction of test instances receiving a non-abstaining decision:
    $$\text{Coverage} = \frac{N_{\text{decided}}}{N_{\text{total}}}$$
@@ -45,10 +45,10 @@ The evaluation set consists of 60 held-out claims sampled from the official FEVE
 
 | Experiment | Accuracy | Macro-F1 | Recall@5 | MRR | ECE | Brier (MC) | Coverage | Selective Acc | Selective Risk |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **A: Baseline (Claim-Only)** | 0.3333 | 0.1667 | 0.0000 | 0.0000 | 0.3333 | 1.3333 | 0.0000 | 0.0000 | 1.0000 |
-| **B: Evidence-Aware (Hybrid + NLI)** | 0.4333 | 0.3341 | 0.2250 | 0.2250 | 0.3514 | 1.2377 | 1.0000 | 0.4333 | 0.5667 |
-| **C: Conflict- & Temporal-Aware** | 0.4333 | 0.3341 | 0.2250 | 0.2250 | 0.3560 | 1.2544 | 1.0000 | 0.4333 | 0.5667 |
-| **D: Full Proposed (+ Abstention)** | 0.3667 | 0.2780 | 0.2250 | 0.2250 | 0.3481 | 1.2544 | 0.1333 | **0.5000** | **0.5000** |
+| **A: Baseline (Claim-Only)** | 0.3333 | 0.1667 | 0.0000 | 0.0000 | 0.3333 | 1.3333 | 1.0000 | 0.3333 | 0.6667 |
+| **B: Evidence-Aware (Hybrid + NLI)** | 0.4167 | 0.3231 | 0.2250 | 0.2250 | 0.4155 | 1.1807 | 1.0000 | 0.4167 | 0.5833 |
+| **C: Conflict- & Temporal-Aware** | 0.4167 | 0.3240 | 0.2250 | 0.2250 | 0.4036 | 1.1504 | 1.0000 | 0.4167 | 0.5833 |
+| **D: Full Proposed (+ Abstention)** | 0.4333 | 0.3841 | 0.2250 | 0.2250 | 0.2675 | 1.1504 | 0.2667 | **0.6250** | **0.3750** |
 | **E: LLM-Assisted [NOT EVALUATED]** | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
 
 *Note on Experiment E:* No external LLM API credentials (`OPENAI_API_KEY`) were provisioned in the execution environment. In accordance with strict scientific integrity standards, Experiment E is explicitly reported with `N/A` values across all metrics and `null` metric blocks, preventing any metric inheritance from Experiment D.
@@ -61,10 +61,10 @@ The controlled suite contains 9 specialized edge-case claims (isolated enterpris
 
 | Experiment | Accuracy | Macro-F1 | Recall@5 | MRR | ECE | Brier (MC) | Coverage | Selective Acc | Selective Risk |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **A: Baseline (Claim-Only)** | 0.2222 | 0.1212 | 0.0000 | 0.0000 | 0.2222 | 1.5556 | 0.0000 | 0.0000 | 1.0000 |
-| **B: Evidence-Aware (Hybrid + NLI)** | 0.7778 | 0.5833 | 1.0000 | 1.0000 | 0.0426 | 0.5995 | 1.0000 | 0.7778 | 0.2222 |
-| **C: Conflict- & Temporal-Aware** | 0.6667 | 0.4868 | 1.0000 | 1.0000 | 0.1580 | 0.7115 | 1.0000 | 0.6667 | 0.3333 |
-| **D: Full Proposed (+ Abstention)** | 0.6667 | 0.6794 | 1.0000 | 1.0000 | 0.3909 | 0.7115 | 0.4444 | **1.0000** | **0.0000** |
+| **A: Baseline (Claim-Only)** | 0.3333 | 0.1667 | 0.0000 | 0.0000 | 0.3333 | 1.5556 | 1.0000 | 0.3333 | 0.6667 |
+| **B: Evidence-Aware (Hybrid + NLI)** | 0.7778 | 0.5820 | 1.0000 | 1.0000 | 0.1661 | 0.3346 | 1.0000 | 0.7778 | 0.2222 |
+| **C: Conflict- & Temporal-Aware** | 0.6667 | 0.4889 | 1.0000 | 1.0000 | 0.2112 | 0.2935 | 1.0000 | 0.6667 | 0.3333 |
+| **D: Full Proposed (+ Abstention)** | 0.8889 | 0.8667 | 1.0000 | 1.0000 | 0.2961 | 0.2935 | 0.6667 | **1.0000** | **0.0000** |
 | **E: LLM-Assisted [NOT EVALUATED]**| N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
 
 ---
@@ -93,5 +93,5 @@ The controlled suite contains 9 specialized edge-case claims (isolated enterpris
 
 ## 5. Distinction Between Functional Tests and Benchmark Evaluations
 
-* **Functional Test Suite (`pytest tests/ -v`, 57 tests):** Comprehensive regression and unit test suite verifying claim decomposition, BM25/dense/hybrid retrieval mechanics, NLI inference, multi-hop conjunctive evidence handling, alternative disjunctive evidence sets, NEI claim handling, temporal chronologies, uncertainty calibration formulas, and Experiment E explicit `N/A` serialization. **Pass rate: 100% (57/57 passed, exit code 0).**
+* **Functional Test Suite (`pytest tests/ -v`, 89 tests):** Comprehensive regression and unit test suite verifying claim decomposition, BM25/dense/hybrid retrieval mechanics, NLI inference, multi-hop conjunctive evidence handling, alternative disjunctive evidence sets, NEI claim handling, temporal chronologies, uncertainty calibration formulas, and Experiment E explicit `N/A` serialization. **Pass rate: 100% (89/89 passed, exit code 0).**
 * **Empirical Benchmark Suite (`scripts/run_experiments.py`):** Real-world experimental verification on 60 authentic held-out claims and 9 controlled edge-case claims measuring statistical performance (Accuracy, Macro-F1, Selective Accuracy, Recall@5, MRR, ECE, Brier Score).

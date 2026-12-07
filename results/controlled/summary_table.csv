@@ -1,6 +1,6 @@
 Experiment,Accuracy,Macro-F1,Recall@5,MRR,ECE,Brier (MC),Coverage,Selective Acc
-Experiment A: Baseline Direct Classifier,0.2222,0.1212,0.0,0.0,0.2222,1.5556,0.0,0.0
-Experiment B: Evidence-Aware (Retrieval + NLI),0.7778,0.5833,1.0,1.0,0.0426,0.5995,1.0,0.7778
-Experiment C: Conflict- & Temporal-Aware,0.6667,0.4868,1.0,1.0,0.158,0.7115,1.0,0.6667
-Experiment D: Full Proposed System (with Uncertainty & Abstention),0.6667,0.6794,1.0,1.0,0.3909,0.7115,0.4444,1.0
+Experiment A: Baseline Direct Classifier,0.3333,0.1667,0.0,0.0,0.3333,1.5556,1.0,0.3333
+Experiment B: Evidence-Aware (Retrieval + NLI),0.7778,0.582,1.0,1.0,0.1661,0.3346,1.0,0.7778
+Experiment C: Conflict- & Temporal-Aware,0.6667,0.4889,1.0,1.0,0.2112,0.2935,1.0,0.6667
+Experiment D: Full Proposed System (with Uncertainty & Abstention),0.8889,0.8667,1.0,1.0,0.2961,0.2935,0.6667,1.0
 Experiment E: Full System + LLM Reasoning Advisor [NOT EVALUATED - No API Key],N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A

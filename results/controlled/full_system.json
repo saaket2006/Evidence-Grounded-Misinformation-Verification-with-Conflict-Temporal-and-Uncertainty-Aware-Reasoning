@@ -5,10 +5,10 @@
   "llm_status": "N/A",
   "llm_calls_succeeded": 0,
   "verification_metrics": {
-    "accuracy": 0.6667,
-    "macro_f1": 0.6794,
-    "macro_precision": 0.8,
-    "macro_recall": 0.7222,
+    "accuracy": 0.8889,
+    "macro_f1": 0.8667,
+    "macro_precision": 0.8889,
+    "macro_recall": 0.8889,
     "confusion_matrix": [
       [
         2,
@@ -17,8 +17,8 @@
       ],
       [
         0,
-        2,
-        2
+        4,
+        0
       ],
       [
         0,
@@ -40,14 +40,14 @@
       },
       "CONTRADICTED": {
         "precision": 1.0,
-        "recall": 0.5,
-        "f1": 0.6667,
+        "recall": 1.0,
+        "f1": 1.0,
         "support": 4
       },
       "INSUFFICIENT_EVIDENCE": {
-        "precision": 0.4,
+        "precision": 0.6667,
         "recall": 1.0,
-        "f1": 0.5714,
+        "f1": 0.8,
         "support": 2
       }
     },
@@ -59,18 +59,18 @@
     "mrr": 1.0
   },
   "calibration_metrics": {
-    "ece": 0.3909,
-    "brier_score": 0.7115,
-    "multiclass_brier": 0.7115,
-    "normalized_brier": 0.3557
+    "ece": 0.2961,
+    "brier_score": 0.2935,
+    "multiclass_brier": 0.2935,
+    "normalized_brier": 0.1468
   },
   "abstention_metrics": {
-    "coverage": 0.4444,
+    "coverage": 0.6667,
     "selective_accuracy": 1.0,
     "selective_risk": 0.0,
-    "overall_accuracy": 0.6667,
-    "covered_count": 4,
-    "abstained_count": 5,
+    "overall_accuracy": 0.8889,
+    "covered_count": 6,
+    "abstained_count": 3,
     "total_count": 9
   },
   "claims_evaluated": [
@@ -80,8 +80,8 @@
       "true_label": "SUPPORTED",
       "pred_label": "INSUFFICIENT_EVIDENCE",
       "correct": false,
-      "confidence": 0.9684,
-      "uncertainty": 0.0316,
+      "confidence": 0.8539,
+      "uncertainty": 0.1461,
       "conflict_detected": false,
       "reasoning": "Compound claim has INSUFFICIENT_EVIDENCE because one or more subclaims could not be definitively verified."
     },
@@ -89,12 +89,12 @@
       "id": "ctrl_claim_11",
       "claim": "The Eiffel Tower is located in Berlin, Germany.",
       "true_label": "CONTRADICTED",
-      "pred_label": "INSUFFICIENT_EVIDENCE",
-      "correct": false,
-      "confidence": 0.8007,
-      "uncertainty": 0.1993,
+      "pred_label": "CONTRADICTED",
+      "correct": true,
+      "confidence": 0.795,
+      "uncertainty": 0.205,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'The Eiffel Tower is located in Berlin, Germany.'\n- Evaluated 5 external evidence passage(s) across 4 source(s).\n- Aggregate Evidence Signal: 6.6% Support, 13.2% Contradict, 80.2% Neutral.\n- Final Grounded Verdict: INSUFFICIENT_EVIDENCE."
+      "reasoning": "Claim verification analysis for: 'The Eiffel Tower is located in Berlin, Germany.'\n- Evaluated 5 external evidence passage(s) across 4 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 65.9% Contradict, 34.1% Neutral.\n- Final Grounded Verdict: CONTRADICTED."
     },
     {
       "id": "ctrl_claim_12",
@@ -102,10 +102,10 @@
       "true_label": "SUPPORTED",
       "pred_label": "SUPPORTED",
       "correct": true,
-      "confidence": 0.8691,
-      "uncertainty": 0.1309,
+      "confidence": 0.9192,
+      "uncertainty": 0.0808,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'The James Webb Space Telescope was launched in December 2021 on an Ariane 5 rocket.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Chronology Note: Timeline gap: evidence refers to [2024], while claim specifies 2021.; Timeline gap: evidence refers to [2023], while claim specifies 2021.; Timeline gap: evidence refers to [1880, 2023], while claim specifies 2021.\n- Aggregate Evidence Signal: 95.0% Support, 2.0% Contradict, 3.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
+      "reasoning": "Claim verification analysis for: 'The James Webb Space Telescope was launched in December 2021 on an Ariane 5 rocket.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Chronology Note: Timeline gap: evidence refers to [2024], while claim specifies 2021.; Timeline gap: evidence refers to [2023], while claim specifies 2021.\n- Aggregate Evidence Signal: 99.5% Support, 0.2% Contradict, 0.3% Neutral.\n- Final Grounded Verdict: SUPPORTED."
     },
     {
       "id": "ctrl_claim_13",
@@ -113,8 +113,8 @@
       "true_label": "SUPPORTED",
       "pred_label": "SUPPORTED",
       "correct": true,
-      "confidence": 0.9305,
-      "uncertainty": 0.0695,
+      "confidence": 0.853,
+      "uncertainty": 0.147,
       "conflict_detected": false,
       "reasoning": "Compound claim is SUPPORTED because all constituent propositions are verified by evidence."
     },
@@ -122,12 +122,12 @@
       "id": "ctrl_claim_14",
       "claim": "The Martian rover Perseverance landed in Gusev Crater.",
       "true_label": "CONTRADICTED",
-      "pred_label": "INSUFFICIENT_EVIDENCE",
-      "correct": false,
-      "confidence": 0.7442,
-      "uncertainty": 0.2558,
+      "pred_label": "CONTRADICTED",
+      "correct": true,
+      "confidence": 0.9987,
+      "uncertainty": 0.0013,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'The Martian rover Perseverance landed in Gusev Crater.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 10.0% Support, 20.0% Contradict, 70.0% Neutral.\n- Final Grounded Verdict: INSUFFICIENT_EVIDENCE."
+      "reasoning": "Claim verification analysis for: 'The Martian rover Perseverance landed in Gusev Crater.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 100.0% Contradict, 0.0% Neutral.\n- Final Grounded Verdict: CONTRADICTED."
     },
     {
       "id": "ctrl_claim_15",
@@ -135,10 +135,10 @@
       "true_label": "INSUFFICIENT_EVIDENCE",
       "pred_label": "INSUFFICIENT_EVIDENCE",
       "correct": true,
-      "confidence": 0.3643,
-      "uncertainty": 0.6357,
+      "confidence": 0.375,
+      "uncertainty": 0.625,
       "conflict_detected": true,
-      "reasoning": "Claim verification analysis for: 'NovaTech enterprise platform generated $10 million in undisputed 2024 earnings.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Conflict Warning: Detected opposing evidence pools (conflict score: 0.98). 1 passage(s) support while 1 passage(s) contradict.\n- Chronology Note: Timeline gap: evidence refers to [2021], while claim specifies 2024.; Timeline gap: evidence refers to [2019], while claim specifies 2024.\n- Aggregate Evidence Signal: 50.8% Support, 47.5% Contradict, 1.7% Neutral.\n- Final Grounded Verdict: INSUFFICIENT_EVIDENCE."
+      "reasoning": "Claim verification analysis for: 'NovaTech enterprise platform generated $10 million in undisputed 2024 earnings.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Conflict Warning: Detected opposing evidence pools (conflict score: 1.00). 1 passage(s) support while 1 passage(s) contradict.\n- Chronology Note: Timeline gap: evidence refers to [2019], while claim specifies 2024.\n- Aggregate Evidence Signal: 49.8% Support, 50.0% Contradict, 0.2% Neutral.\n- Final Grounded Verdict: INSUFFICIENT_EVIDENCE."
     },
     {
       "id": "ctrl_claim_16",
@@ -146,10 +146,10 @@
       "true_label": "CONTRADICTED",
       "pred_label": "CONTRADICTED",
       "correct": true,
-      "confidence": 0.6683,
-      "uncertainty": 0.3317,
+      "confidence": 0.7093,
+      "uncertainty": 0.2907,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'Acme Corporation continues to dominate as the number one drone delivery firm in 2024.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Chronology Note: Timeline gap: evidence refers to [2019], while claim specifies 2024.\n- Aggregate Evidence Signal: 6.6% Support, 52.1% Contradict, 41.3% Neutral.\n- Final Grounded Verdict: CONTRADICTED."
+      "reasoning": "Claim verification analysis for: 'Acme Corporation continues to dominate as the number one drone delivery firm in 2024.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Chronology Note: Timeline gap: evidence refers to [2019], while claim specifies 2024.\n- Aggregate Evidence Signal: 4.3% Support, 67.8% Contradict, 27.9% Neutral.\n- Final Grounded Verdict: CONTRADICTED."
     },
     {
       "id": "ctrl_claim_17",
@@ -157,10 +157,10 @@
       "true_label": "CONTRADICTED",
       "pred_label": "CONTRADICTED",
       "correct": true,
-      "confidence": 0.9013,
-      "uncertainty": 0.0987,
+      "confidence": 0.9197,
+      "uncertainty": 0.0803,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'Alan Turing made no contribution to World War II cryptanalysis.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 2.0% Support, 95.0% Contradict, 3.0% Neutral.\n- Final Grounded Verdict: CONTRADICTED."
+      "reasoning": "Claim verification analysis for: 'Alan Turing made no contribution to World War II cryptanalysis.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 100.0% Contradict, 0.1% Neutral.\n- Final Grounded Verdict: CONTRADICTED."
     },
     {
       "id": "ctrl_claim_18",

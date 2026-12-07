@@ -1,22 +1,22 @@
-# Graph Report - Evidence-Grounded-Misinformation-Verification-with-Conflict-Temporal-and-Uncertainty-Aware-Reasoning  (2026-10-28)
+# Graph Report - Evidence-Grounded-Misinformation-Verification-with-Conflict-Temporal-and-Uncertainty-Aware-Reasoning  (2026-12-07)
 
 ## Corpus Check
-- 98 files · ~98,059 words
+- 99 files · ~98,641 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 925 nodes · 1543 edges · 57 communities (53 shown, 4 thin omitted)
-- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 80 edges (avg confidence: 0.5)
+- 943 nodes · 1596 edges · 57 communities (52 shown, 5 thin omitted)
+- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 81 edges (avg confidence: 0.5)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `09f317e3`
+- Built from commit: `7e698090`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - ConflictReport
-- test_metrics.py
+- test_audit_remediation.py
 - Product Requirements Document (PRD)
 - Core Principles
 - Documentation Architect
@@ -24,7 +24,7 @@
 - TransformerNLIClassifier
 - Core Principles
 - Capabilities
-- bm25.py
+- verifier.py
 - API Design Principles Implementation Playbook
 - Core Principles
 - RuleBasedClaimDecomposer
@@ -32,9 +32,9 @@
 - CrossEncoderReranker
 - Evidence-Grounded Misinformation Verification with Conflict, Temporal, and Uncertainty-Aware Reasoning
 - Non-Functional Requirements Document (NFRD)
-- EvidencePassage
+- schema.py
 - Verdict
-- verifier.py
+- test_controlled_scenarios.py
 - Evidence-Grounded Multimodal Misinformation Verification with Uncertainty-Aware Reasoning
 - 3. Detailed Stage Audits
 - 3. Functional Software Requirements
@@ -58,27 +58,27 @@
 - 3. Dataset Suite A: Authentic FEVER Benchmark (`data/processed/`)
 - misinfo-verification
 - Experimental Validation Report
-- prepare_data.py
+- logging.py
 - Phase One Initial Audit Assessment
 - 2. Identified Limitations and Technical Boundaries
 - BM25Retriever
 - app.py
 - test_reasoning.py
 - test_end_to_end.py
-- .__init__
-- TemporalReport
-- EvidenceSegmenter
-- download_data.py
-- .get_document
-- setup_logger
+- DenseRetriever
+- analyzer.py
+- EvidencePassage
+- MisinformationVerifier
+- .verify_single_proposition
+- VerificationResult
 
 ## God Nodes (most connected - your core abstractions)
-1. `EvidencePassage` - 99 edges
-2. `MisinformationVerifier` - 42 edges
+1. `EvidencePassage` - 103 edges
+2. `MisinformationVerifier` - 47 edges
 3. `ConflictReport` - 40 edges
 4. `AggregationResult` - 38 edges
 5. `TemporalReport` - 31 edges
-6. `Verdict` - 25 edges
+6. `Verdict` - 26 edges
 7. `Product Requirements Document (PRD)` - 24 edges
 8. `TransformerNLIClassifier` - 23 edges
 9. `BM25Retriever` - 23 edges
@@ -99,15 +99,15 @@
 ## Import Cycles
 - None detected.
 
-## Communities (57 total, 4 thin omitted)
+## Communities (57 total, 5 thin omitted)
 
 ### Community 0 - "ConflictReport"
-Cohesion: 0.15
-Nodes (23): AggregationResult, BaseModel, ConflictReport, BaseModel, Decision engine and abstention policy for final verdict assignment., Evaluates evidence aggregations, conflict reports, and uncertainty to decide…, Determine verdict and produce an auditable explanation. Returns: Tuple of…, VerificationDecider (+15 more)
+Cohesion: 0.10
+Nodes (38): AggregationResult, BaseModel, ConflictReport, BaseModel, Decision engine and abstention policy for final verdict assignment., Evaluates evidence aggregations, conflict reports, and uncertainty to decide…, Determine verdict and produce an auditable explanation. Returns: Tuple of…, VerificationDecider (+30 more)
 
-### Community 1 - "test_metrics.py"
-Cohesion: 0.07
-Nodes (49): evaluate(), main(), Run standalone evaluation on a dataset split and export metrics., load_dataset(), main(), Any, Path, Run the full benchmark experimental suite (Experiments A, B, C, D, E). Outputs… (+41 more)
+### Community 1 - "test_audit_remediation.py"
+Cohesion: 0.06
+Nodes (58): evaluate(), main(), Run standalone evaluation on a dataset split and export metrics., load_dataset(), main(), Any, Path, Run the full benchmark experimental suite (Experiments A, B, C, D, E). Outputs… (+50 more)
 
 ### Community 2 - "Product Requirements Document (PRD)"
 Cohesion: 0.05
@@ -137,9 +137,9 @@ Nodes (24): 1. Start with requirements, 2. Prefer simplicity, 3. Evaluate techno
 Cohesion: 0.09
 Nodes (22): Application Security Testing, Behavioral Traits, Capabilities, Cloud Security, Compliance & Governance, DevSecOps & Security Automation, Do not use this skill when, Emerging Security Technologies (+14 more)
 
-### Community 9 - "bm25.py"
-Cohesion: 0.21
-Nodes (10): BaseRetriever, ABC, Base interface for evidence retrieval components., Search the evidence corpus for passages relevant to the query. Args: query: The…, Abstract base class for evidence retrieval engines., Lexical BM25 retrieval engine., Corpus management and document loading., Dense semantic retrieval engine using Sentence Transformers. (+2 more)
+### Community 9 - "verifier.py"
+Cohesion: 0.19
+Nodes (11): End-to-end evidence-grounded misinformation verification pipeline., BaseRetriever, ABC, Base interface for evidence retrieval components., Search the evidence corpus for passages relevant to the query. Args: query: The…, Abstract base class for evidence retrieval engines., Lexical BM25 retrieval engine., Corpus management and document loading. (+3 more)
 
 ### Community 10 - "API Design Principles Implementation Playbook"
 Cohesion: 0.10
@@ -150,8 +150,8 @@ Cohesion: 0.10
 Nodes (19): 10. Testing, 11. SEO, 1. Follow the existing project architecture, 2. Build for correctness first, 3. Component design, 4. State and data fetching, 5. Responsive design, 6. Accessibility (+11 more)
 
 ### Community 12 - "RuleBasedClaimDecomposer"
-Cohesion: 0.16
-Nodes (14): BaseClaimDecomposer, ABC, Claim processing and atomic proposition decomposition., Abstract interface for claim decomposition., Decompose a textual claim into atomic subclaims., Deterministic rule-based claim decomposer. Splits compound propositions on…, RuleBasedClaimDecomposer, Claim processing module. (+6 more)
+Cohesion: 0.18
+Nodes (13): BaseClaimDecomposer, ABC, Claim processing and atomic proposition decomposition., Abstract interface for claim decomposition., Decompose a textual claim into atomic subclaims., Deterministic rule-based claim decomposer. Splits compound propositions on…, RuleBasedClaimDecomposer, Claim processing module. (+5 more)
 
 ### Community 13 - "Functional Requirements Document (FRD)"
 Cohesion: 0.11
@@ -169,17 +169,17 @@ Nodes (20): 10. Audit Documentation Suite, 10. Evaluation Metrics, 11. Configura
 Cohesion: 0.12
 Nodes (16): 10. Maintainability, 11. Research Reproducibility, 12. Ethical and Responsible Behavior, 13. BERT Component Quality Requirements, 13. Research Differentiation Quality Requirements, 1. Purpose, 2. Reliability, 3. Accuracy and Verification Quality (+8 more)
 
-### Community 17 - "EvidencePassage"
-Cohesion: 0.08
-Nodes (36): EvidenceAggregator, Evidence aggregation engine synthesizing multiple evidence passages., Synthesizes passage-level NLI classifications into a coherent claim-level…, Args: temperature: Softmax / power temperature scaling for relevance weighting.…, Synthesize evidence passages into aggregate class probabilities and dominant…, Evidence aggregation module., ConflictDetector, Conflict detection and consensus analysis across evidence passages. (+28 more)
+### Community 17 - "schema.py"
+Cohesion: 0.06
+Nodes (34): Enum, EvidenceAggregator, Evidence aggregation engine synthesizing multiple evidence passages., Synthesizes passage-level NLI classifications into a coherent claim-level…, Args: temperature: Softmax / power temperature scaling for relevance weighting.…, Evidence aggregation module., NLILabel, Structured data models for the verification pipeline. (+26 more)
 
 ### Community 18 - "Verdict"
-Cohesion: 0.12
-Nodes (18): Enum, Verdict, BaseModel, Parse structured response from LLM output., Analyze evidence and current decision state to provide auditable reasoning…, ReasoningAdvice, str, Regression tests for Fix B: Evidence-based verdict and abstention policy… (+10 more)
+Cohesion: 0.13
+Nodes (17): Verdict, BaseModel, Parse structured response from LLM output., Analyze evidence and current decision state to provide auditable reasoning…, ReasoningAdvice, str, Regression tests for Fix B: Evidence-based verdict and abstention policy…, An advisor suggesting a differing verdict cannot override decider's SUPPORTED… (+9 more)
 
-### Community 19 - "verifier.py"
-Cohesion: 0.08
-Nodes (26): main(), CLI entry point to verify a single claim using the verification pipeline., Script to verify and inspect representative end-to-end claims across all…, run_representative_inspections(), Structured data models for the verification pipeline., VerificationResult, MisinformationVerifier, Any (+18 more)
+### Community 19 - "test_controlled_scenarios.py"
+Cohesion: 0.20
+Nodes (9): controlled_verifier(), fixture, Functional tests for controlled synthetic scenarios (temporal evolution,…, NovaTech claim has contradictory press release vs audit report., Acme Corporation dominance superseded by 2024 market shift., Unfounded Martian hallucination should trigger abstention / insufficient…, test_controlled_conflict_detection(), test_controlled_temporal_evolution() (+1 more)
 
 ### Community 20 - "Evidence-Grounded Multimodal Misinformation Verification with Uncertainty-Aware Reasoning"
 Cohesion: 0.15
@@ -206,8 +206,8 @@ Cohesion: 0.20
 Nodes (9): 11. Traceability, 12. Open Design Decisions, 13. Current Research Differentiation Statement, 5. External System Requirements, 6. Security Requirements, 7. Performance Requirements, 9. Research and Evaluation Requirements, Project Title (+1 more)
 
 ### Community 26 - "CorpusManager"
-Cohesion: 0.25
-Nodes (6): CorpusManager, Path, Manages passage loading, lookup, and metadata for the evidence corpus., Load corpus JSONL into memory., corpus_manager(), fixture
+Cohesion: 0.16
+Nodes (9): CorpusManager, Any, Path, Manages passage loading, lookup, and metadata for the evidence corpus., Load corpus JSONL into memory., Retrieve document by ID., Convert a document into a pipeline EvidencePassage object., corpus_manager() (+1 more)
 
 ### Community 27 - "API Design Principles"
 Cohesion: 0.25
@@ -257,9 +257,9 @@ Nodes (12): 1. Executive Summary, 2. Dataset Suite Overview, 3.1 Provenance and 
 Cohesion: 0.15
 Nodes (12): 1.1 Evaluated Ablation Pipeline, 1.2 Mathematical Metric Formulations, 1. Experimental Methodology and Setup, 2. Benchmark Evaluation on Authentic FEVER Test Split ($N=60$), 3. Benchmark Evaluation on Controlled Scenarios ($N=9$), 4.1 Root Cause Analysis of Retrieval Metrics (Recall@5 = 0.2250, MRR = 0.2250), 4.2 Impact of Conflict and Temporal Logic (B vs. C), 4.3 Efficacy of Uncertainty-Aware Abstention (C vs. D) (+4 more)
 
-### Community 44 - "prepare_data.py"
-Cohesion: 0.23
-Nodes (13): decode_fever_title(), fetch_wikipedia_articles(), main(), prepare_controlled_suite(), prepare_fever_benchmark(), Path, Preprocess datasets and construct reproducible benchmark and controlled suites.…, Decode FEVER specific escaped characters in Wikipedia titles. (+5 more)
+### Community 44 - "logging.py"
+Cohesion: 0.11
+Nodes (22): Logger, download_file(), main(), Path, Download FEVER dataset files or create verified benchmark subsets. Supports…, Download a file with fallback handling., decode_fever_title(), fetch_wikipedia_articles() (+14 more)
 
 ### Community 45 - "Phase One Initial Audit Assessment"
 Cohesion: 0.18
@@ -270,63 +270,59 @@ Cohesion: 0.20
 Nodes (9): 1. Executive Summary, 2.1 External LLM Reasoning Layer (Experiment E), 2.2 Syntactic Rule-Based Claim Decomposition, 2.3 Evidence Corpus Scale, 2.4 Temporal Expression Extraction, 2.5 Cross-Encoder Context Window Limit, 2.6 Domain Transfer & Threshold Sensitivity, 2. Identified Limitations and Technical Boundaries (+1 more)
 
 ### Community 47 - "BM25Retriever"
-Cohesion: 0.13
-Nodes (17): SentenceTransformer, Path, BM25Retriever, Lexical retriever based on Okapi BM25., DenseRetriever, Dense retriever using bi-encoder sentence embeddings., Lazy load the sentence transformer model., Encode all documents in the corpus and build dense tensor index. (+9 more)
+Cohesion: 0.22
+Nodes (10): Path, BM25Retriever, Lexical retriever based on Okapi BM25., HybridRetriever, Combines BM25 lexical and Dense semantic retrieval., Execute hybrid search using configured fusion strategy., Unit tests for evidence retrieval (BM25, Dense, Hybrid)., test_bm25_retrieval() (+2 more)
 
 ### Community 48 - "app.py"
 Cohesion: 0.16
 Nodes (15): cache_resource, Regression tests for Fix C: Safe evidence passage HTML escaping and XSS…, Verify that script tags in retrieved evidence passages are escaped into text., Verify that HTML special characters in source, date, and temporal notes are…, Verify that passages with None / missing metadata are handled without crashing., Verify that ordinary, clean evidence passages format with correct structure and…, test_html_special_chars_escaped_in_metadata(), test_missing_optional_fields_handled_safely() (+7 more)
 
 ### Community 49 - "test_reasoning.py"
-Cohesion: 0.16
-Nodes (20): BaseReasoningEngine, get_reasoning_engine(), HeuristicReasoningAdvisor, LLMReasoningAdvisor, ABC, Any, Reasoning engine and pluggable LLM advisor for complex verification cases., Pluggable, decoupled LLM reasoning advisor. Supports OpenAI-compatible REST… (+12 more)
+Cohesion: 0.17
+Nodes (19): BaseReasoningEngine, get_reasoning_engine(), HeuristicReasoningAdvisor, LLMReasoningAdvisor, ABC, Any, Reasoning engine and pluggable LLM advisor for complex verification cases., Pluggable, decoupled LLM reasoning advisor. Supports OpenAI-compatible REST… (+11 more)
 
 ### Community 50 - "test_end_to_end.py"
 Cohesion: 0.25
 Nodes (3): fixture, End-to-end integration tests for the full verification pipeline., verifier()
 
-### Community 51 - ".__init__"
-Cohesion: 0.40
-Nodes (3): Path, Save embeddings and document IDs to disk., Load embeddings and document IDs from disk.
+### Community 51 - "DenseRetriever"
+Cohesion: 0.17
+Nodes (10): SentenceTransformer, DenseRetriever, Path, Dense retriever using bi-encoder sentence embeddings., Lazy load the sentence transformer model., Encode all documents in the corpus and build dense tensor index., Save embeddings and document IDs to disk., Load embeddings and document IDs from disk. (+2 more)
 
-### Community 52 - "TemporalReport"
-Cohesion: 0.13
-Nodes (16): BaseModel, Temporal reasoning and chronological consistency analyzer., TemporalReport, Temporal analysis module., Multi-signal uncertainty and calibrated confidence estimation., Computes multi-source uncertainty and calibrated confidence., Compute normalized Shannon entropy in [0, 1] for 3-class distribution., UncertaintyEstimator (+8 more)
+### Community 53 - "EvidencePassage"
+Cohesion: 0.20
+Nodes (11): Synthesize evidence passages into aggregate class probabilities and dominant…, ConflictDetector, Conflict detection and consensus analysis across evidence passages., Analyzes evidence pool for contradictory and opposing claims., Args: balance_threshold: Minimum ratio of minority-to-majority mass to declare…, Conflict analysis module., EvidencePassage, Unit tests for conflict analysis module. (+3 more)
 
-### Community 53 - "EvidenceSegmenter"
-Cohesion: 0.24
-Nodes (6): EvidenceSegmenter, Segment a batch of evidence passages/documents, preserving ordering and…, Configurable segmenter decomposing long documents into granular evidence units., Args: enabled: If False, passes documents through without segmentation. unit:…, Split text into sentences while protecting abbreviations and special boundaries., Segment a single document passage into bounded passage units.
+### Community 54 - "MisinformationVerifier"
+Cohesion: 0.16
+Nodes (12): main(), CLI entry point to verify a single claim using the verification pipeline., Script to verify and inspect representative end-to-end claims across all…, run_representative_inspections(), MisinformationVerifier, Core evidence-grounded misinformation verification system., When uncertainty.enabled is False, UncertaintyEstimator must be bypassed and…, configs/controlled.yaml threshold keys (confidence, abstention_uncertainty)… (+4 more)
 
-### Community 54 - "download_data.py"
-Cohesion: 0.47
-Nodes (5): download_file(), main(), Path, Download FEVER dataset files or create verified benchmark subsets. Supports…, Download a file with fallback handling.
+### Community 55 - ".verify_single_proposition"
+Cohesion: 0.25
+Nodes (6): Any, Retrieve candidate passages using the active retrieval strategy., Execute verification pipeline on a single atomic claim proposition., Main verification entrypoint for any textual claim., log_stage(), Log a specific stage in the verification pipeline.
 
-### Community 55 - ".get_document"
-Cohesion: 0.40
-Nodes (3): Any, Retrieve document by ID., Convert a document into a pipeline EvidencePassage object.
-
-### Community 56 - "setup_logger"
-Cohesion: 0.67
-Nodes (3): Logger, Configure and return a structured logger., setup_logger()
+### Community 56 - "VerificationResult"
+Cohesion: 0.50
+Nodes (4): BaseModel, VerificationResult, scripts/evaluate.py must use evidence_sets, doc_id extraction, and prob_vectors., test_evaluate_script_uses_evidence_sets_and_multiclass_brier()
 
 ## Knowledge Gaps
 - **352 isolated node(s):** `misinfo-verification`, `graphify`, `Description:`, `Use this skill when`, `Do not use this skill when` (+347 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **4 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **5 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `EvidencePassage` connect `EvidencePassage` to `ConflictReport`, `TransformerNLIClassifier`, `bm25.py`, `RuleBasedClaimDecomposer`, `CrossEncoderReranker`, `BM25Retriever`, `app.py`, `test_reasoning.py`, `Verdict`, `verifier.py`, `TemporalReport`, `EvidenceSegmenter`, `TemporalAnalyzer`, `.get_document`, `.__init__`, `CorpusManager`?**
-  _High betweenness centrality (0.098) - this node is a cross-community bridge._
-- **Why does `MisinformationVerifier` connect `verifier.py` to `ConflictReport`, `test_metrics.py`, `TransformerNLIClassifier`, `RuleBasedClaimDecomposer`, `CrossEncoderReranker`, `BM25Retriever`, `app.py`, `EvidencePassage`, `Verdict`, `test_end_to_end.py`, `TemporalReport`, `EvidenceSegmenter`, `TemporalAnalyzer`, `CorpusManager`?**
-  _High betweenness centrality (0.053) - this node is a cross-community bridge._
-- **Why does `TransformerNLIClassifier` connect `TransformerNLIClassifier` to `EvidencePassage`, `verifier.py`, `BM25Retriever`?**
-  _High betweenness centrality (0.020) - this node is a cross-community bridge._
+- **Why does `EvidencePassage` connect `EvidencePassage` to `ConflictReport`, `test_audit_remediation.py`, `TransformerNLIClassifier`, `verifier.py`, `CrossEncoderReranker`, `BM25Retriever`, `app.py`, `schema.py`, `test_reasoning.py`, `Verdict`, `DenseRetriever`, `analyzer.py`, `MisinformationVerifier`, `.verify_single_proposition`, `VerificationResult`, `.__init__`, `CorpusManager`, `TemporalAnalyzer`?**
+  _High betweenness centrality (0.109) - this node is a cross-community bridge._
+- **Why does `MisinformationVerifier` connect `MisinformationVerifier` to `ConflictReport`, `test_audit_remediation.py`, `TransformerNLIClassifier`, `verifier.py`, `RuleBasedClaimDecomposer`, `CrossEncoderReranker`, `BM25Retriever`, `app.py`, `schema.py`, `Verdict`, `DenseRetriever`, `TemporalAnalyzer`, `EvidencePassage`, `test_controlled_scenarios.py`, `.verify_single_proposition`, `VerificationResult`, `test_end_to_end.py`, `CorpusManager`?**
+  _High betweenness centrality (0.046) - this node is a cross-community bridge._
+- **Why does `TransformerNLIClassifier` connect `TransformerNLIClassifier` to `verifier.py`, `BM25Retriever`, `schema.py`, `EvidencePassage`, `MisinformationVerifier`?**
+  _High betweenness centrality (0.019) - this node is a cross-community bridge._
 - **Are the 23 inferred relationships involving `EvidencePassage` (e.g. with `AggregationResult` and `EvidenceAggregator`) actually correct?**
   _`EvidencePassage` has 23 INFERRED edges - model-reasoned connections that need verification._
-- **Are the 20 inferred relationships involving `MisinformationVerifier` (e.g. with `EvidenceAggregator` and `RuleBasedClaimDecomposer`) actually correct?**
-  _`MisinformationVerifier` has 20 INFERRED edges - model-reasoned connections that need verification._
+- **Are the 21 inferred relationships involving `MisinformationVerifier` (e.g. with `EvidenceAggregator` and `RuleBasedClaimDecomposer`) actually correct?**
+  _`MisinformationVerifier` has 21 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 10 inferred relationships involving `ConflictReport` (e.g. with `EvidencePassage` and `NLILabel`) actually correct?**
   _`ConflictReport` has 10 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 9 inferred relationships involving `AggregationResult` (e.g. with `EvidencePassage` and `NLILabel`) actually correct?**

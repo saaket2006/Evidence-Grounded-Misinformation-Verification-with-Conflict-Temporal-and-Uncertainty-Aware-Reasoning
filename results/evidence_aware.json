@@ -5,24 +5,24 @@
   "llm_status": "N/A",
   "llm_calls_succeeded": 0,
   "verification_metrics": {
-    "accuracy": 0.4333,
-    "macro_f1": 0.3341,
-    "macro_precision": 0.3414,
-    "macro_recall": 0.4333,
+    "accuracy": 0.4167,
+    "macro_f1": 0.3231,
+    "macro_precision": 0.2831,
+    "macro_recall": 0.4167,
     "confusion_matrix": [
       [
-        19,
-        1,
+        17,
+        3,
+        0
+      ],
+      [
+        12,
+        8,
         0
       ],
       [
         13,
         7,
-        0
-      ],
-      [
-        17,
-        3,
         0
       ]
     ],
@@ -33,15 +33,15 @@
     ],
     "per_class": {
       "SUPPORTED": {
-        "precision": 0.3878,
-        "recall": 0.95,
-        "f1": 0.5507,
+        "precision": 0.4048,
+        "recall": 0.85,
+        "f1": 0.5484,
         "support": 20
       },
       "CONTRADICTED": {
-        "precision": 0.6364,
-        "recall": 0.35,
-        "f1": 0.4516,
+        "precision": 0.4444,
+        "recall": 0.4,
+        "f1": 0.4211,
         "support": 20
       },
       "INSUFFICIENT_EVIDENCE": {
@@ -55,20 +55,20 @@
   },
   "retrieval_metrics": {
     "recall@5": 0.225,
-    "precision@5": 0.045,
+    "precision@5": 0.1404,
     "mrr": 0.225
   },
   "calibration_metrics": {
-    "ece": 0.3514,
-    "brier_score": 1.2377,
-    "multiclass_brier": 1.2377,
-    "normalized_brier": 0.6189
+    "ece": 0.4155,
+    "brier_score": 1.1807,
+    "multiclass_brier": 1.1807,
+    "normalized_brier": 0.5903
   },
   "abstention_metrics": {
     "coverage": 1.0,
-    "selective_accuracy": 0.4333,
-    "selective_risk": 0.5667,
-    "overall_accuracy": 0.4333,
+    "selective_accuracy": 0.4167,
+    "selective_risk": 0.5833,
+    "overall_accuracy": 0.4167,
     "covered_count": 60,
     "abstained_count": 0,
     "total_count": 60
@@ -81,9 +81,9 @@
       "pred_label": "SUPPORTED",
       "correct": false,
       "confidence": 0.0,
-      "uncertainty": 1.0,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'A&E is on neither cable nor satellite.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
+      "reasoning": "Claim verification analysis for: 'A&E is on neither cable nor satellite.'\n- Evaluated 5 external evidence passage(s) across 4 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
     },
     {
       "id": "fever_154239",
@@ -91,10 +91,10 @@
       "true_label": "CONTRADICTED",
       "pred_label": "CONTRADICTED",
       "correct": true,
-      "confidence": 0.9252,
-      "uncertainty": 0.0748,
+      "confidence": 0.9998,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'Fist of Legend was released in 1960.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 2.0% Support, 95.0% Contradict, 3.0% Neutral.\n- Final Grounded Verdict: CONTRADICTED."
+      "reasoning": "Claim verification analysis for: 'Fist of Legend was released in 1960.'\n- Evaluated 5 external evidence passage(s) across 3 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 100.0% Contradict, 0.0% Neutral.\n- Final Grounded Verdict: CONTRADICTED."
     },
     {
       "id": "fever_6916",
@@ -103,9 +103,9 @@
       "pred_label": "SUPPORTED",
       "correct": false,
       "confidence": 0.0,
-      "uncertainty": 1.0,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'Underdog features the voice talents of Angelina Jolie.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
+      "reasoning": "Claim verification analysis for: 'Underdog features the voice talents of Angelina Jolie.'\n- Evaluated 5 external evidence passage(s) across 4 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
     },
     {
       "id": "fever_180563",
@@ -114,9 +114,9 @@
       "pred_label": "SUPPORTED",
       "correct": true,
       "confidence": 0.0,
-      "uncertainty": 1.0,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'Swordfish (film) is a film that is about an ex-convict.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
+      "reasoning": "Claim verification analysis for: 'Swordfish (film) is a film that is about an ex-convict.'\n- Evaluated 5 external evidence passage(s) across 4 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
     },
     {
       "id": "fever_101558",
@@ -125,9 +125,9 @@
       "pred_label": "SUPPORTED",
       "correct": false,
       "confidence": 0.0,
-      "uncertainty": 1.0,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'NRG Recording Studios was created by Jay Z.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
+      "reasoning": "Claim verification analysis for: 'NRG Recording Studios was created by Jay Z.'\n- Evaluated 5 external evidence passage(s) across 4 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
     },
     {
       "id": "fever_202442",
@@ -136,9 +136,9 @@
       "pred_label": "SUPPORTED",
       "correct": false,
       "confidence": 0.0,
-      "uncertainty": 1.0,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'Tinker Tailor Soldier Spy stars a painter.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
+      "reasoning": "Claim verification analysis for: 'Tinker Tailor Soldier Spy stars a painter.'\n- Evaluated 5 external evidence passage(s) across 3 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
     },
     {
       "id": "fever_73295",
@@ -147,9 +147,9 @@
       "pred_label": "SUPPORTED",
       "correct": false,
       "confidence": 0.0,
-      "uncertainty": 1.0,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'Terry Crews played in the MLB.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
+      "reasoning": "Claim verification analysis for: 'Terry Crews played in the MLB.'\n- Evaluated 5 external evidence passage(s) across 2 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
     },
     {
       "id": "fever_131965",
@@ -157,10 +157,10 @@
       "true_label": "SUPPORTED",
       "pred_label": "SUPPORTED",
       "correct": true,
-      "confidence": 0.9961,
-      "uncertainty": 0.0039,
+      "confidence": 0.9038,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'Andrew Kevin Walker is a writer.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 99.9% Support, 0.1% Contradict, 0.1% Neutral.\n- Final Grounded Verdict: SUPPORTED."
+      "reasoning": "Claim verification analysis for: 'Andrew Kevin Walker is a writer.'\n- Evaluated 5 external evidence passage(s) across 4 source(s).\n- Aggregate Evidence Signal: 90.4% Support, 2.2% Contradict, 7.4% Neutral.\n- Final Grounded Verdict: SUPPORTED."
     },
     {
       "id": "fever_172484",
@@ -169,9 +169,9 @@
       "pred_label": "SUPPORTED",
       "correct": false,
       "confidence": 0.0,
-      "uncertainty": 1.0,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'Matteo Renzi has only served as the Prime Minister of Colombia.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
+      "reasoning": "Claim verification analysis for: 'Matteo Renzi has only served as the Prime Minister of Colombia.'\n- Evaluated 5 external evidence passage(s) across 3 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
     },
     {
       "id": "fever_133191",
@@ -179,10 +179,10 @@
       "true_label": "INSUFFICIENT_EVIDENCE",
       "pred_label": "CONTRADICTED",
       "correct": false,
-      "confidence": 0.7918,
-      "uncertainty": 0.2082,
+      "confidence": 0.9977,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'Amyotrophic lateral sclerosis usually starts subtly.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 3.9% Support, 18.0% Contradict, 78.1% Neutral.\n- Final Grounded Verdict: CONTRADICTED."
+      "reasoning": "Claim verification analysis for: 'Amyotrophic lateral sclerosis usually starts subtly.'\n- Evaluated 5 external evidence passage(s) across 1 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.2% Contradict, 99.8% Neutral.\n- Final Grounded Verdict: CONTRADICTED."
     },
     {
       "id": "fever_118810",
@@ -190,10 +190,10 @@
       "true_label": "CONTRADICTED",
       "pred_label": "CONTRADICTED",
       "correct": true,
-      "confidence": 0.9639,
-      "uncertainty": 0.0361,
+      "confidence": 0.9996,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'Humphrey Bogart directed the film Casablanca.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.3% Support, 1.4% Contradict, 98.3% Neutral.\n- Final Grounded Verdict: CONTRADICTED."
+      "reasoning": "Claim verification analysis for: 'Humphrey Bogart directed the film Casablanca.'\n- Evaluated 5 external evidence passage(s) across 1 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 100.0% Contradict, 0.0% Neutral.\n- Final Grounded Verdict: CONTRADICTED."
     },
     {
       "id": "fever_111321",
@@ -202,9 +202,9 @@
       "pred_label": "SUPPORTED",
       "correct": false,
       "confidence": 0.0,
-      "uncertainty": 1.0,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'Byron Howard turned down the opportunity to direct the film Zootopia in favor of becoming a wizard.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
+      "reasoning": "Claim verification analysis for: 'Byron Howard turned down the opportunity to direct the film Zootopia in favor of becoming a wizard.'\n- Evaluated 5 external evidence passage(s) across 3 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
     },
     {
       "id": "fever_72023",
@@ -213,9 +213,9 @@
       "pred_label": "SUPPORTED",
       "correct": true,
       "confidence": 0.0,
-      "uncertainty": 1.0,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'Tool is a band.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
+      "reasoning": "Claim verification analysis for: 'Tool is a band.'\n- Evaluated 5 external evidence passage(s) across 3 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
     },
     {
       "id": "fever_14429",
@@ -224,9 +224,9 @@
       "pred_label": "SUPPORTED",
       "correct": false,
       "confidence": 0.0,
-      "uncertainty": 1.0,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'Gordon Ramsay has had trainees.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
+      "reasoning": "Claim verification analysis for: 'Gordon Ramsay has had trainees.'\n- Evaluated 5 external evidence passage(s) across 4 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
     },
     {
       "id": "fever_27777",
@@ -235,9 +235,9 @@
       "pred_label": "SUPPORTED",
       "correct": false,
       "confidence": 0.0,
-      "uncertainty": 1.0,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'The Colosseum is in the United States.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
+      "reasoning": "Claim verification analysis for: 'The Colosseum is in the United States.'\n- Evaluated 5 external evidence passage(s) across 3 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
     },
     {
       "id": "fever_110635",
@@ -246,9 +246,9 @@
       "pred_label": "SUPPORTED",
       "correct": true,
       "confidence": 0.0,
-      "uncertainty": 1.0,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'A French business publishes Michelin Guides.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
+      "reasoning": "Claim verification analysis for: 'A French business publishes Michelin Guides.'\n- Evaluated 5 external evidence passage(s) across 1 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
     },
     {
       "id": "fever_56182",
@@ -257,7 +257,7 @@
       "pred_label": "SUPPORTED",
       "correct": true,
       "confidence": 0.0,
-      "uncertainty": 1.0,
+      "uncertainty": 0.0,
       "conflict_detected": false,
       "reasoning": "Claim verification analysis for: 'Harold Macmillan died in 1986.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
     },
@@ -268,9 +268,9 @@
       "pred_label": "SUPPORTED",
       "correct": false,
       "confidence": 0.0,
-      "uncertainty": 1.0,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'Chris Kyle was a cook.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
+      "reasoning": "Claim verification analysis for: 'Chris Kyle was a cook.'\n- Evaluated 5 external evidence passage(s) across 2 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
     },
     {
       "id": "fever_39606",
@@ -279,9 +279,9 @@
       "pred_label": "SUPPORTED",
       "correct": false,
       "confidence": 0.0,
-      "uncertainty": 1.0,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'Neil Diamond is not a musician.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
+      "reasoning": "Claim verification analysis for: 'Neil Diamond is not a musician.'\n- Evaluated 5 external evidence passage(s) across 4 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
     },
     {
       "id": "fever_145516",
@@ -290,7 +290,7 @@
       "pred_label": "SUPPORTED",
       "correct": true,
       "confidence": 0.0,
-      "uncertainty": 1.0,
+      "uncertainty": 0.0,
       "conflict_detected": false,
       "reasoning": "Claim verification analysis for: 'Magic Johnson owned the Lakers.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
     },
@@ -301,9 +301,9 @@
       "pred_label": "SUPPORTED",
       "correct": true,
       "confidence": 0.0,
-      "uncertainty": 1.0,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'Britt Robertson portrayed the role of Sophia Amoruso.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
+      "reasoning": "Claim verification analysis for: 'Britt Robertson portrayed the role of Sophia Amoruso.'\n- Evaluated 5 external evidence passage(s) across 3 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
     },
     {
       "id": "fever_132858",
@@ -311,10 +311,10 @@
       "true_label": "CONTRADICTED",
       "pred_label": "CONTRADICTED",
       "correct": true,
-      "confidence": 0.7443,
-      "uncertainty": 0.2557,
+      "confidence": 0.998,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'Saxony is the sixth least populous German state.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 10.0% Support, 20.0% Contradict, 70.0% Neutral.\n- Final Grounded Verdict: CONTRADICTED."
+      "reasoning": "Claim verification analysis for: 'Saxony is the sixth least populous German state.'\n- Evaluated 5 external evidence passage(s) across 1 source(s).\n- Aggregate Evidence Signal: 0.1% Support, 99.8% Contradict, 0.1% Neutral.\n- Final Grounded Verdict: CONTRADICTED."
     },
     {
       "id": "fever_68023",
@@ -323,7 +323,7 @@
       "pred_label": "SUPPORTED",
       "correct": false,
       "confidence": 0.0,
-      "uncertainty": 1.0,
+      "uncertainty": 0.0,
       "conflict_detected": false,
       "reasoning": "Claim verification analysis for: 'Charles Manson is a former leader of the Manson cult.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
     },
@@ -331,12 +331,12 @@
       "id": "fever_195910",
       "claim": "Frozen ranks as the highest-grossing live action film of all time.",
       "true_label": "INSUFFICIENT_EVIDENCE",
-      "pred_label": "SUPPORTED",
+      "pred_label": "CONTRADICTED",
       "correct": false,
-      "confidence": 0.0,
-      "uncertainty": 1.0,
+      "confidence": 0.9363,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'Frozen ranks as the highest-grossing live action film of all time.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
+      "reasoning": "Claim verification analysis for: 'Frozen ranks as the highest-grossing live action film of all time.'\n- Evaluated 5 external evidence passage(s) across 4 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 93.6% Contradict, 6.4% Neutral.\n- Final Grounded Verdict: CONTRADICTED."
     },
     {
       "id": "fever_201389",
@@ -345,9 +345,9 @@
       "pred_label": "SUPPORTED",
       "correct": false,
       "confidence": 0.0,
-      "uncertainty": 1.0,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'Varsity Blues (film) is incapable of being a film.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
+      "reasoning": "Claim verification analysis for: 'Varsity Blues (film) is incapable of being a film.'\n- Evaluated 5 external evidence passage(s) across 3 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
     },
     {
       "id": "fever_14762",
@@ -356,9 +356,9 @@
       "pred_label": "SUPPORTED",
       "correct": false,
       "confidence": 0.0,
-      "uncertainty": 1.0,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'Muscarinic acetylcholine receptors are in a place.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
+      "reasoning": "Claim verification analysis for: 'Muscarinic acetylcholine receptors are in a place.'\n- Evaluated 5 external evidence passage(s) across 1 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
     },
     {
       "id": "fever_171627",
@@ -367,9 +367,9 @@
       "pred_label": "SUPPORTED",
       "correct": false,
       "confidence": 0.0,
-      "uncertainty": 1.0,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'Dave Gibbons has always been unable to write.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
+      "reasoning": "Claim verification analysis for: 'Dave Gibbons has always been unable to write.'\n- Evaluated 5 external evidence passage(s) across 4 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
     },
     {
       "id": "fever_76374",
@@ -378,9 +378,9 @@
       "pred_label": "SUPPORTED",
       "correct": false,
       "confidence": 0.0,
-      "uncertainty": 1.0,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'The Indian Army comprises more than 80% of the country's jazz musicians.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
+      "reasoning": "Claim verification analysis for: 'The Indian Army comprises more than 80% of the country's jazz musicians.'\n- Evaluated 5 external evidence passage(s) across 4 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
     },
     {
       "id": "fever_165243",
@@ -388,10 +388,10 @@
       "true_label": "INSUFFICIENT_EVIDENCE",
       "pred_label": "SUPPORTED",
       "correct": false,
-      "confidence": 0.9889,
-      "uncertainty": 0.0111,
+      "confidence": 0.5027,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'Phillip Glass has written popular film scores.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 99.5% Support, 0.0% Contradict, 0.5% Neutral.\n- Final Grounded Verdict: SUPPORTED."
+      "reasoning": "Claim verification analysis for: 'Phillip Glass has written popular film scores.'\n- Evaluated 5 external evidence passage(s) across 1 source(s).\n- Aggregate Evidence Signal: 50.3% Support, 49.7% Contradict, 0.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
     },
     {
       "id": "fever_122887",
@@ -400,9 +400,9 @@
       "pred_label": "SUPPORTED",
       "correct": false,
       "confidence": 0.0,
-      "uncertainty": 1.0,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'Tenacious D is made up of zero Americans.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
+      "reasoning": "Claim verification analysis for: 'Tenacious D is made up of zero Americans.'\n- Evaluated 5 external evidence passage(s) across 3 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
     },
     {
       "id": "fever_119219",
@@ -410,10 +410,10 @@
       "true_label": "CONTRADICTED",
       "pred_label": "CONTRADICTED",
       "correct": true,
-      "confidence": 0.6775,
-      "uncertainty": 0.3225,
+      "confidence": 0.9949,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'The Bahamas is known unofficially as the Commonwealth of The Bahamas.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 15.2% Support, 39.2% Contradict, 45.5% Neutral.\n- Final Grounded Verdict: CONTRADICTED."
+      "reasoning": "Claim verification analysis for: 'The Bahamas is known unofficially as the Commonwealth of The Bahamas.'\n- Evaluated 5 external evidence passage(s) across 1 source(s).\n- Aggregate Evidence Signal: 0.5% Support, 99.5% Contradict, 0.0% Neutral.\n- Final Grounded Verdict: CONTRADICTED."
     },
     {
       "id": "fever_141638",
@@ -422,9 +422,9 @@
       "pred_label": "SUPPORTED",
       "correct": false,
       "confidence": 0.0,
-      "uncertainty": 1.0,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'The Mirny (sloop-of-war) circumnavigated a fish.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
+      "reasoning": "Claim verification analysis for: 'The Mirny (sloop-of-war) circumnavigated a fish.'\n- Evaluated 5 external evidence passage(s) across 3 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
     },
     {
       "id": "fever_133529",
@@ -433,9 +433,9 @@
       "pred_label": "SUPPORTED",
       "correct": true,
       "confidence": 0.0,
-      "uncertainty": 1.0,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'Bessie Smith has American citizenship.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
+      "reasoning": "Claim verification analysis for: 'Bessie Smith has American citizenship.'\n- Evaluated 5 external evidence passage(s) across 3 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
     },
     {
       "id": "fever_46645",
@@ -444,9 +444,9 @@
       "pred_label": "SUPPORTED",
       "correct": false,
       "confidence": 0.0,
-      "uncertainty": 1.0,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'Shinji Mikami directed Halo.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
+      "reasoning": "Claim verification analysis for: 'Shinji Mikami directed Halo.'\n- Evaluated 5 external evidence passage(s) across 4 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
     },
     {
       "id": "fever_196967",
@@ -455,7 +455,7 @@
       "pred_label": "SUPPORTED",
       "correct": true,
       "confidence": 0.0,
-      "uncertainty": 1.0,
+      "uncertainty": 0.0,
       "conflict_detected": false,
       "reasoning": "Claim verification analysis for: 'Diwali is one of the most popular festivals of Hinduism.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
     },
@@ -466,9 +466,9 @@
       "pred_label": "SUPPORTED",
       "correct": false,
       "confidence": 0.0,
-      "uncertainty": 1.0,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'The Republic of Macedonia is in Asia.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
+      "reasoning": "Claim verification analysis for: 'The Republic of Macedonia is in Asia.'\n- Evaluated 5 external evidence passage(s) across 3 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
     },
     {
       "id": "fever_187790",
@@ -476,10 +476,10 @@
       "true_label": "INSUFFICIENT_EVIDENCE",
       "pred_label": "CONTRADICTED",
       "correct": false,
-      "confidence": 0.4798,
-      "uncertainty": 0.5202,
+      "confidence": 0.9991,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'The Sterile Cuckoo was adapted by Tim Burton.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.3% Contradict, 99.7% Neutral.\n- Final Grounded Verdict: CONTRADICTED."
+      "reasoning": "Claim verification analysis for: 'The Sterile Cuckoo was adapted by Tim Burton.'\n- Evaluated 5 external evidence passage(s) across 2 source(s).\n- Aggregate Evidence Signal: 0.1% Support, 99.9% Contradict, 0.0% Neutral.\n- Final Grounded Verdict: CONTRADICTED."
     },
     {
       "id": "fever_207387",
@@ -487,10 +487,10 @@
       "true_label": "CONTRADICTED",
       "pred_label": "CONTRADICTED",
       "correct": true,
-      "confidence": 0.975,
-      "uncertainty": 0.025,
+      "confidence": 0.9981,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'Efraim Diveroli died before being sentenced to federal prison.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.1% Support, 1.1% Contradict, 98.8% Neutral.\n- Final Grounded Verdict: CONTRADICTED."
+      "reasoning": "Claim verification analysis for: 'Efraim Diveroli died before being sentenced to federal prison.'\n- Evaluated 5 external evidence passage(s) across 2 source(s).\n- Aggregate Evidence Signal: 0.1% Support, 99.8% Contradict, 0.1% Neutral.\n- Final Grounded Verdict: CONTRADICTED."
     },
     {
       "id": "fever_187112",
@@ -498,10 +498,10 @@
       "true_label": "CONTRADICTED",
       "pred_label": "CONTRADICTED",
       "correct": true,
-      "confidence": 0.5848,
-      "uncertainty": 0.4152,
+      "confidence": 0.9997,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'Eva Mendes is a photographer.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 10.0% Support, 20.0% Contradict, 70.0% Neutral.\n- Final Grounded Verdict: CONTRADICTED."
+      "reasoning": "Claim verification analysis for: 'Eva Mendes is a photographer.'\n- Evaluated 5 external evidence passage(s) across 3 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 100.0% Contradict, 0.0% Neutral.\n- Final Grounded Verdict: CONTRADICTED."
     },
     {
       "id": "fever_57339",
@@ -509,10 +509,10 @@
       "true_label": "SUPPORTED",
       "pred_label": "CONTRADICTED",
       "correct": false,
-      "confidence": 0.4528,
-      "uncertainty": 0.5472,
+      "confidence": 0.9994,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'Shane Black was born on December 16th, 1961.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 2.0% Support, 95.0% Contradict, 3.0% Neutral.\n- Final Grounded Verdict: CONTRADICTED."
+      "reasoning": "Claim verification analysis for: 'Shane Black was born on December 16th, 1961.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 99.9% Contradict, 0.0% Neutral.\n- Final Grounded Verdict: CONTRADICTED."
     },
     {
       "id": "fever_61782",
@@ -521,9 +521,9 @@
       "pred_label": "SUPPORTED",
       "correct": false,
       "confidence": 0.0,
-      "uncertainty": 1.0,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'Pirates of the Caribbean has yet to be added to Magic Kingdom.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
+      "reasoning": "Claim verification analysis for: 'Pirates of the Caribbean has yet to be added to Magic Kingdom.'\n- Evaluated 5 external evidence passage(s) across 4 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
     },
     {
       "id": "fever_6684",
@@ -532,9 +532,9 @@
       "pred_label": "SUPPORTED",
       "correct": true,
       "confidence": 0.0,
-      "uncertainty": 1.0,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'Colin Kaepernick is a starting quarterback for the San Francisco 49ers.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
+      "reasoning": "Claim verification analysis for: 'Colin Kaepernick is a starting quarterback for the San Francisco 49ers.'\n- Evaluated 5 external evidence passage(s) across 3 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
     },
     {
       "id": "fever_71473",
@@ -543,31 +543,31 @@
       "pred_label": "SUPPORTED",
       "correct": false,
       "confidence": 0.0,
-      "uncertainty": 1.0,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'Lithuanians destroyed Lithuania.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
+      "reasoning": "Claim verification analysis for: 'Lithuanians destroyed Lithuania.'\n- Evaluated 5 external evidence passage(s) across 2 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
     },
     {
       "id": "fever_165257",
       "claim": "Phillip Glass has written eleven popular concertos.",
       "true_label": "INSUFFICIENT_EVIDENCE",
-      "pred_label": "SUPPORTED",
+      "pred_label": "CONTRADICTED",
       "correct": false,
-      "confidence": 0.8519,
-      "uncertainty": 0.1481,
+      "confidence": 0.9741,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'Phillip Glass has written eleven popular concertos.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 83.7% Support, 0.4% Contradict, 16.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
+      "reasoning": "Claim verification analysis for: 'Phillip Glass has written eleven popular concertos.'\n- Evaluated 5 external evidence passage(s) across 1 source(s).\n- Aggregate Evidence Signal: 0.2% Support, 2.3% Contradict, 97.4% Neutral.\n- Final Grounded Verdict: CONTRADICTED."
     },
     {
       "id": "fever_21160",
       "claim": "Brian Michael Bendis has worked in Panama.",
       "true_label": "INSUFFICIENT_EVIDENCE",
-      "pred_label": "SUPPORTED",
+      "pred_label": "CONTRADICTED",
       "correct": false,
-      "confidence": 0.0,
-      "uncertainty": 1.0,
+      "confidence": 0.9991,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'Brian Michael Bendis has worked in Panama.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
+      "reasoning": "Claim verification analysis for: 'Brian Michael Bendis has worked in Panama.'\n- Evaluated 5 external evidence passage(s) across 4 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 99.9% Contradict, 0.1% Neutral.\n- Final Grounded Verdict: CONTRADICTED."
     },
     {
       "id": "fever_48819",
@@ -576,9 +576,9 @@
       "pred_label": "SUPPORTED",
       "correct": true,
       "confidence": 0.0,
-      "uncertainty": 1.0,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'The Lincoln-Douglas debates occured in Freeport.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
+      "reasoning": "Claim verification analysis for: 'The Lincoln-Douglas debates occured in Freeport.'\n- Evaluated 5 external evidence passage(s) across 1 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
     },
     {
       "id": "fever_47799",
@@ -586,10 +586,10 @@
       "true_label": "INSUFFICIENT_EVIDENCE",
       "pred_label": "CONTRADICTED",
       "correct": false,
-      "confidence": 0.8713,
-      "uncertainty": 0.1287,
+      "confidence": 0.9992,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'Sheryl Lee reprised her role of Phoebe Buffay.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.5% Support, 12.0% Contradict, 87.5% Neutral.\n- Final Grounded Verdict: CONTRADICTED."
+      "reasoning": "Claim verification analysis for: 'Sheryl Lee reprised her role of Phoebe Buffay.'\n- Evaluated 5 external evidence passage(s) across 3 source(s).\n- Aggregate Evidence Signal: 0.1% Support, 99.9% Contradict, 0.0% Neutral.\n- Final Grounded Verdict: CONTRADICTED."
     },
     {
       "id": "fever_212193",
@@ -598,9 +598,9 @@
       "pred_label": "SUPPORTED",
       "correct": true,
       "confidence": 0.0,
-      "uncertainty": 1.0,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'Miracle at St. Anna mainly takes place in Italy.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
+      "reasoning": "Claim verification analysis for: 'Miracle at St. Anna mainly takes place in Italy.'\n- Evaluated 5 external evidence passage(s) across 4 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
     },
     {
       "id": "fever_195008",
@@ -608,10 +608,10 @@
       "true_label": "SUPPORTED",
       "pred_label": "SUPPORTED",
       "correct": true,
-      "confidence": 0.7113,
-      "uncertainty": 0.2887,
+      "confidence": 0.9862,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'Girl is by an American singer.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 59.0% Support, 10.1% Contradict, 30.9% Neutral.\n- Final Grounded Verdict: SUPPORTED."
+      "reasoning": "Claim verification analysis for: 'Girl is by an American singer.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 98.6% Support, 1.1% Contradict, 0.3% Neutral.\n- Final Grounded Verdict: SUPPORTED."
     },
     {
       "id": "fever_138103",
@@ -620,7 +620,7 @@
       "pred_label": "SUPPORTED",
       "correct": false,
       "confidence": 0.0,
-      "uncertainty": 1.0,
+      "uncertainty": 0.0,
       "conflict_detected": false,
       "reasoning": "Claim verification analysis for: 'Blade Runner 2049 stars Kermit the Frog.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
     },
@@ -628,34 +628,34 @@
       "id": "fever_94947",
       "claim": "Joe Walsh was brought into the Vocal Group Hall of Fame.",
       "true_label": "SUPPORTED",
-      "pred_label": "SUPPORTED",
-      "correct": true,
-      "confidence": 0.0,
-      "uncertainty": 1.0,
+      "pred_label": "CONTRADICTED",
+      "correct": false,
+      "confidence": 0.9991,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'Joe Walsh was brought into the Vocal Group Hall of Fame.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
+      "reasoning": "Claim verification analysis for: 'Joe Walsh was brought into the Vocal Group Hall of Fame.'\n- Evaluated 5 external evidence passage(s) across 4 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.1% Contradict, 99.9% Neutral.\n- Final Grounded Verdict: CONTRADICTED."
     },
     {
       "id": "fever_204654",
       "claim": "Rio's sequel was released on a date during the 21st century.",
       "true_label": "SUPPORTED",
-      "pred_label": "SUPPORTED",
-      "correct": true,
-      "confidence": 0.0,
-      "uncertainty": 1.0,
+      "pred_label": "CONTRADICTED",
+      "correct": false,
+      "confidence": 0.7085,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'Rio's sequel was released on a date during the 21st century.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
+      "reasoning": "Claim verification analysis for: 'Rio's sequel was released on a date during the 21st century.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 29.1% Contradict, 70.9% Neutral.\n- Final Grounded Verdict: CONTRADICTED."
     },
     {
       "id": "fever_190155",
       "claim": "Oscar de la Hoya was The Ring magazine's top-rated fighter in the world in 1998 and 1999.",
       "true_label": "INSUFFICIENT_EVIDENCE",
-      "pred_label": "SUPPORTED",
+      "pred_label": "CONTRADICTED",
       "correct": false,
-      "confidence": 0.0,
-      "uncertainty": 1.0,
+      "confidence": 0.9969,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'Oscar de la Hoya was The Ring magazine's top-rated fighter in the world in 1998 and 1999.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
+      "reasoning": "Claim verification analysis for: 'Oscar de la Hoya was The Ring magazine's top-rated fighter in the world in 1998 and 1999.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 99.7% Contradict, 0.3% Neutral.\n- Final Grounded Verdict: CONTRADICTED."
     },
     {
       "id": "fever_81835",
@@ -664,9 +664,9 @@
       "pred_label": "SUPPORTED",
       "correct": false,
       "confidence": 0.0,
-      "uncertainty": 1.0,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'Soul Food is the only comedy film to ever exist.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
+      "reasoning": "Claim verification analysis for: 'Soul Food is the only comedy film to ever exist.'\n- Evaluated 5 external evidence passage(s) across 4 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
     },
     {
       "id": "fever_3337",
@@ -675,9 +675,9 @@
       "pred_label": "SUPPORTED",
       "correct": true,
       "confidence": 0.0,
-      "uncertainty": 1.0,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'Mike Huckabee was Governor of Arkansas.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
+      "reasoning": "Claim verification analysis for: 'Mike Huckabee was Governor of Arkansas.'\n- Evaluated 5 external evidence passage(s) across 4 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
     },
     {
       "id": "fever_27040",
@@ -686,9 +686,9 @@
       "pred_label": "SUPPORTED",
       "correct": true,
       "confidence": 0.0,
-      "uncertainty": 1.0,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'Soyuz was part of a space program.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
+      "reasoning": "Claim verification analysis for: 'Soyuz was part of a space program.'\n- Evaluated 5 external evidence passage(s) across 1 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
     },
     {
       "id": "fever_101212",
@@ -696,10 +696,10 @@
       "true_label": "CONTRADICTED",
       "pred_label": "CONTRADICTED",
       "correct": true,
-      "confidence": 0.9925,
-      "uncertainty": 0.0075,
+      "confidence": 0.9364,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'Aarhus is the ball of Aarhus municipality.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.2% Contradict, 99.7% Neutral.\n- Final Grounded Verdict: CONTRADICTED."
+      "reasoning": "Claim verification analysis for: 'Aarhus is the ball of Aarhus municipality.'\n- Evaluated 5 external evidence passage(s) across 1 source(s).\n- Aggregate Evidence Signal: 6.4% Support, 93.6% Contradict, 0.0% Neutral.\n- Final Grounded Verdict: CONTRADICTED."
     },
     {
       "id": "fever_216381",
@@ -708,9 +708,9 @@
       "pred_label": "SUPPORTED",
       "correct": true,
       "confidence": 0.0,
-      "uncertainty": 1.0,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'Homer Hickman has written historical fiction novels.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
+      "reasoning": "Claim verification analysis for: 'Homer Hickman has written historical fiction novels.'\n- Evaluated 5 external evidence passage(s) across 4 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
     },
     {
       "id": "fever_229319",
@@ -719,20 +719,20 @@
       "pred_label": "SUPPORTED",
       "correct": true,
       "confidence": 0.0,
-      "uncertainty": 1.0,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'A working animal is a living thing.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
+      "reasoning": "Claim verification analysis for: 'A working animal is a living thing.'\n- Evaluated 5 external evidence passage(s) across 1 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 0.0% Contradict, 100.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
     },
     {
       "id": "fever_5466",
       "claim": "Due Date was shot in Los Angeles, Alabama.",
       "true_label": "CONTRADICTED",
-      "pred_label": "SUPPORTED",
-      "correct": false,
-      "confidence": 0.926,
-      "uncertainty": 0.074,
+      "pred_label": "CONTRADICTED",
+      "correct": true,
+      "confidence": 0.9995,
+      "uncertainty": 0.0,
       "conflict_detected": false,
-      "reasoning": "Claim verification analysis for: 'Due Date was shot in Los Angeles, Alabama.'\n- Evaluated 5 external evidence passage(s) across 5 source(s).\n- Aggregate Evidence Signal: 95.0% Support, 2.0% Contradict, 3.0% Neutral.\n- Final Grounded Verdict: SUPPORTED."
+      "reasoning": "Claim verification analysis for: 'Due Date was shot in Los Angeles, Alabama.'\n- Evaluated 5 external evidence passage(s) across 3 source(s).\n- Aggregate Evidence Signal: 0.0% Support, 100.0% Contradict, 0.0% Neutral.\n- Final Grounded Verdict: CONTRADICTED."
     }
   ]
 }
