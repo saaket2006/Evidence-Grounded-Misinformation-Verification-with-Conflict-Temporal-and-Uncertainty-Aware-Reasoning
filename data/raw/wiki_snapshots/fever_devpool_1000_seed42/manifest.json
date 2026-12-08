@@ -1,0 +1,38 @@
+{
+  "snapshot_name": "fever_devpool_1000_seed42",
+  "created_utc": "2026-12-08T16:35:01.445299+00:00",
+  "selection": {
+    "source_file": "data/raw/fever_paper_dev.jsonl",
+    "pool": "dev_pool_only (first 50% of shuffled fever_paper_dev.jsonl)",
+    "dev_pool_claims": 4999,
+    "seed": 42,
+    "ranking_rule": "descending dev_pool frequency, ascending raw_title",
+    "target_titles": 1000,
+    "test_data_accessed": false
+  },
+  "wikimedia_api": {
+    "endpoint": "https://en.wikipedia.org/w/api.php",
+    "parameters": "action=query&prop=extracts|revisions|info|pageprops&explaintext=1&rvprop=ids|timestamp&inprop=url&ppprop=disambiguation&redirects=1",
+    "full_article_extracts": true,
+    "exintro": false
+  },
+  "licensing": {
+    "wikipedia_text": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) and GFDL",
+    "fever_annotations": "FEVER annotations: CC BY-SA 3.0 (https://fever.ai/)"
+  },
+  "counts": {
+    "selected": 1000,
+    "fetched": 999,
+    "redirected": 80,
+    "disambiguation": 16,
+    "unavailable": 1,
+    "failed": 0
+  },
+  "storage": {
+    "articles_jsonl_bytes": 27177303,
+    "total_text_chars": 26099290,
+    "total_text_bytes": 26152066,
+    "total_snapshot_bytes": 54840505
+  },
+  "aggregate_snapshot_sha256": "22129ca4e7693fed966c1a6868efa16db4359daf7de6f6269702933818d832b0"
+}

@@ -90,8 +90,8 @@
     "semantic_hash": ""
   },
   "src/claim_processing/decomposer.py": {
-    "mtime": 1791363030.8556566,
-    "ast_hash": "c859e7dbf463ed88b56e5fb32233e390",
+    "mtime": 1796739232.552503,
+    "ast_hash": "f01379ba95c30a205f2d0176a1bf07c6",
     "semantic_hash": ""
   },
   "src/conflict/__init__.py": {
@@ -150,8 +150,8 @@
     "semantic_hash": ""
   },
   "src/pipeline/verifier.py": {
-    "mtime": 1796638199.156957,
-    "ast_hash": "2532736117d69cee36770634211b777f",
+    "mtime": 1796739190.2248812,
+    "ast_hash": "0354626853fa289128d85fe74ae9e57b",
     "semantic_hash": ""
   },
   "src/reasoning/__init__.py": {
@@ -175,8 +175,8 @@
     "semantic_hash": ""
   },
   "src/reranking/cross_encoder.py": {
-    "mtime": 1796638191.3715057,
-    "ast_hash": "dded84378445f8d9580a5da8adcfae41",
+    "mtime": 1796739189.9616065,
+    "ast_hash": "ea13995c720654ec6678e0d0a9b08c2a",
     "semantic_hash": ""
   },
   "src/retrieval/__init__.py": {
@@ -230,8 +230,8 @@
     "semantic_hash": ""
   },
   "src/utils/config.py": {
-    "mtime": 1796637971.310723,
-    "ast_hash": "ec5714a50dfc0f4d21768fc5452dc313",
+    "mtime": 1796739190.0737848,
+    "ast_hash": "a50fa0629020b7da65b69ebead6bdd08",
     "semantic_hash": ""
   },
   "src/utils/logging.py": {
@@ -380,8 +380,8 @@
     "semantic_hash": ""
   },
   "configs/default.yaml": {
-    "mtime": 1796637408.638562,
-    "ast_hash": "d0c47f316c8e1ad673218a110289ec40",
+    "mtime": 1796739550.5688972,
+    "ast_hash": "ada7263406705a558244899259810951",
     "semantic_hash": ""
   },
   "configs/experiments.yaml": {
@@ -485,8 +485,8 @@
     "semantic_hash": ""
   },
   "configs/controlled.yaml": {
-    "mtime": 1796637408.6953704,
-    "ast_hash": "7e9c20ab43e060974ed1362142c149fd",
+    "mtime": 1796739550.6896152,
+    "ast_hash": "70761b084f699cb917c7a98012d6ea91",
     "semantic_hash": ""
   },
   "tests/test_benchmark_integrity.py": {
@@ -677,6 +677,11 @@
   "tests/test_lifecycle_and_concurrency.py": {
     "mtime": 1796638299.7703793,
     "ast_hash": "61b57440f99fcf833c6e03c9dbb4bd64",
+    "semantic_hash": ""
+  },
+  "tests/test_query_integrity_and_budgeting.py": {
+    "mtime": 1796739550.8193674,
+    "ast_hash": "fd26e484f2ada8c4cb857ee0c9aaf57c",
     "semantic_hash": ""
   }
 }

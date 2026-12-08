@@ -120,8 +120,8 @@
     "semantic_hash": ""
   },
   "src/evaluation/metrics.py": {
-    "mtime": 1796633636.0862932,
-    "ast_hash": "0b027242d376e2578715159aaf160f00",
+    "mtime": 1796748035.9037814,
+    "ast_hash": "95425ff6d7e47b20c1c6a15bf7095090",
     "semantic_hash": ""
   },
   "src/nli/__init__.py": {
@@ -150,8 +150,8 @@
     "semantic_hash": ""
   },
   "src/pipeline/verifier.py": {
-    "mtime": 1796739190.2248812,
-    "ast_hash": "0354626853fa289128d85fe74ae9e57b",
+    "mtime": 1796739605.500839,
+    "ast_hash": "cb0b6f42736b28f8b368d3b5e70f37a2",
     "semantic_hash": ""
   },
   "src/reasoning/__init__.py": {
@@ -195,8 +195,8 @@
     "semantic_hash": ""
   },
   "src/retrieval/corpus.py": {
-    "mtime": 1796637408.3403275,
-    "ast_hash": "69712cb2dd6a3f9553d4bdc3f97c18b2",
+    "mtime": 1796748035.6694121,
+    "ast_hash": "dc229786dade15ac8e77c734a44836ef",
     "semantic_hash": ""
   },
   "src/retrieval/dense.py": {
@@ -230,8 +230,8 @@
     "semantic_hash": ""
   },
   "src/utils/config.py": {
-    "mtime": 1796739190.0737848,
-    "ast_hash": "a50fa0629020b7da65b69ebead6bdd08",
+    "mtime": 1796748036.1263874,
+    "ast_hash": "231bf927bb865d9737f9f6231a4c18a1",
     "semantic_hash": ""
   },
   "src/utils/logging.py": {
@@ -380,8 +380,8 @@
     "semantic_hash": ""
   },
   "configs/default.yaml": {
-    "mtime": 1796739550.5688972,
-    "ast_hash": "ada7263406705a558244899259810951",
+    "mtime": 1796740677.9886665,
+    "ast_hash": "38cc2e6a11adcd685c1f603c43c8130a",
     "semantic_hash": ""
   },
   "configs/experiments.yaml": {
@@ -485,8 +485,8 @@
     "semantic_hash": ""
   },
   "configs/controlled.yaml": {
-    "mtime": 1796739550.6896152,
-    "ast_hash": "70761b084f699cb917c7a98012d6ea91",
+    "mtime": 1796740678.0929832,
+    "ast_hash": "b57fca7d529c9a6525202c40398fdf56",
     "semantic_hash": ""
   },
   "tests/test_benchmark_integrity.py": {
@@ -680,8 +680,73 @@
     "semantic_hash": ""
   },
   "tests/test_query_integrity_and_budgeting.py": {
-    "mtime": 1796739550.8193674,
-    "ast_hash": "fd26e484f2ada8c4cb857ee0c9aaf57c",
+    "mtime": 1796740678.2026122,
+    "ast_hash": "22029f058d92d77b34d2bb935650858c",
+    "semantic_hash": ""
+  },
+  "data/expanded/fever_devpool_1000_seed42/corpus_manifest.json": {
+    "mtime": 1796748106.3042104,
+    "ast_hash": "826fb0200a1ac45e23e798aeb9070a38",
+    "semantic_hash": ""
+  },
+  "data/expanded/fever_devpool_1000_seed42/indexes/bm25.json": {
+    "mtime": 1796748163.381494,
+    "ast_hash": "e77e9ddc4baa2c8a8a15189b38503cca",
+    "semantic_hash": ""
+  },
+  "data/raw/wiki_snapshots/fever_devpool_1000_seed42/disambiguation_titles.json": {
+    "mtime": 1796747701.3862414,
+    "ast_hash": "6eff658ffeebeed6af19d3095b9a6e47",
+    "semantic_hash": ""
+  },
+  "data/raw/wiki_snapshots/fever_devpool_1000_seed42/failed_titles.json": {
+    "mtime": 1796747701.3813417,
+    "ast_hash": "d751713988987e9331980363e24189ce",
+    "semantic_hash": ""
+  },
+  "data/raw/wiki_snapshots/fever_devpool_1000_seed42/manifest.json": {
+    "mtime": 1796747701.4452999,
+    "ast_hash": "1e83db363b813dcdb353a91f14be7155",
+    "semantic_hash": ""
+  },
+  "data/raw/wiki_snapshots/fever_devpool_1000_seed42/redirected_titles.json": {
+    "mtime": 1796747701.3813417,
+    "ast_hash": "4b1a7de66273edf58b0d521927edc956",
+    "semantic_hash": ""
+  },
+  "data/raw/wiki_snapshots/fever_devpool_1000_seed42/selected_titles.json": {
+    "mtime": 1796741983.1787214,
+    "ast_hash": "e60a0cf319ae6f2fb68142fd41d27d6a",
+    "semantic_hash": ""
+  },
+  "data/raw/wiki_snapshots/fever_devpool_1000_seed42/successful_titles.json": {
+    "mtime": 1796747701.3761237,
+    "ast_hash": "076e80c58b75ca4988678d21b9577268",
+    "semantic_hash": ""
+  },
+  "data/raw/wiki_snapshots/fever_devpool_1000_seed42/unavailable_titles.json": {
+    "mtime": 1796747701.3761237,
+    "ast_hash": "51b49edd2534a4b23508da8dc6c9db9d",
+    "semantic_hash": ""
+  },
+  "scripts/acquire_wiki_snapshot.py": {
+    "mtime": 1796741910.2946467,
+    "ast_hash": "44abb5b9991f07972b42105816375a6d",
+    "semantic_hash": ""
+  },
+  "scripts/build_expanded_corpus.py": {
+    "mtime": 1796748022.2440464,
+    "ast_hash": "903531aca37fdd237306f51ed4208a35",
+    "semantic_hash": ""
+  },
+  "tests/test_alias_evaluation_and_expanded_corpus.py": {
+    "mtime": 1796748061.436286,
+    "ast_hash": "5f42eb2eb7e275d152f4383f89017c3e",
+    "semantic_hash": ""
+  },
+  "configs/expanded.yaml": {
+    "mtime": 1796748036.4093182,
+    "ast_hash": "9dba017c4e84d5493c5b8f44a51423e1",
     "semantic_hash": ""
   }
 }

@@ -10,6 +10,7 @@ ALLOWED_CONFIGS: Dict[str, str] = {
     "default": "default.yaml",
     "baseline": "baseline.yaml",
     "controlled": "controlled.yaml",
+    "expanded": "expanded.yaml",
 }
 
 _CANONICAL_ALIASES: Dict[str, str] = {

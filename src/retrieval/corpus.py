@@ -14,6 +14,7 @@ class CorpusManager:
         self.corpus_path = Path(corpus_path)
         self.documents: List[Dict[str, Any]] = []
         self.doc_map: Dict[str, Dict[str, Any]] = {}
+        self.alias_to_canonical: Dict[str, str] = {}
         if self.corpus_path.exists():
             self.load()
 
@@ -21,14 +22,25 @@ class CorpusManager:
         """Load corpus JSONL into memory."""
         self.documents = []
         self.doc_map = {}
+        self.alias_to_canonical = {}
         with open(self.corpus_path, "r", encoding="utf-8") as f:
             for line in f:
                 line = line.strip()
                 if not line:
                     continue
                 doc = json.loads(line)
+                canonical_id = doc["id"]
                 self.documents.append(doc)
-                self.doc_map[doc["id"]] = doc
+                self.doc_map[canonical_id] = doc
+                self.alias_to_canonical[canonical_id] = canonical_id
+                for alias in doc.get("aliases") or []:
+                    alias_str = str(alias).strip()
+                    if alias_str and alias_str not in self.alias_to_canonical:
+                        self.alias_to_canonical[alias_str] = canonical_id
+
+    def get_alias_to_canonical(self) -> Dict[str, str]:
+        """Return mapping from known document ID aliases to canonical corpus IDs."""
+        return dict(self.alias_to_canonical)
 
     def get_document(self, doc_id: str) -> Optional[Dict[str, Any]]:
         """Retrieve document by ID."""

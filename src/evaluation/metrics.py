@@ -79,15 +79,35 @@ def compute_verification_metrics(
     }
 
 
+def canonicalize_doc_ids(
+    doc_ids: List[str],
+    alias_to_canonical: Optional[Dict[str, str]] = None,
+) -> List[str]:
+    """Map document IDs to canonical IDs and deduplicate while preserving rank order."""
+    if not alias_to_canonical:
+        return list(dict.fromkeys(doc_ids))
+    seen = set()
+    out: List[str] = []
+    for did in doc_ids:
+        canon = alias_to_canonical.get(did, did)
+        if canon and canon not in seen:
+            seen.add(canon)
+            out.append(canon)
+    return out
+
+
 def compute_retrieval_metrics(
     gold_ids_list: List[Union[List[str], List[List[str]]]],
     retrieved_ids_list: List[List[str]],
     k: int = 5,
+    alias_to_canonical: Optional[Dict[str, str]] = None,
 ) -> Dict[str, float]:
     """Compute Recall@k, Precision@k, and MRR for evidence retrieval.
 
     Supports both single gold evidence lists and multiple acceptable evidence sets
     (e.g., in FEVER where a claim may have alternative corroborating sets).
+    When alias_to_canonical is provided, gold and retrieved IDs are canonicalized
+    and deduplicated per set so one canonical document yields at most one hit.
     """
     if not gold_ids_list or not retrieved_ids_list:
         return {f"recall@{k}": 0.0, f"precision@{k}": 0.0, "mrr": 0.0}
@@ -102,14 +122,22 @@ def compute_retrieval_metrics(
 
         # Normalize to list of alternative evidence sets
         if len(gold_raw) > 0 and isinstance(gold_raw[0], (list, tuple, set)):
-            candidate_gold_sets = [set(s) for s in gold_raw if s]
+            raw_sets = [list(s) for s in gold_raw if s]
         else:
-            candidate_gold_sets = [set(gold_raw)]
+            raw_sets = [list(gold_raw)]
+
+        if alias_to_canonical:
+            candidate_gold_sets = [
+                set(canonicalize_doc_ids(s, alias_to_canonical)) for s in raw_sets if s
+            ]
+            top_k = canonicalize_doc_ids(retrieved, alias_to_canonical)[:k]
+        else:
+            candidate_gold_sets = [set(s) for s in raw_sets if s]
+            top_k = retrieved[:k]
 
         if not candidate_gold_sets or not any(candidate_gold_sets):
             continue
 
-        top_k = retrieved[:k]
         top_k_set = set(top_k)
 
         # For alternative evidence sets, evaluate against best matching set
