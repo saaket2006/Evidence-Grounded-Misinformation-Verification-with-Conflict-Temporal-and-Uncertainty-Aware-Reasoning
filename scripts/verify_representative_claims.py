@@ -79,20 +79,15 @@ def run_representative_inspections():
     print("\n" + "=" * 80)
     print("INITIALIZING VERIFIER (Controlled Edge-Case Corpus)...")
     print("=" * 80)
-    
-    # Create temporary config pointing to controlled corpus
-    import yaml
-    with open("configs/default.yaml", "r", encoding="utf-8") as f:
-        cfg = yaml.safe_load(f)
+
+    from src.utils.config import load_config
+
+    cfg = load_config("default")
     cfg["retrieval"]["corpus_path"] = "data/controlled/corpus.jsonl"
     cfg["retrieval"]["bm25_index_path"] = None  # Rebuild in memory from controlled corpus
-    cfg["retrieval"]["dense_index_path"] = None # Rebuild in memory from controlled corpus
+    cfg["retrieval"]["dense_index_path"] = None  # Rebuild in memory from controlled corpus
 
-    controlled_cfg_path = Path("configs/controlled_temp.yaml")
-    with open(controlled_cfg_path, "w", encoding="utf-8") as f:
-        yaml.dump(cfg, f)
-
-    verifier_controlled = MisinformationVerifier(config_path=str(controlled_cfg_path))
+    verifier_controlled = MisinformationVerifier(config=cfg)
 
     controlled_claims = [
         ("CONFLICTING_EVIDENCE", "NovaTech achieved $10 million in enterprise revenue in 2024."),
@@ -132,10 +127,6 @@ def run_representative_inspections():
             "top_evidence_count": len(res.evidence),
             "subclaim_count": len(res.subclaims) if res.subclaims else 0
         })
-
-    # Cleanup temporary config
-    if controlled_cfg_path.exists():
-        controlled_cfg_path.unlink()
 
     # Save summary
     out_path = Path("results/representative_claims_audit.json")

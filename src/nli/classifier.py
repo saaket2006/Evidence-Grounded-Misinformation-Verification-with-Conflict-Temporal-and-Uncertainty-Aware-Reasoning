@@ -2,12 +2,14 @@
 
 import logging
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+import threading
+from typing import Any, Dict, List, Optional, Tuple
 import torch
 import torch.nn.functional as F
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
 from src.nli.base import BaseNLIClassifier
+from src.pipeline.lifecycle import ModelLoadError, is_offline_mode, shared_model_cache
 from src.pipeline.schema import EvidencePassage, NLILabel
 
 logger = logging.getLogger(__name__)
@@ -22,10 +24,13 @@ class TransformerNLIClassifier(BaseNLIClassifier):
         device: str = "auto",
         batch_size: int = 16,
         max_length: int = 256,
+        use_shared_cache: bool = True,
     ):
         self.model_name = model_name
         self.batch_size = batch_size
         self.max_length = max_length
+        self.use_shared_cache = use_shared_cache
+        self._model_lock = threading.RLock()
         if device == "auto":
             self.device = "cuda" if torch.cuda.is_available() else "cpu"
         else:
@@ -35,16 +40,16 @@ class TransformerNLIClassifier(BaseNLIClassifier):
         self.model = None
         self._label_index_map: Dict[int, NLILabel] = {}
 
-    def _setup_label_mapping(self) -> None:
-        """Infer canonical NLILabel mapping from model configuration."""
-        if self.model is None or not hasattr(self.model, "config"):
+    def _infer_label_mapping(self, model: Any) -> Dict[int, NLILabel]:
+        """Infer canonical NLILabel mapping from a loaded model's configuration."""
+        if model is None or not hasattr(model, "config"):
             raise ValueError(f"Cannot configure label mapping: model is not loaded for '{self.model_name}'")
 
-        id2label = getattr(self.model.config, "id2label", None) or {}
-        if not id2label and hasattr(self.model.config, "label2id") and self.model.config.label2id:
-            id2label = {v: k for k, v in self.model.config.label2id.items()}
+        id2label = getattr(model.config, "id2label", None) or {}
+        if not id2label and hasattr(model.config, "label2id") and model.config.label2id:
+            id2label = {v: k for k, v in model.config.label2id.items()}
 
-        self._label_index_map = {}
+        label_index_map: Dict[int, NLILabel] = {}
 
         for idx, label_name in id2label.items():
             try:
@@ -53,33 +58,88 @@ class TransformerNLIClassifier(BaseNLIClassifier):
                 continue
             label_str = str(label_name).upper()
             if "ENTAIL" in label_str or "SUPPORT" in label_str:
-                self._label_index_map[idx_int] = NLILabel.SUPPORT
+                label_index_map[idx_int] = NLILabel.SUPPORT
             elif "CONTRADICT" in label_str or "REFUT" in label_str:
-                self._label_index_map[idx_int] = NLILabel.CONTRADICT
+                label_index_map[idx_int] = NLILabel.CONTRADICT
             elif "NEUTRAL" in label_str:
-                self._label_index_map[idx_int] = NLILabel.NEUTRAL
+                label_index_map[idx_int] = NLILabel.NEUTRAL
 
         # Verify that all 3 canonical classes are present and distinct
-        mapped_classes = set(self._label_index_map.values())
+        mapped_classes = set(label_index_map.values())
         expected_classes = {NLILabel.SUPPORT, NLILabel.CONTRADICT, NLILabel.NEUTRAL}
-        if mapped_classes != expected_classes or len(self._label_index_map) != 3:
+        if mapped_classes != expected_classes or len(label_index_map) != 3:
             raise ValueError(
                 f"Invalid or unsupported label configuration for model '{self.model_name}'. "
-                f"Expected mappings for {expected_classes}, got {self._label_index_map} from id2label: {id2label}"
+                f"Expected mappings for {expected_classes}, got {label_index_map} from id2label: {id2label}"
             )
+        return label_index_map
+
+    def _setup_label_mapping(self) -> None:
+        """Infer canonical NLILabel mapping from model configuration."""
+        self._label_index_map = self._infer_label_mapping(self.model)
+
+    def _load_model_bundle(self) -> Tuple[Any, Any, Dict[int, NLILabel]]:
+        """Atomically load tokenizer, model, and validated label mapping."""
+        logger.info(f"Loading NLI model '{self.model_name}' on device '{self.device}'...")
+        offline = is_offline_mode() or Path(self.model_name).exists()
+
+        def _load(local_only: bool) -> Tuple[Any, Any, Dict[int, NLILabel]]:
+            tokenizer = AutoTokenizer.from_pretrained(self.model_name, local_files_only=local_only)
+            model = AutoModelForSequenceClassification.from_pretrained(self.model_name, local_files_only=local_only)
+            model.to(self.device)
+            model.eval()
+            label_map = self._infer_label_mapping(model)
+            return tokenizer, model, label_map
+
+        if offline:
+            try:
+                return _load(local_only=True)
+            except ValueError:
+                raise
+            except Exception as e:
+                raise ModelLoadError(
+                    f"Failed to load NLI model '{self.model_name}' in offline/local mode ({e}). "
+                    f"Ensure the model is cached locally or unset HF_HUB_OFFLINE/TRANSFORMERS_OFFLINE."
+                ) from e
+
+        try:
+            return _load(local_only=False)
+        except ValueError:
+            raise
+        except Exception as online_err:
+            try:
+                return _load(local_only=True)
+            except ValueError:
+                raise
+            except Exception as local_err:
+                raise ModelLoadError(
+                    f"Failed to load NLI model '{self.model_name}' "
+                    f"(online error: {online_err}; local cache fallback error: {local_err})."
+                ) from local_err
 
     def _ensure_model(self) -> None:
-        """Lazy load tokenizer and model and infer label index mapping."""
-        if self.model is None or self.tokenizer is None:
-            logger.info(f"Loading NLI model '{self.model_name}' on device '{self.device}'...")
-            is_local = Path(self.model_name).exists()
-            self.tokenizer = AutoTokenizer.from_pretrained(self.model_name, local_files_only=is_local)
-            self.model = AutoModelForSequenceClassification.from_pretrained(self.model_name, local_files_only=is_local)
-            self.model.to(self.device)
-            self.model.eval()
+        """Thread-safe lazy load of tokenizer, model, and label index mapping."""
+        if self.model is not None and self.tokenizer is not None and self._label_index_map:
+            return
+        with self._model_lock:
+            if self.model is not None and self.tokenizer is not None:
+                if not self._label_index_map:
+                    self._setup_label_mapping()
+                return
+            if self.use_shared_cache:
+                tokenizer, model, label_map = shared_model_cache.get_or_load(
+                    "nli",
+                    self.model_name,
+                    self.device,
+                    self._load_model_bundle,
+                )
+            else:
+                tokenizer, model, label_map = self._load_model_bundle()
 
-        if not self._label_index_map:
-            self._setup_label_mapping()
+            # Assign atomically only after full bundle initialization succeeds
+            self.tokenizer = tokenizer
+            self.model = model
+            self._label_index_map = dict(label_map)
 
     def classify_pairs(
         self,
@@ -116,7 +176,7 @@ class TransformerNLIClassifier(BaseNLIClassifier):
             elif isinstance(inputs, dict):
                 inputs = {k: v.to(self.device) if hasattr(v, "to") else v for k, v in inputs.items()}
 
-            with torch.no_grad():
+            with shared_model_cache.get_inference_lock(self.device), torch.no_grad():
                 outputs = self.model(**inputs)
                 probs = F.softmax(outputs.logits, dim=-1).cpu()
 

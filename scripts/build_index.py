@@ -1,4 +1,4 @@
-"""Build and save BM25 and Dense retrieval indexes from processed corpus."""
+"""Build and save BM25 and Dense retrieval indexes with corpus integrity metadata."""
 
 import argparse
 import logging
@@ -22,7 +22,7 @@ def build_indexes(config_path: str = "configs/default.yaml") -> None:
     retrieval_cfg = config.get("retrieval", {})
 
     corpus_path = Path(retrieval_cfg.get("corpus_path", "data/processed/corpus.jsonl"))
-    bm25_index_path = Path(retrieval_cfg.get("bm25_index_path", "data/indexes/bm25.pkl"))
+    bm25_index_path = Path(retrieval_cfg.get("bm25_index_path", "data/indexes/bm25.json"))
     dense_index_path = Path(retrieval_cfg.get("dense_index_path", "data/indexes/dense_index.pt"))
     dense_model_name = retrieval_cfg.get("dense_model_name", "sentence-transformers/all-MiniLM-L6-v2")
     device = retrieval_cfg.get("device", "auto")
@@ -32,20 +32,23 @@ def build_indexes(config_path: str = "configs/default.yaml") -> None:
 
     logger.info(f"Loading corpus from {corpus_path}...")
     corpus_manager = CorpusManager(corpus_path)
-    logger.info(f"Loaded {len(corpus_manager)} documents.")
+    corpus_sha = corpus_manager.compute_sha256()
+    logger.info(f"Loaded {len(corpus_manager)} documents (SHA-256: {corpus_sha}).")
 
-    # 1. Build and save BM25 index
-    logger.info(f"Building BM25 index...")
+    # 1. Build, atomically save, and validate BM25 JSON index
+    logger.info("Building BM25 index...")
     bm25_retriever = BM25Retriever(corpus_manager)
     bm25_retriever.save_index(bm25_index_path)
-    logger.info(f"BM25 index saved to {bm25_index_path}")
+    BM25Retriever(corpus_manager, index_path=bm25_index_path)
+    logger.info(f"BM25 index saved & verified at {bm25_index_path}")
 
-    # 2. Build and save Dense index
+    # 2. Build, atomically save, and validate Dense index (weights_only=True)
     logger.info(f"Building Dense index using model '{dense_model_name}' on device '{device}'...")
     dense_retriever = DenseRetriever(corpus_manager, model_name=dense_model_name, device=device)
     dense_retriever.build_index()
     dense_retriever.save_index(dense_index_path)
-    logger.info(f"Dense index saved to {dense_index_path}")
+    DenseRetriever(corpus_manager, model_name=dense_model_name, index_path=dense_index_path, device=device)
+    logger.info(f"Dense index saved & verified at {dense_index_path}")
 
     logger.info("Indexing completed successfully.")
 

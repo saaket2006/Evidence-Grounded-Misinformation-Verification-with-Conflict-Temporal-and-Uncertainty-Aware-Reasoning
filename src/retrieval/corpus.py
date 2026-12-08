@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 from src.pipeline.schema import EvidencePassage
+from src.retrieval.integrity import compute_file_sha256
 
 
 class CorpusManager:
@@ -47,6 +48,12 @@ class CorpusManager:
             retrieval_score=score,
             relevance_score=score,
         )
+
+    def compute_sha256(self) -> Optional[str]:
+        """Compute SHA-256 digest of the source corpus file if it exists on disk."""
+        if self.corpus_path.exists():
+            return compute_file_sha256(self.corpus_path)
+        return None
 
     def __len__(self) -> int:
         return len(self.documents)

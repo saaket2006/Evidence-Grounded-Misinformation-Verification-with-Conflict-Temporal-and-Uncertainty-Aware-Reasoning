@@ -1,6 +1,8 @@
 """End-to-end evidence-grounded misinformation verification pipeline."""
 
+import copy
 from pathlib import Path
+import threading
 from typing import Any, Dict, List, Optional, Union
 import torch
 
@@ -19,23 +21,52 @@ from src.retrieval.hybrid import HybridRetriever
 from src.retrieval.segmenter import EvidenceSegmenter
 from src.temporal.analyzer import TemporalAnalyzer
 from src.uncertainty.estimator import UncertaintyEstimator
-from src.utils.config import load_config
+from src.utils.config import ConfigurationError, load_config, validate_config_schema
 from src.utils.logging import log_stage, logger
+
+DEFAULT_MAX_CLAIM_LENGTH = 2000
+
+
+class ClaimValidationError(ValueError):
+    """Raised when a submitted claim fails input validation."""
+
+
+def validate_claim(claim: Any, max_length: int = DEFAULT_MAX_CLAIM_LENGTH) -> str:
+    """Validate and normalize a claim string before pipeline execution."""
+    if not isinstance(claim, str):
+        raise ClaimValidationError("Claim must be a string.")
+    cleaned = claim.strip()
+    if not cleaned:
+        raise ClaimValidationError("Claim must not be empty or whitespace-only.")
+    if len(cleaned) > max_length:
+        raise ClaimValidationError(
+            f"Claim exceeds maximum length of {max_length} characters (got {len(cleaned)})."
+        )
+    return cleaned
 
 
 class MisinformationVerifier:
     """Core evidence-grounded misinformation verification system."""
 
-    def __init__(self, config: Optional[Union[Dict[str, Any], str, Path]] = None, config_path: str = "configs/default.yaml"):
+    def __init__(
+        self,
+        config: Optional[Union[Dict[str, Any], str, Path]] = None,
+        config_path: str = "default",
+        max_claim_length: int = DEFAULT_MAX_CLAIM_LENGTH,
+    ):
         if isinstance(config, (str, Path)):
-            self.config = load_config(config)
+            self.config = copy.deepcopy(load_config(config))
         elif isinstance(config, dict):
-            self.config = config
+            self.config = copy.deepcopy(validate_config_schema(config))
+        elif config is None:
+            self.config = copy.deepcopy(load_config(config_path))
         else:
-            self.config = load_config(config_path)
+            raise ConfigurationError("Verifier 'config' must be a dict, config name, or Path.")
+        self._warmup_lock = threading.RLock()
 
         # 1. Claim processing
         claim_cfg = self.config.get("claim_processing", {})
+        self.max_claim_length = int(claim_cfg.get("max_claim_length", max_claim_length))
         self.enable_decomposition = claim_cfg.get("enable_decomposition", True)
         self.decomposer = RuleBasedClaimDecomposer(
             min_tokens_for_split=claim_cfg.get("min_tokens_for_split", 8)
@@ -95,6 +126,7 @@ class MisinformationVerifier:
             self.reranker = CrossEncoderReranker(
                 model_name=rerank_cfg.get("model_name", "cross-encoder/ms-marco-MiniLM-L-6-v2"),
                 device=rerank_cfg.get("device", "auto"),
+                max_passages=rerank_cfg.get("max_passages_for_rerank"),
             )
         else:
             self.reranker = None
@@ -154,6 +186,21 @@ class MisinformationVerifier:
         # 10. Reasoning engine advisor
         self.reasoning_engine = get_reasoning_engine(self.config)
 
+    def warm_up(self) -> None:
+        """Eagerly initialize lazy ML models in a thread-safe manner."""
+        with self._warmup_lock:
+            if self.use_retrieval and self.dense is not None and self.retrieval_mode in ("dense", "hybrid"):
+                self.dense._ensure_model()
+            if self.use_reranking and self.reranker is not None:
+                self.reranker._ensure_model()
+            if self.nli_classifier is not None:
+                self.nli_classifier._ensure_model()
+
+    def close(self) -> None:
+        """Release per-instance references during lifecycle shutdown."""
+        # Shared models in ThreadSafeModelCache are managed separately via reset_model_cache().
+        pass
+
     def _retrieve_candidates(self, query: str) -> List[EvidencePassage]:
         """Retrieve candidate passages using the active retrieval strategy."""
         if not self.use_retrieval or not self.corpus_manager:
@@ -167,13 +214,37 @@ class MisinformationVerifier:
             return self.hybrid.search(query, top_k=self.top_k_candidates)
         return []
 
-    def verify_single_proposition(self, claim_text: str) -> Dict[str, Any]:
+    def _retrieve_candidates_multi(self, queries: List[str]) -> List[EvidencePassage]:
+        """Retrieve and merge candidates across one or more queries, keeping max score per doc."""
+        if len(queries) <= 1:
+            return self._retrieve_candidates(queries[0]) if queries else []
+
+        best_by_id: Dict[str, EvidencePassage] = {}
+        for q in queries:
+            for passage in self._retrieve_candidates(q):
+                existing = best_by_id.get(passage.id)
+                if existing is None or passage.retrieval_score > existing.retrieval_score:
+                    best_by_id[passage.id] = passage
+
+        merged = sorted(best_by_id.values(), key=lambda p: p.retrieval_score, reverse=True)
+        return merged[: self.top_k_candidates]
+
+    def verify_single_proposition(
+        self,
+        claim_text: str,
+        extra_retrieval_queries: Optional[List[str]] = None,
+    ) -> Dict[str, Any]:
         """Execute verification pipeline on a single atomic claim proposition."""
         log_stage("CLAIM", claim_text)
 
         # Stage 1: Retrieval
         log_stage("RETRIEVAL", f"Retrieving candidates (mode={self.retrieval_mode})")
-        candidates = self._retrieve_candidates(claim_text)
+        queries = [claim_text]
+        if extra_retrieval_queries:
+            for eq in extra_retrieval_queries:
+                if eq and eq not in queries:
+                    queries.append(eq)
+        candidates = self._retrieve_candidates_multi(queries)
         log_stage("RETRIEVAL", f"Retrieved {len(candidates)} candidate passage(s)")
 
         # Stage 1.5: Evidence Granularity Segmentation
@@ -293,6 +364,8 @@ class MisinformationVerifier:
 
     def verify(self, claim: str) -> VerificationResult:
         """Main verification entrypoint for any textual claim."""
+        max_len = getattr(self, "max_claim_length", DEFAULT_MAX_CLAIM_LENGTH)
+        claim = validate_claim(claim, max_length=max_len)
         log_stage("CLAIM", f"Incoming claim: '{claim}'")
 
         # Claim decomposition
@@ -309,8 +382,12 @@ class MisinformationVerifier:
         all_evidence: List[EvidencePassage] = []
         any_conflict = False
 
+        extra_queries = [claim] if len(subclaims) > 1 else None
         for sub in subclaims:
-            res = self.verify_single_proposition(sub.text)
+            if extra_queries:
+                res = self.verify_single_proposition(sub.text, extra_retrieval_queries=extra_queries)
+            else:
+                res = self.verify_single_proposition(sub.text)
             sub.verdict = res["verdict"]
             sub.confidence = res["confidence"]
             subclaim_results.append(res)
