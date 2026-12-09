@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "category": "expanded_corpus_evaluations",
+  "note": "Archived validated outputs from Phase 3.3.4 / Phase 3.4.x scratch runs. The expanded corpus is a 982-document dev_pool-selected Wikipedia snapshot (seed 42), not unrestricted open-domain coverage.",
+  "artifacts": [
+    {
+      "filename": "phase_3_4_2_budget_eval.json",
+      "file_sha256": "326ba0492e6c88a213218467b14c2c05258879f9e163e9464a43f50a07e159c2",
+      "scope": "exploratory_research_evaluation",
+      "historical_scratch_origin": "scratch/phase_3_4_2_budget_eval.json",
+      "generating_script": "scratch/eval_expanded_budgets.py (adapted into scripts/evaluation/eval_passage_budgets.py)",
+      "dataset_and_splits": [
+        "data/processed/dev.jsonl",
+        "data/processed/test.jsonl"
+      ],
+      "config_profile": "expanded (configs/expanded.yaml with in-memory budget overrides: null, 200, 160, 120)",
+      "corpus_sha256": "b8476895c0742d4135c11b604efb1c2fb1cdf28e21aaf4f12b900dd61ace2eb9",
+      "index_sha256": {
+        "bm25": "0e38b0796b5afd13aa10e2a02718565389a2f873a8e4031a59febc5df56b6043",
+        "dense": "1e7b7a2b95a814e3d99026755e6d740b20f6d19ef098c97f3d42513200434fb8d"
+      },
+      "caveats": [
+        "Test split results are exploratory because budgets were compared across dev and test."
+      ]
+    }
+  ],
+  "referenced_outputs_in_audits": [
+    {
+      "description": "Baseline vs. expanded retrieval profile comparison (Phase 3.3.4 eval_baseline_vs_expanded.py)",
+      "reproduced_in": "results/audits/phase_3_4_4_e2e.json",
+      "reusable_script": "scripts/evaluation/eval_retrieval_profiles.py"
+    }
+  ]
+}

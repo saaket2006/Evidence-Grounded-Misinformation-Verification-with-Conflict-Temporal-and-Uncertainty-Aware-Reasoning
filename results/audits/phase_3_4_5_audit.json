@@ -1,0 +1,280 @@
+{
+  "datasets": {
+    "data/raw/fever_paper_dev.jsonl": {
+      "exists": true,
+      "bytes": 2168767,
+      "sha256": "41158707810008747946bf23471e82df53e77a513524b9e3ec1c2e674ef5ef8c",
+      "records": 9999,
+      "unique_ids": 9999,
+      "duplicates": 0
+    },
+    "data/raw/fever_dev.jsonl": {
+      "exists": true,
+      "bytes": 2168767,
+      "sha256": "41158707810008747946bf23471e82df53e77a513524b9e3ec1c2e674ef5ef8c",
+      "records": 9999,
+      "unique_ids": 9999,
+      "duplicates": 0
+    },
+    "data/processed/corpus.jsonl": {
+      "exists": true,
+      "bytes": 189873,
+      "sha256": "d5ddc108aa0d7675c1655502fdb938b09f6180d7d11abd31d76b7eb72daa46a8",
+      "records": 100,
+      "unique_ids": 100,
+      "duplicates": 0
+    },
+    "data/processed/dev.jsonl": {
+      "exists": true,
+      "bytes": 11902,
+      "sha256": "5d9feb0dd564712107c96e9b039fa6fab201dd8ef88301376f9df0514720d9a2",
+      "records": 30,
+      "unique_ids": 30,
+      "duplicates": 0
+    },
+    "data/processed/test.jsonl": {
+      "exists": true,
+      "bytes": 24284,
+      "sha256": "c4de807e558db814a8c0c3b36bf41367675e80737d028eaf6907ef79a7b0606f",
+      "records": 60,
+      "unique_ids": 60,
+      "duplicates": 0
+    },
+    "data/controlled/corpus.jsonl": {
+      "exists": true,
+      "bytes": 5035,
+      "sha256": "fbbf4be90f006d2994036f9f19c51867e77049699cdfc8e2b26f546046509d84",
+      "records": 20,
+      "unique_ids": 20,
+      "duplicates": 0
+    },
+    "data/controlled/train.jsonl": {
+      "exists": true,
+      "bytes": 971,
+      "sha256": "ae6e51d5a4caed77aff5914c5bfff075179f38205d2f446e69615c7e9ee1ae56",
+      "records": 4,
+      "unique_ids": 4,
+      "duplicates": 0
+    },
+    "data/controlled/dev.jsonl": {
+      "exists": true,
+      "bytes": 1583,
+      "sha256": "d3cb42a3223d3905bff805cf1355f93c6d4b561240ac070f4b2d2618a4e7aa09",
+      "records": 5,
+      "unique_ids": 5,
+      "duplicates": 0
+    },
+    "data/controlled/test.jsonl": {
+      "exists": true,
+      "bytes": 2498,
+      "sha256": "b7b70306979bf2c7703df0152728a92600dd352ca8ea2407442cbb65c80b2b9c",
+      "records": 9,
+      "unique_ids": 9,
+      "duplicates": 0
+    },
+    "data/raw/wiki_snapshots/fever_devpool_1000_seed42/articles.jsonl": {
+      "exists": true,
+      "bytes": 27177303,
+      "sha256": "22129ca4e7693fed966c1a6868efa16db4359daf7de6f6269702933818d832b0",
+      "records": 999,
+      "unique_ids": 999,
+      "duplicates": 0
+    },
+    "data/expanded/fever_devpool_1000_seed42/corpus.jsonl": {
+      "exists": true,
+      "bytes": 26538047,
+      "sha256": "b8476895c0742d4135c11b604efb1c2fb1cdf28e21aaf4f12b900dd61ace2eb9",
+      "records": 982,
+      "unique_ids": 982,
+      "duplicates": 0
+    }
+  },
+  "splits_overlap": {
+    "processed": {
+      "id_overlap": 0,
+      "claim_text_overlap": 0
+    },
+    "controlled": {
+      "id_overlap": 0,
+      "claim_text_overlap": 0
+    }
+  },
+  "indexes": {
+    "default": {
+      "corpus_docs": 100,
+      "corpus_sha256": "d5ddc108aa0d7675c1655502fdb938b09f6180d7d11abd31d76b7eb72daa46a8",
+      "bm25_docs": 100,
+      "bm25_unique_docs": 100,
+      "bm25_sha256_meta": "d5ddc108aa0d7675c1655502fdb938b09f6180d7d11abd31d76b7eb72daa46a8",
+      "bm25_format_version": "2.0",
+      "dense_shape": [
+        100,
+        384
+      ],
+      "dense_dtype": "torch.float32",
+      "dense_norm_min": 1.0,
+      "dense_norm_max": 1.0,
+      "dense_sha256_meta": "d5ddc108aa0d7675c1655502fdb938b09f6180d7d11abd31d76b7eb72daa46a8",
+      "dense_format_version": "2.0",
+      "alias_count": 100,
+      "dangling_aliases": []
+    },
+    "controlled": {
+      "corpus_docs": 20,
+      "corpus_sha256": "fbbf4be90f006d2994036f9f19c51867e77049699cdfc8e2b26f546046509d84",
+      "bm25_docs": 20,
+      "bm25_unique_docs": 20,
+      "bm25_sha256_meta": "fbbf4be90f006d2994036f9f19c51867e77049699cdfc8e2b26f546046509d84",
+      "bm25_format_version": "2.0",
+      "dense_shape": [
+        20,
+        384
+      ],
+      "dense_dtype": "torch.float32",
+      "dense_norm_min": 1.0,
+      "dense_norm_max": 1.0,
+      "dense_sha256_meta": "fbbf4be90f006d2994036f9f19c51867e77049699cdfc8e2b26f546046509d84",
+      "dense_format_version": "2.0",
+      "alias_count": 20,
+      "dangling_aliases": []
+    },
+    "expanded": {
+      "corpus_docs": 982,
+      "corpus_sha256": "b8476895c0742d4135c11b604efb1c2fb1cdf28e21aaf4f12b900dd61ace2eb9",
+      "bm25_docs": 982,
+      "bm25_unique_docs": 982,
+      "bm25_sha256_meta": "b8476895c0742d4135c11b604efb1c2fb1cdf28e21aaf4f12b900dd61ace2eb9",
+      "bm25_format_version": "2.0",
+      "dense_shape": [
+        982,
+        384
+      ],
+      "dense_dtype": "torch.float32",
+      "dense_norm_min": 1.0,
+      "dense_norm_max": 1.0,
+      "dense_sha256_meta": "b8476895c0742d4135c11b604efb1c2fb1cdf28e21aaf4f12b900dd61ace2eb9",
+      "dense_format_version": "2.0",
+      "alias_count": 991,
+      "dangling_aliases": []
+    }
+  },
+  "configs": {
+    "default": {
+      "max_passages_for_rerank": null,
+      "bm25_index_path": "data/indexes/bm25.json",
+      "dense_index_path": "data/indexes/dense_index.pt",
+      "reasoning_provider": "heuristic_rule_advisor"
+    },
+    "baseline": {
+      "max_passages_for_rerank": null,
+      "bm25_index_path": null,
+      "dense_index_path": null,
+      "reasoning_provider": null
+    },
+    "controlled": {
+      "max_passages_for_rerank": null,
+      "bm25_index_path": "data/controlled/indexes/bm25.json",
+      "dense_index_path": "data/controlled/indexes/dense_index.pt",
+      "reasoning_provider": "mock"
+    },
+    "expanded": {
+      "max_passages_for_rerank": null,
+      "bm25_index_path": "data/expanded/fever_devpool_1000_seed42/indexes/bm25.json",
+      "dense_index_path": "data/expanded/fever_devpool_1000_seed42/indexes/dense_index.pt",
+      "reasoning_provider": "mock"
+    }
+  },
+  "results_provenance": {
+    "results/baseline.json": {
+      "top_keys": [
+        "experiment_key",
+        "name",
+        "num_claims",
+        "llm_status",
+        "llm_calls_succeeded",
+        "verification_metrics",
+        "retrieval_metrics",
+        "calibration_metrics",
+        "abstention_metrics",
+        "claims_evaluated"
+      ],
+      "has_corpus_sha256": false,
+      "has_config_snapshot": false,
+      "num_claims": 60
+    },
+    "results/evidence_aware.json": {
+      "top_keys": [
+        "experiment_key",
+        "name",
+        "num_claims",
+        "llm_status",
+        "llm_calls_succeeded",
+        "verification_metrics",
+        "retrieval_metrics",
+        "calibration_metrics",
+        "abstention_metrics",
+        "claims_evaluated"
+      ],
+      "has_corpus_sha256": false,
+      "has_config_snapshot": false,
+      "num_claims": 60
+    },
+    "results/temporal_conflict.json": {
+      "top_keys": [
+        "experiment_key",
+        "name",
+        "num_claims",
+        "llm_status",
+        "llm_calls_succeeded",
+        "verification_metrics",
+        "retrieval_metrics",
+        "calibration_metrics",
+        "abstention_metrics",
+        "claims_evaluated"
+      ],
+      "has_corpus_sha256": false,
+      "has_config_snapshot": false,
+      "num_claims": 60
+    },
+    "results/full_system.json": {
+      "top_keys": [
+        "experiment_key",
+        "name",
+        "num_claims",
+        "llm_status",
+        "llm_calls_succeeded",
+        "verification_metrics",
+        "retrieval_metrics",
+        "calibration_metrics",
+        "abstention_metrics",
+        "claims_evaluated"
+      ],
+      "has_corpus_sha256": false,
+      "has_config_snapshot": false,
+      "num_claims": 60
+    },
+    "results/controlled/full_system.json": {
+      "top_keys": [
+        "experiment_key",
+        "name",
+        "num_claims",
+        "llm_status",
+        "llm_calls_succeeded",
+        "verification_metrics",
+        "retrieval_metrics",
+        "calibration_metrics",
+        "abstention_metrics",
+        "claims_evaluated"
+      ],
+      "has_corpus_sha256": false,
+      "has_config_snapshot": false,
+      "num_claims": 9
+    }
+  },
+  "manifest_consistency": {
+    "snapshot_agg_hash_matches_expanded_manifest": true,
+    "expanded_corpus_hash_matches_manifest": true,
+    "expanded_count_matches_manifest": true,
+    "test_data_accessed_in_snapshot": false
+  }
+}

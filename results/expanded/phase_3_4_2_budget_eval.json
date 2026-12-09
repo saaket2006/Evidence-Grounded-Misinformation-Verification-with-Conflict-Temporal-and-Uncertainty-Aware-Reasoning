@@ -1,0 +1,765 @@
+{
+  "null": {
+    "budget": null,
+    "splits": {
+      "dev": {
+        "num_claims": 30,
+        "avg_passages_rerank": 3933.87,
+        "max_passages_rerank": 6401,
+        "rerank_total_s": 133.0745,
+        "rerank_per_claim_ms": 4435.82,
+        "e2e_total_s": 136.251,
+        "e2e_per_claim_ms": 4541.7,
+        "avg_rss_mb": 1502.27,
+        "peak_rss_mb": 1506.77,
+        "all_claims": {
+          "count": 30,
+          "accuracy": 0.4,
+          "macro_f1": 0.375
+        },
+        "all_verifiable": {
+          "count": 20,
+          "accuracy": 0.55,
+          "macro_f1": 0.4123,
+          "candidate_recall@20": 0.925,
+          "recall@5": 0.9,
+          "precision@5": 0.725,
+          "mrr": 0.8917,
+          "ndcg@5": 0.8679
+        },
+        "in_corpus_verifiable": {
+          "count": 18,
+          "accuracy": 0.6111,
+          "macro_f1": 0.437,
+          "candidate_recall@20": 1.0,
+          "recall@5": 0.9722,
+          "precision@5": 0.75,
+          "mrr": 0.9352,
+          "ndcg@5": 0.9302
+        },
+        "absent_verifiable": {
+          "count": 2,
+          "accuracy": 0.0,
+          "macro_f1": 0.0,
+          "candidate_recall@20": 0.25,
+          "recall@5": 0.25,
+          "precision@5": 0.5,
+          "mrr": 0.5,
+          "ndcg@5": 0.3066
+        },
+        "nei_claims": {
+          "count": 10,
+          "accuracy": 0.1,
+          "macro_f1": 0.0606
+        },
+        "verdict_changes_vs_null": [],
+        "retrieval_regressions_vs_null": []
+      },
+      "test": {
+        "num_claims": 60,
+        "avg_passages_rerank": 4032.0,
+        "max_passages_rerank": 8261,
+        "rerank_total_s": 292.0171,
+        "rerank_per_claim_ms": 4866.95,
+        "e2e_total_s": 297.8331,
+        "e2e_per_claim_ms": 4963.89,
+        "avg_rss_mb": 1445.55,
+        "peak_rss_mb": 1514.94,
+        "all_claims": {
+          "count": 60,
+          "accuracy": 0.5,
+          "macro_f1": 0.4603
+        },
+        "all_verifiable": {
+          "count": 40,
+          "accuracy": 0.625,
+          "macro_f1": 0.4417,
+          "candidate_recall@20": 0.975,
+          "recall@5": 0.975,
+          "precision@5": 0.7488,
+          "mrr": 0.975,
+          "ndcg@5": 0.9622
+        },
+        "in_corpus_verifiable": {
+          "count": 38,
+          "accuracy": 0.6316,
+          "macro_f1": 0.4395,
+          "candidate_recall@20": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.7355,
+          "mrr": 0.9737,
+          "ndcg@5": 0.9806
+        },
+        "absent_verifiable": {
+          "count": 2,
+          "accuracy": 0.5,
+          "macro_f1": 0.2222,
+          "candidate_recall@20": 0.5,
+          "recall@5": 0.5,
+          "precision@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 0.6131
+        },
+        "nei_claims": {
+          "count": 20,
+          "accuracy": 0.25,
+          "macro_f1": 0.1333
+        },
+        "verdict_changes_vs_null": [],
+        "retrieval_regressions_vs_null": []
+      }
+    }
+  },
+  "200": {
+    "budget": 200,
+    "splits": {
+      "dev": {
+        "num_claims": 30,
+        "avg_passages_rerank": 200.0,
+        "max_passages_rerank": 200,
+        "rerank_total_s": 9.3735,
+        "rerank_per_claim_ms": 312.45,
+        "e2e_total_s": 12.3203,
+        "e2e_per_claim_ms": 410.68,
+        "avg_rss_mb": 1281.61,
+        "peak_rss_mb": 1514.94,
+        "all_claims": {
+          "count": 30,
+          "accuracy": 0.4,
+          "macro_f1": 0.3837
+        },
+        "all_verifiable": {
+          "count": 20,
+          "accuracy": 0.55,
+          "macro_f1": 0.4234,
+          "candidate_recall@20": 0.925,
+          "recall@5": 0.9,
+          "precision@5": 0.5875,
+          "mrr": 0.8917,
+          "ndcg@5": 0.8679
+        },
+        "in_corpus_verifiable": {
+          "count": 18,
+          "accuracy": 0.6111,
+          "macro_f1": 0.4497,
+          "candidate_recall@20": 1.0,
+          "recall@5": 0.9722,
+          "precision@5": 0.5972,
+          "mrr": 0.9352,
+          "ndcg@5": 0.9302
+        },
+        "absent_verifiable": {
+          "count": 2,
+          "accuracy": 0.0,
+          "macro_f1": 0.0,
+          "candidate_recall@20": 0.25,
+          "recall@5": 0.25,
+          "precision@5": 0.5,
+          "mrr": 0.5,
+          "ndcg@5": 0.3066
+        },
+        "nei_claims": {
+          "count": 10,
+          "accuracy": 0.1,
+          "macro_f1": 0.0606
+        },
+        "verdict_changes_vs_null": [
+          {
+            "id": "fever_149902",
+            "claim": "Hourglass is performed by an Australian singer-songwriter.",
+            "true_label": "CONTRADICTED",
+            "ref_pred": "SUPPORTED",
+            "new_pred": "INSUFFICIENT_EVIDENCE"
+          }
+        ],
+        "retrieval_regressions_vs_null": [
+          {
+            "id": "fever_186882",
+            "claim": "Live Through This has only been sold in Australia.",
+            "gold_sets": [
+              [
+                "wiki_live_through_this"
+              ]
+            ],
+            "ref_ret_docs": [
+              "wiki_pink_singer",
+              "wiki_live_through_this",
+              "wiki_australia_2008_film"
+            ],
+            "new_ret_docs": [
+              "wiki_pink_singer",
+              "wiki_australia_2008_film",
+              "wiki_live_through_this"
+            ],
+            "ref_recall@5": 1.0,
+            "new_recall@5": 1.0,
+            "ref_mrr": 0.5,
+            "new_mrr": 0.3333
+          }
+        ]
+      },
+      "test": {
+        "num_claims": 60,
+        "avg_passages_rerank": 200.0,
+        "max_passages_rerank": 200,
+        "rerank_total_s": 18.5237,
+        "rerank_per_claim_ms": 308.73,
+        "e2e_total_s": 24.8579,
+        "e2e_per_claim_ms": 414.3,
+        "avg_rss_mb": 1280.28,
+        "peak_rss_mb": 1514.94,
+        "all_claims": {
+          "count": 60,
+          "accuracy": 0.5,
+          "macro_f1": 0.4691
+        },
+        "all_verifiable": {
+          "count": 40,
+          "accuracy": 0.6,
+          "macro_f1": 0.4329,
+          "candidate_recall@20": 0.975,
+          "recall@5": 0.975,
+          "precision@5": 0.6863,
+          "mrr": 0.9625,
+          "ndcg@5": 0.953
+        },
+        "in_corpus_verifiable": {
+          "count": 38,
+          "accuracy": 0.6053,
+          "macro_f1": 0.4306,
+          "candidate_recall@20": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.6697,
+          "mrr": 0.9605,
+          "ndcg@5": 0.9709
+        },
+        "absent_verifiable": {
+          "count": 2,
+          "accuracy": 0.5,
+          "macro_f1": 0.2222,
+          "candidate_recall@20": 0.5,
+          "recall@5": 0.5,
+          "precision@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 0.6131
+        },
+        "nei_claims": {
+          "count": 20,
+          "accuracy": 0.3,
+          "macro_f1": 0.1538
+        },
+        "verdict_changes_vs_null": [
+          {
+            "id": "fever_165257",
+            "claim": "Phillip Glass has written eleven popular concertos.",
+            "true_label": "INSUFFICIENT_EVIDENCE",
+            "ref_pred": "CONTRADICTED",
+            "new_pred": "INSUFFICIENT_EVIDENCE"
+          },
+          {
+            "id": "fever_101212",
+            "claim": "Aarhus is the ball of Aarhus municipality.",
+            "true_label": "CONTRADICTED",
+            "ref_pred": "CONTRADICTED",
+            "new_pred": "INSUFFICIENT_EVIDENCE"
+          }
+        ],
+        "retrieval_regressions_vs_null": [
+          {
+            "id": "fever_171627",
+            "claim": "Dave Gibbons has always been unable to write.",
+            "gold_sets": [
+              [
+                "wiki_dave_gibbons"
+              ]
+            ],
+            "ref_ret_docs": [
+              "wiki_dave_gibbons",
+              "wiki_2000_ad_comics"
+            ],
+            "new_ret_docs": [
+              "wiki_2000_ad_comics",
+              "wiki_dave_gibbons"
+            ],
+            "ref_recall@5": 1.0,
+            "new_recall@5": 1.0,
+            "ref_mrr": 1.0,
+            "new_mrr": 0.5
+          }
+        ]
+      }
+    }
+  },
+  "160": {
+    "budget": 160,
+    "splits": {
+      "dev": {
+        "num_claims": 30,
+        "avg_passages_rerank": 160.0,
+        "max_passages_rerank": 160,
+        "rerank_total_s": 7.5419,
+        "rerank_per_claim_ms": 251.4,
+        "e2e_total_s": 10.7699,
+        "e2e_per_claim_ms": 359.0,
+        "avg_rss_mb": 1274.76,
+        "peak_rss_mb": 1514.94,
+        "all_claims": {
+          "count": 30,
+          "accuracy": 0.4333,
+          "macro_f1": 0.4229
+        },
+        "all_verifiable": {
+          "count": 20,
+          "accuracy": 0.55,
+          "macro_f1": 0.4111,
+          "candidate_recall@20": 0.925,
+          "recall@5": 0.9,
+          "precision@5": 0.5875,
+          "mrr": 0.8917,
+          "ndcg@5": 0.8679
+        },
+        "in_corpus_verifiable": {
+          "count": 18,
+          "accuracy": 0.6111,
+          "macro_f1": 0.4361,
+          "candidate_recall@20": 1.0,
+          "recall@5": 0.9722,
+          "precision@5": 0.5972,
+          "mrr": 0.9352,
+          "ndcg@5": 0.9302
+        },
+        "absent_verifiable": {
+          "count": 2,
+          "accuracy": 0.0,
+          "macro_f1": 0.0,
+          "candidate_recall@20": 0.25,
+          "recall@5": 0.25,
+          "precision@5": 0.5,
+          "mrr": 0.5,
+          "ndcg@5": 0.3066
+        },
+        "nei_claims": {
+          "count": 10,
+          "accuracy": 0.2,
+          "macro_f1": 0.1111
+        },
+        "verdict_changes_vs_null": [
+          {
+            "id": "fever_149902",
+            "claim": "Hourglass is performed by an Australian singer-songwriter.",
+            "true_label": "CONTRADICTED",
+            "ref_pred": "SUPPORTED",
+            "new_pred": "INSUFFICIENT_EVIDENCE"
+          },
+          {
+            "id": "fever_125709",
+            "claim": "Shadowhunters began its second season in Zambia.",
+            "true_label": "INSUFFICIENT_EVIDENCE",
+            "ref_pred": "CONTRADICTED",
+            "new_pred": "INSUFFICIENT_EVIDENCE"
+          },
+          {
+            "id": "fever_215490",
+            "claim": "One host of Weekly Idol is a comedian.",
+            "true_label": "SUPPORTED",
+            "ref_pred": "INSUFFICIENT_EVIDENCE",
+            "new_pred": "CONTRADICTED"
+          }
+        ],
+        "retrieval_regressions_vs_null": [
+          {
+            "id": "fever_186882",
+            "claim": "Live Through This has only been sold in Australia.",
+            "gold_sets": [
+              [
+                "wiki_live_through_this"
+              ]
+            ],
+            "ref_ret_docs": [
+              "wiki_pink_singer",
+              "wiki_live_through_this",
+              "wiki_australia_2008_film"
+            ],
+            "new_ret_docs": [
+              "wiki_pink_singer",
+              "wiki_australia_2008_film",
+              "wiki_live_through_this"
+            ],
+            "ref_recall@5": 1.0,
+            "new_recall@5": 1.0,
+            "ref_mrr": 0.5,
+            "new_mrr": 0.3333
+          }
+        ]
+      },
+      "test": {
+        "num_claims": 60,
+        "avg_passages_rerank": 160.0,
+        "max_passages_rerank": 160,
+        "rerank_total_s": 16.0166,
+        "rerank_per_claim_ms": 266.94,
+        "e2e_total_s": 22.6856,
+        "e2e_per_claim_ms": 378.09,
+        "avg_rss_mb": 822.89,
+        "peak_rss_mb": 1514.94,
+        "all_claims": {
+          "count": 60,
+          "accuracy": 0.4833,
+          "macro_f1": 0.457
+        },
+        "all_verifiable": {
+          "count": 40,
+          "accuracy": 0.575,
+          "macro_f1": 0.4174,
+          "candidate_recall@20": 0.975,
+          "recall@5": 0.975,
+          "precision@5": 0.6675,
+          "mrr": 0.95,
+          "ndcg@5": 0.9438
+        },
+        "in_corpus_verifiable": {
+          "count": 38,
+          "accuracy": 0.5789,
+          "macro_f1": 0.4148,
+          "candidate_recall@20": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.65,
+          "mrr": 0.9474,
+          "ndcg@5": 0.9612
+        },
+        "absent_verifiable": {
+          "count": 2,
+          "accuracy": 0.5,
+          "macro_f1": 0.2222,
+          "candidate_recall@20": 0.5,
+          "recall@5": 0.5,
+          "precision@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 0.6131
+        },
+        "nei_claims": {
+          "count": 20,
+          "accuracy": 0.3,
+          "macro_f1": 0.1538
+        },
+        "verdict_changes_vs_null": [
+          {
+            "id": "fever_171627",
+            "claim": "Dave Gibbons has always been unable to write.",
+            "true_label": "CONTRADICTED",
+            "ref_pred": "CONTRADICTED",
+            "new_pred": "INSUFFICIENT_EVIDENCE"
+          },
+          {
+            "id": "fever_6684",
+            "claim": "Colin Kaepernick is a starting quarterback for the San Francisco 49ers.",
+            "true_label": "SUPPORTED",
+            "ref_pred": "INSUFFICIENT_EVIDENCE",
+            "new_pred": "CONTRADICTED"
+          },
+          {
+            "id": "fever_165257",
+            "claim": "Phillip Glass has written eleven popular concertos.",
+            "true_label": "INSUFFICIENT_EVIDENCE",
+            "ref_pred": "CONTRADICTED",
+            "new_pred": "INSUFFICIENT_EVIDENCE"
+          },
+          {
+            "id": "fever_101212",
+            "claim": "Aarhus is the ball of Aarhus municipality.",
+            "true_label": "CONTRADICTED",
+            "ref_pred": "CONTRADICTED",
+            "new_pred": "INSUFFICIENT_EVIDENCE"
+          }
+        ],
+        "retrieval_regressions_vs_null": [
+          {
+            "id": "fever_171627",
+            "claim": "Dave Gibbons has always been unable to write.",
+            "gold_sets": [
+              [
+                "wiki_dave_gibbons"
+              ]
+            ],
+            "ref_ret_docs": [
+              "wiki_dave_gibbons",
+              "wiki_2000_ad_comics"
+            ],
+            "new_ret_docs": [
+              "wiki_2000_ad_comics",
+              "wiki_dave_gibbons"
+            ],
+            "ref_recall@5": 1.0,
+            "new_recall@5": 1.0,
+            "ref_mrr": 1.0,
+            "new_mrr": 0.5
+          },
+          {
+            "id": "fever_5466",
+            "claim": "Due Date was shot in Los Angeles, Alabama.",
+            "gold_sets": [
+              [
+                "wiki_due_date"
+              ]
+            ],
+            "ref_ret_docs": [
+              "wiki_due_date",
+              "wiki_alabama",
+              "wiki_knocked_up"
+            ],
+            "new_ret_docs": [
+              "wiki_alabama",
+              "wiki_due_date",
+              "wiki_knocked_up",
+              "wiki_stanley_williams"
+            ],
+            "ref_recall@5": 1.0,
+            "new_recall@5": 1.0,
+            "ref_mrr": 1.0,
+            "new_mrr": 0.5
+          }
+        ]
+      }
+    }
+  },
+  "120": {
+    "budget": 120,
+    "splits": {
+      "dev": {
+        "num_claims": 30,
+        "avg_passages_rerank": 120.0,
+        "max_passages_rerank": 120,
+        "rerank_total_s": 6.2599,
+        "rerank_per_claim_ms": 208.66,
+        "e2e_total_s": 9.1841,
+        "e2e_per_claim_ms": 306.14,
+        "avg_rss_mb": 711.93,
+        "peak_rss_mb": 1514.94,
+        "all_claims": {
+          "count": 30,
+          "accuracy": 0.4333,
+          "macro_f1": 0.4247
+        },
+        "all_verifiable": {
+          "count": 20,
+          "accuracy": 0.55,
+          "macro_f1": 0.4234,
+          "candidate_recall@20": 0.925,
+          "recall@5": 0.9,
+          "precision@5": 0.55,
+          "mrr": 0.8917,
+          "ndcg@5": 0.8679
+        },
+        "in_corpus_verifiable": {
+          "count": 18,
+          "accuracy": 0.6111,
+          "macro_f1": 0.4497,
+          "candidate_recall@20": 1.0,
+          "recall@5": 0.9722,
+          "precision@5": 0.5556,
+          "mrr": 0.9352,
+          "ndcg@5": 0.9302
+        },
+        "absent_verifiable": {
+          "count": 2,
+          "accuracy": 0.0,
+          "macro_f1": 0.0,
+          "candidate_recall@20": 0.25,
+          "recall@5": 0.25,
+          "precision@5": 0.5,
+          "mrr": 0.5,
+          "ndcg@5": 0.3066
+        },
+        "nei_claims": {
+          "count": 10,
+          "accuracy": 0.2,
+          "macro_f1": 0.1111
+        },
+        "verdict_changes_vs_null": [
+          {
+            "id": "fever_149902",
+            "claim": "Hourglass is performed by an Australian singer-songwriter.",
+            "true_label": "CONTRADICTED",
+            "ref_pred": "SUPPORTED",
+            "new_pred": "INSUFFICIENT_EVIDENCE"
+          },
+          {
+            "id": "fever_125709",
+            "claim": "Shadowhunters began its second season in Zambia.",
+            "true_label": "INSUFFICIENT_EVIDENCE",
+            "ref_pred": "CONTRADICTED",
+            "new_pred": "INSUFFICIENT_EVIDENCE"
+          },
+          {
+            "id": "fever_215490",
+            "claim": "One host of Weekly Idol is a comedian.",
+            "true_label": "SUPPORTED",
+            "ref_pred": "INSUFFICIENT_EVIDENCE",
+            "new_pred": "CONTRADICTED"
+          },
+          {
+            "id": "fever_172090",
+            "claim": "Selena Gomez & the Scene's first record was put out in September.",
+            "true_label": "SUPPORTED",
+            "ref_pred": "CONTRADICTED",
+            "new_pred": "INSUFFICIENT_EVIDENCE"
+          }
+        ],
+        "retrieval_regressions_vs_null": [
+          {
+            "id": "fever_186882",
+            "claim": "Live Through This has only been sold in Australia.",
+            "gold_sets": [
+              [
+                "wiki_live_through_this"
+              ]
+            ],
+            "ref_ret_docs": [
+              "wiki_pink_singer",
+              "wiki_live_through_this",
+              "wiki_australia_2008_film"
+            ],
+            "new_ret_docs": [
+              "wiki_pink_singer",
+              "wiki_australia_2008_film",
+              "wiki_live_through_this",
+              "wiki_roar_song"
+            ],
+            "ref_recall@5": 1.0,
+            "new_recall@5": 1.0,
+            "ref_mrr": 0.5,
+            "new_mrr": 0.3333
+          }
+        ]
+      },
+      "test": {
+        "num_claims": 60,
+        "avg_passages_rerank": 120.0,
+        "max_passages_rerank": 120,
+        "rerank_total_s": 12.5347,
+        "rerank_per_claim_ms": 208.91,
+        "e2e_total_s": 18.8863,
+        "e2e_per_claim_ms": 314.77,
+        "avg_rss_mb": 712.92,
+        "peak_rss_mb": 1514.94,
+        "all_claims": {
+          "count": 60,
+          "accuracy": 0.4833,
+          "macro_f1": 0.457
+        },
+        "all_verifiable": {
+          "count": 40,
+          "accuracy": 0.575,
+          "macro_f1": 0.4174,
+          "candidate_recall@20": 0.975,
+          "recall@5": 0.975,
+          "precision@5": 0.655,
+          "mrr": 0.95,
+          "ndcg@5": 0.9438
+        },
+        "in_corpus_verifiable": {
+          "count": 38,
+          "accuracy": 0.5789,
+          "macro_f1": 0.4148,
+          "candidate_recall@20": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.6368,
+          "mrr": 0.9474,
+          "ndcg@5": 0.9612
+        },
+        "absent_verifiable": {
+          "count": 2,
+          "accuracy": 0.5,
+          "macro_f1": 0.2222,
+          "candidate_recall@20": 0.5,
+          "recall@5": 0.5,
+          "precision@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 0.6131
+        },
+        "nei_claims": {
+          "count": 20,
+          "accuracy": 0.3,
+          "macro_f1": 0.1538
+        },
+        "verdict_changes_vs_null": [
+          {
+            "id": "fever_171627",
+            "claim": "Dave Gibbons has always been unable to write.",
+            "true_label": "CONTRADICTED",
+            "ref_pred": "CONTRADICTED",
+            "new_pred": "INSUFFICIENT_EVIDENCE"
+          },
+          {
+            "id": "fever_6684",
+            "claim": "Colin Kaepernick is a starting quarterback for the San Francisco 49ers.",
+            "true_label": "SUPPORTED",
+            "ref_pred": "INSUFFICIENT_EVIDENCE",
+            "new_pred": "CONTRADICTED"
+          },
+          {
+            "id": "fever_165257",
+            "claim": "Phillip Glass has written eleven popular concertos.",
+            "true_label": "INSUFFICIENT_EVIDENCE",
+            "ref_pred": "CONTRADICTED",
+            "new_pred": "INSUFFICIENT_EVIDENCE"
+          },
+          {
+            "id": "fever_101212",
+            "claim": "Aarhus is the ball of Aarhus municipality.",
+            "true_label": "CONTRADICTED",
+            "ref_pred": "CONTRADICTED",
+            "new_pred": "INSUFFICIENT_EVIDENCE"
+          }
+        ],
+        "retrieval_regressions_vs_null": [
+          {
+            "id": "fever_171627",
+            "claim": "Dave Gibbons has always been unable to write.",
+            "gold_sets": [
+              [
+                "wiki_dave_gibbons"
+              ]
+            ],
+            "ref_ret_docs": [
+              "wiki_dave_gibbons",
+              "wiki_2000_ad_comics"
+            ],
+            "new_ret_docs": [
+              "wiki_2000_ad_comics",
+              "wiki_dave_gibbons"
+            ],
+            "ref_recall@5": 1.0,
+            "new_recall@5": 1.0,
+            "ref_mrr": 1.0,
+            "new_mrr": 0.5
+          },
+          {
+            "id": "fever_5466",
+            "claim": "Due Date was shot in Los Angeles, Alabama.",
+            "gold_sets": [
+              [
+                "wiki_due_date"
+              ]
+            ],
+            "ref_ret_docs": [
+              "wiki_due_date",
+              "wiki_alabama",
+              "wiki_knocked_up"
+            ],
+            "new_ret_docs": [
+              "wiki_alabama",
+              "wiki_due_date",
+              "wiki_knocked_up",
+              "wiki_stanley_williams"
+            ],
+            "ref_recall@5": 1.0,
+            "new_recall@5": 1.0,
+            "ref_mrr": 1.0,
+            "new_mrr": 0.5
+          }
+        ]
+      }
+    }
+  }
+}

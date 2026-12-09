@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.0",
+  "purpose": "Factual provenance sidecar for historical committed result artifacts preserved unchanged during Phase 3.5.",
+  "policy": "Historical result JSONs are preserved byte-identical. Fields not recorded in the original artifacts (e.g., exact git commit, run timestamp, runtime corpus/index SHA-256, and environment) are explicitly marked null/unrecorded rather than reconstructed.",
+  "artifacts": {
+    "results/baseline.json": {
+      "file_sha256": "bf452c0dc4877008c4d48e596c2c99d6b7e5720afcbc93668c85d5809f78bee0",
+      "experiment_key": "baseline",
+      "name": "Experiment A: Baseline Direct Classifier",
+      "num_claims": 60,
+      "dataset_split": "data/processed/test.jsonl",
+      "config_profile": "default",
+      "generating_script": "scripts/run_experiments.py",
+      "evaluation_timestamp": null,
+      "git_commit": null,
+      "corpus_sha256_at_run_time": null,
+      "index_hashes_at_run_time": null,
+      "environment": null,
+      "missing_provenance_fields": [
+        "evaluation_timestamp",
+        "git_commit",
+        "corpus_sha256_at_run_time",
+        "index_hashes_at_run_time",
+        "environment",
+        "random_seed"
+      ]
+    },
+    "results/evidence_aware.json": {
+      "file_sha256": "d146babccb768ac30fdca1a50588e48a0ee9ea3bbb8059ad3a3d3c9ac2c78f96",
+      "experiment_key": "evidence_aware",
+      "name": "Experiment B: Evidence-Aware (Retrieval + NLI)",
+      "num_claims": 60,
+      "dataset_split": "data/processed/test.jsonl",
+      "config_profile": "default",
+      "generating_script": "scripts/run_experiments.py",
+      "evaluation_timestamp": null,
+      "git_commit": null,
+      "corpus_sha256_at_run_time": null,
+      "index_hashes_at_run_time": null,
+      "environment": null,
+      "missing_provenance_fields": [
+        "evaluation_timestamp",
+        "git_commit",
+        "corpus_sha256_at_run_time",
+        "index_hashes_at_run_time",
+        "environment",
+        "random_seed"
+      ]
+    },
+    "results/temporal_conflict.json": {
+      "file_sha256": "5a59436ce05758cd65511acb804ad9798fec1fadc97ff8ae01354df2f1e4ca8d",
+      "experiment_key": "temporal_conflict",
+      "name": "Experiment C: Conflict- & Temporal-Aware",
+      "num_claims": 60,
+      "dataset_split": "data/processed/test.jsonl",
+      "config_profile": "default",
+      "generating_script": "scripts/run_experiments.py",
+      "evaluation_timestamp": null,
+      "git_commit": null,
+      "corpus_sha256_at_run_time": null,
+      "index_hashes_at_run_time": null,
+      "environment": null,
+      "missing_provenance_fields": [
+        "evaluation_timestamp",
+        "git_commit",
+        "corpus_sha256_at_run_time",
+        "index_hashes_at_run_time",
+        "environment",
+        "random_seed"
+      ]
+    },
+    "results/full_system.json": {
+      "file_sha256": "d7867343df157ac5f66ca79c08319bb8438d7ac59b7ef3aca3a2d0b5b1e8fd6a",
+      "experiment_key": "full_system",
+      "name": "Experiment D: Full Proposed System (with Uncertainty & Abstention)",
+      "num_claims": 60,
+      "dataset_split": "data/processed/test.jsonl",
+      "config_profile": "default",
+      "generating_script": "scripts/run_experiments.py",
+      "evaluation_timestamp": null,
+      "git_commit": null,
+      "corpus_sha256_at_run_time": null,
+      "index_hashes_at_run_time": null,
+      "environment": null,
+      "missing_provenance_fields": [
+        "evaluation_timestamp",
+        "git_commit",
+        "corpus_sha256_at_run_time",
+        "index_hashes_at_run_time",
+        "environment",
+        "random_seed"
+      ]
+    },
+    "results/controlled/full_system.json": {
+      "file_sha256": "f18ef7e4883a22190aee705ee979d9bb8b1f49931af74c1bec801f0f5caf260d",
+      "experiment_key": "full_system",
+      "name": "Experiment D: Full Proposed System (with Uncertainty & Abstention)",
+      "num_claims": 9,
+      "dataset_split": "data/controlled/test.jsonl",
+      "config_profile": "controlled",
+      "generating_script": "scripts/run_experiments.py",
+      "evaluation_timestamp": null,
+      "git_commit": null,
+      "corpus_sha256_at_run_time": null,
+      "index_hashes_at_run_time": null,
+      "environment": null,
+      "missing_provenance_fields": [
+        "evaluation_timestamp",
+        "git_commit",
+        "corpus_sha256_at_run_time",
+        "index_hashes_at_run_time",
+        "environment",
+        "random_seed"
+      ]
+    }
+  }
+}

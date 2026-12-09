@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0",
+  "category": "diagnostic_and_regression_audits",
+  "note": "Archived diagnostic profiling, concurrency, end-to-end regression, and reproducibility audit outputs from Phase 3.4.x. These are audit/diagnostic records, not benchmark results.",
+  "artifacts": [
+    {
+      "filename": "phase_3_4_1_profile.json",
+      "file_sha256": "a3e61dbb90e60e40966ab743b51a67b8db1dad0bce3785cbfad63a0cefd1dd42",
+      "scope": "diagnostic_profile",
+      "historical_scratch_origin": "scratch/phase_3_4_1_profile.json",
+      "generating_script": "scratch/profile_pipeline.py (adapted into scripts/evaluation/profile_pipeline.py)",
+      "dataset_and_splits": [
+        "data/processed/dev.jsonl",
+        "data/processed/test.jsonl",
+        "data/controlled/dev.jsonl",
+        "data/controlled/test.jsonl"
+      ],
+      "config_profiles": ["default", "controlled", "expanded"],
+      "corpus_sha256": {
+        "default": "d5ddc108aa0d7675c1655502fdb938b09f6180d7d11abd31d76b7eb72daa46a8",
+        "controlled": "fbbf4be90f006d2994036f9f19c51867e2b26f546046509d84",
+        "expanded": "b8476895c0742d4135c11b604efb1c2fb1cdf28e21aaf4f12b900dd61ace2eb9"
+      },
+      "index_sha256": {
+        "default": {
+          "bm25": "a2da34da8c66a946d3b808cc185f336108ecd4337d7d2f93018f30a299f15ff7",
+          "dense": "c02e15934e597fca6bdb16e59f897fec7809acda3a5cbe19a458d110c89d3591"
+        },
+        "controlled": {
+          "bm25": "e99b9014cde0c511f870d2e2e79c8dcc6af86296bf3441b35597cc6c4b6743cd",
+          "dense": "46328beef68f1173ae48a045faa0116edf56d3920fa4c98bae0e5f2828b33c5f"
+        },
+        "expanded": {
+          "bm25": "0e38b0796b5afd13aa10e2a02718565389a2f873a8e4031a59febc5df56b6043",
+          "dense": "1e7b7a2b95a814e3d99026755e6d740b20f6d19ef098c97f3d42513200434fb8d"
+        }
+      }
+    },
+    {
+      "filename": "phase_3_4_3_concurrency.json",
+      "file_sha256": "93599aa500f8127ecf52eb0e6e2a31abb3140a478e9bd30fec62615f77c36f31",
+      "scope": "regression_audit",
+      "historical_scratch_origin": "scratch/phase_3_4_3_concurrency.json",
+      "generating_script": "scratch/test_phase_3_4_3_concurrency.py (archived in scratch)",
+      "dataset_and_splits": ["data/processed/dev.jsonl"],
+      "config_profiles": ["expanded"],
+      "corpus_sha256": {
+        "expanded": "b8476895c0742d4135c11b604efb1c2fb1cdf28e21aaf4f12b900dd61ace2eb9"
+      },
+      "index_sha256": {
+        "expanded": {
+          "bm25": "0e38b0796b5afd13aa10e2a02718565389a2f873a8e4031a59febc5df56b6043",
+          "dense": "1e7b7a2b95a814e3d99026755e6d740b20f6d19ef098c97f3d42513200434fb8d"
+        }
+      }
+    },
+    {
+      "filename": "phase_3_4_4_e2e.json",
+      "file_sha256": "8ca5fc7ab7c31ec1802ce9fef5c1b7b85cf9bc3cbc96081df1bb8ff16c85fa4a",
+      "scope": "regression_audit",
+      "historical_scratch_origin": "scratch/phase_3_4_4_e2e.json",
+      "generating_script": "scratch/run_phase_3_4_4_e2e.py (archived in scratch)",
+      "dataset_and_splits": [
+        "data/processed/dev.jsonl",
+        "data/processed/test.jsonl",
+        "data/controlled/test.jsonl"
+      ],
+      "config_profiles": ["default", "baseline", "controlled", "expanded"],
+      "corpus_sha256": {
+        "default": "d5ddc108aa0d7675c1655502fdb938b09f6180d7d11abd31d76b7eb72daa46a8",
+        "controlled": "fbbf4be90f006d2994036f9f19c51867e2b26f546046509d84",
+        "expanded": "b8476895c0742d4135c11b604efb1c2fb1cdf28e21aaf4f12b900dd61ace2eb9"
+      },
+      "index_sha256": {
+        "default": {
+          "bm25": "a2da34da8c66a946d3b808cc185f336108ecd4337d7d2f93018f30a299f15ff7",
+          "dense": "c02e15934e597fca6bdb16e59f897fec7809acda3a5cbe19a458d110c89d3591"
+        },
+        "controlled": {
+          "bm25": "e99b9014cde0c511f870d2e2e79c8dcc6af86296bf3441b35597cc6c4b6743cd",
+          "dense": "46328beef68f1173ae48a045faa0116edf56d3920fa4c98bae0e5f2828b33c5f"
+        },
+        "expanded": {
+          "bm25": "0e38b0796b5afd13aa10e2a02718565389a2f873a8e4031a59febc5df56b6043",
+          "dense": "1e7b7a2b95a814e3d99026755e6d740b20f6d19ef098c97f3d42513200434fb8d"
+        }
+      }
+    },
+    {
+      "filename": "phase_3_4_5_audit.json",
+      "file_sha256": "ee0e26f09e510f3ca4a1066ae8a71074e2271878afc86108a8a52b8991d19b44",
+      "scope": "reproducibility_audit",
+      "historical_scratch_origin": "scratch/phase_3_4_5_audit.json",
+      "generating_script": "Phase 3.4.5 read-only audit script (archived in scratch)",
+      "dataset_and_splits": [
+        "data/raw/fever_paper_dev.jsonl",
+        "data/processed/dev.jsonl",
+        "data/processed/test.jsonl",
+        "data/controlled/corpus.jsonl",
+        "data/processed/corpus.jsonl",
+        "data/expanded/fever_devpool_1000_seed42/corpus.jsonl"
+      ],
+      "config_profiles": ["default", "baseline", "controlled", "expanded"],
+      "corpus_sha256": {
+        "default": "d5ddc108aa0d7675c1655502fdb938b09f6180d7d11abd31d76b7eb72daa46a8",
+        "controlled": "fbbf4be90f006d2994036f9f19c51867e2b26f546046509d84",
+        "expanded": "b8476895c0742d4135c11b604efb1c2fb1cdf28e21aaf4f12b900dd61ace2eb9"
+      }
+    }
+  ]
+}

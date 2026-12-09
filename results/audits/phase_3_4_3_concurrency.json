@@ -1,0 +1,79 @@
+{
+  "cuda_available": true,
+  "device": "cuda",
+  "lifecycle_and_failure_tests": {
+    "concurrent_cache_single_load": true,
+    "failed_init_no_partial_cache": true,
+    "registry_reuse_same_config": true,
+    "registry_isolates_configs": true,
+    "active_ref_survives_registry_reset": true,
+    "offline_failure_scenarios": {
+      "missing_dense": "ModelLoadError:Failed to load dense embedding model 'C:\\Users\\ASUS\\AppData\\Local\\Temp\\tmpzfew7x",
+      "missing_reranker": "ModelLoadError:Failed to load CrossEncoder model 'C:\\Users\\ASUS\\AppData\\Local\\Temp\\tmpzfew7x82\\",
+      "missing_nli": "ModelLoadError:Failed to load NLI model 'C:\\Users\\ASUS\\AppData\\Local\\Temp\\tmpzfew7x82\\missing_m",
+      "corrupt_nli": "ModelLoadError:Failed to load NLI model 'C:\\Users\\ASUS\\AppData\\Local\\Temp\\tmpzfew7x82\\corrupt_m"
+    },
+    "cache_key_structure": "(model_type, model_name, device)",
+    "inference_lock_device_behavior": {
+      "cpu_lock_type": "nullcontext",
+      "cuda_lock_type": "lock",
+      "cuda_lock_shared_across_models": true
+    }
+  },
+  "concurrency_benchmarks": {
+    "sequential_1": {
+      "workers": 1,
+      "num_claims": 10,
+      "completed": 10,
+      "errors": [],
+      "wall_s": 54.8978,
+      "throughput_claims_per_s": 0.1822,
+      "per_claim_mean_ms": 5488.56,
+      "per_claim_min_ms": 3443.62,
+      "per_claim_max_ms": 10076.62,
+      "rss_mb": 1503.82,
+      "peak_rss_mb": 1763.96,
+      "gpu_peak_allocated_mb": 699.56
+    },
+    "concurrent_2": {
+      "workers": 2,
+      "num_claims": 10,
+      "completed": 10,
+      "errors": [],
+      "wall_s": 58.5056,
+      "throughput_claims_per_s": 0.1709,
+      "per_claim_mean_ms": 11696.44,
+      "per_claim_min_ms": 9688.96,
+      "per_claim_max_ms": 14770.69,
+      "rss_mb": 1510.35,
+      "peak_rss_mb": 1763.96,
+      "gpu_peak_allocated_mb": 546.0
+    },
+    "concurrent_4": {
+      "workers": 4,
+      "num_claims": 10,
+      "completed": 10,
+      "errors": [],
+      "wall_s": 55.6785,
+      "throughput_claims_per_s": 0.1796,
+      "per_claim_mean_ms": 19780.39,
+      "per_claim_min_ms": 12480.44,
+      "per_claim_max_ms": 26016.27,
+      "rss_mb": 1429.73,
+      "peak_rss_mb": 1763.96,
+      "gpu_peak_allocated_mb": 564.25
+    }
+  },
+  "consistency_vs_sequential": {
+    "workers_2": {
+      "exact_match_claims": 10,
+      "total_claims": 10,
+      "mismatches": []
+    },
+    "workers_4": {
+      "exact_match_claims": 10,
+      "total_claims": 10,
+      "mismatches": []
+    }
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "environment": {
+    "os": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.0",
+    "cuda_available": true,
+    "torch": "2.9.1+cu130",
+    "transformers": "5.3.0",
+    "sentence_transformers": "5.3.0"
+  },
+  "config_and_index_validation": {
+    "profiles": {
+      "default": {
+        "retrieval_enabled": true,
+        "max_passages_for_rerank": null,
+        "corpus_docs": 100,
+        "corpus_sha256": "d5ddc108aa0d7675c1655502fdb938b09f6180d7d11abd31d76b7eb72daa46a8",
+        "bm25_sha256": "a2da34da8c66a946d3b808cc185f336108ecd4337d7d2f93018f30a299f15ff7",
+        "dense_sha256": "c02e15934e597fca6bdb16e59f897fec7809acda3a5cbe19a458d110c89d3591",
+        "bm25_integrity_ok": true,
+        "dense_integrity_ok": true,
+        "registry_reuse_ok": true
+      },
+      "baseline": {
+        "retrieval_enabled": false,
+        "max_passages_for_rerank": null,
+        "corpus_docs": 0,
+        "corpus_sha256": null,
+        "bm25_sha256": null,
+        "dense_sha256": null,
+        "bm25_integrity_ok": false,
+        "dense_integrity_ok": false,
+        "registry_reuse_ok": true
+      },
+      "controlled": {
+        "retrieval_enabled": true,
+        "max_passages_for_rerank": null,
+        "corpus_docs": 20,
+        "corpus_sha256": "fbbf4be90f006d2994036f9f19c51867e77049699cdfc8e2b26f546046509d84",
+        "bm25_sha256": "e99b9014cde0c511f870d2e2e79c8dcc6af86296bf3441b35597cc6c4b6743cd",
+        "dense_sha256": "46328beef68f1173ae48a045faa0116edf56d3920fa4c98bae0e5f2828b33c5f",
+        "bm25_integrity_ok": true,
+        "dense_integrity_ok": true,
+        "registry_reuse_ok": true
+      },
+      "expanded": {
+        "retrieval_enabled": true,
+        "max_passages_for_rerank": null,
+        "corpus_docs": 982,
+        "corpus_sha256": "b8476895c0742d4135c11b604efb1c2fb1cdf28e21aaf4f12b900dd61ace2eb9",
+        "bm25_sha256": "0e38b0796b5afd13aa10e2a02718565389a2f873a8e4031a59febc5df56b6043",
+        "dense_sha256": "1e7b7a2b95a814e3d99026755e6740b20f6d19ef098c97f3d42513200434fb8d",
+        "bm25_integrity_ok": true,
+        "dense_integrity_ok": true,
+        "registry_reuse_ok": true
+      }
+    },
+    "invalid_rejection": {
+      "unknown_profile": "ConfigurationError:Unknown configuration 'unknown_profile'. Allowed configurati",
+      "../configs/default.yaml": "ConfigurationError:Unsupported or unsafe configuration reference '../configs/de",
+      "/etc/passwd": "ConfigurationError:Unknown configuration '/etc/passwd'. Allowed configurations:"
+    }
+  },
+  "e2e_verification": {
+    "configurations": {
+      "default": {
+        "dataset": "data/processed/test.jsonl (sample n=6)",
+        "processed": 6,
+        "succeeded": 6,
+        "failed": 0,
+        "schema_errors": 0,
+        "malformed_evidence_fields": 0,
+        "verdict_distribution": {
+          "INSUFFICIENT_EVIDENCE": 4,
+          "SUPPORTED": 1,
+          "CONTRADICTED": 1
+        },
+        "total_s": 2.9905,
+        "per_claim_ms": 498.42
+      },
+      "baseline": {
+        "dataset": "data/processed/test.jsonl (sample n=6)",
+        "processed": 6,
+        "succeeded": 6,
+        "failed": 0,
+        "schema_errors": 0,
+        "malformed_evidence_fields": 0,
+        "verdict_distribution": {
+          "SUPPORTED": 6
+        },
+        "total_s": 0.0078,
+        "per_claim_ms": 1.3
+      },
+      "expanded": {
+        "dataset": "data/processed/test.jsonl (sample n=6)",
+        "processed": 6,
+        "succeeded": 6,
+        "failed": 0,
+        "schema_errors": 0,
+        "malformed_evidence_fields": 0,
+        "verdict_distribution": {
+          "CONTRADICTED": 5,
+          "SUPPORTED": 1
+        },
+        "total_s": 29.0652,
+        "per_claim_ms": 4844.19
+      },
+      "controlled": {
+        "dataset": "data/controlled/test.jsonl",
+        "processed": 9,
+        "succeeded": 9,
+        "failed": 0,
+        "schema_errors": 0,
+        "malformed_evidence_fields": 0,
+        "verdict_distribution": {
+          "INSUFFICIENT_EVIDENCE": 3,
+          "CONTRADICTED": 4,
+          "SUPPORTED": 2
+        },
+        "total_s": 0.9058,
+        "per_claim_ms": 100.64
+      }
+    },
+    "boundary_inputs": {
+      "empty": "ClaimValidationError:Claim must not be empty or whitespace-only.",
+      "whitespace": "ClaimValidationError:Claim must not be empty or whitespace-only.",
+      "non_string": "ClaimValidationError:Claim must be a string.",
+      "too_long_2001": "ClaimValidationError:Claim exceeds maximum length of 2000 characters (got 2001).",
+      "valid_max_2000": "OK:INSUFFICIENT_EVIDENCE"
+    }
+  },
+  "retrieval_regression": {
+    "default": {
+      "corpus_docs": 100,
+      "splits": {
+        "dev": {
+          "verifiable": 20,
+          "in_corpus": 5,
+          "avg_segmented_passages": 246.3,
+          "retrieval_s": 0.554,
+          "rerank_s": 6.682,
+          "candidate_recall@20": 0.3,
+          "recall@5": 0.3,
+          "precision@5": 0.2875,
+          "mrr": 0.35,
+          "ndcg@5": 0.3113
+        },
+        "test": {
+          "verifiable": 40,
+          "in_corpus": 9,
+          "avg_segmented_passages": 270.1,
+          "retrieval_s": 1.013,
+          "rerank_s": 14.14,
+          "candidate_recall@20": 0.225,
+          "recall@5": 0.225,
+          "precision@5": 0.1404,
+          "mrr": 0.225,
+          "ndcg@5": 0.225
+        }
+      }
+    },
+    "expanded": {
+      "corpus_docs": 982,
+      "splits": {
+        "dev": {
+          "verifiable": 20,
+          "in_corpus": 18,
+          "avg_segmented_passages": 3868.0,
+          "retrieval_s": 0.573,
+          "rerank_s": 124.85,
+          "candidate_recall@20": 0.925,
+          "recall@5": 0.9,
+          "precision@5": 0.725,
+          "mrr": 0.8917,
+          "ndcg@5": 0.8679
+        },
+        "test": {
+          "verifiable": 40,
+          "in_corpus": 38,
+          "avg_segmented_passages": 4213.5,
+          "retrieval_s": 1.286,
+          "rerank_s": 291.813,
+          "candidate_recall@20": 0.975,
+          "recall@5": 0.975,
+          "precision@5": 0.7488,
+          "mrr": 0.975,
+          "ndcg@5": 0.9622
+        }
+      }
+    }
+  }
+}

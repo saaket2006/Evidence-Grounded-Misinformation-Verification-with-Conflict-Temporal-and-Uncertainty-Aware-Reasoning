@@ -745,8 +745,78 @@
     "semantic_hash": ""
   },
   "configs/expanded.yaml": {
-    "mtime": 1796748036.4093182,
-    "ast_hash": "9dba017c4e84d5493c5b8f44a51423e1",
+    "mtime": 1796805288.317889,
+    "ast_hash": "2aa362e8b54e6db1081905cb00e63576",
+    "semantic_hash": ""
+  },
+  "results/audits/manifest.json": {
+    "mtime": 1796805372.550758,
+    "ast_hash": "dbb6b9eb4fcbc8265beb7d30878243ca",
+    "semantic_hash": ""
+  },
+  "results/audits/phase_3_4_1_profile.json": {
+    "mtime": 1796794702.9835203,
+    "ast_hash": "d10681af4edbaf1dc57a1cc633b300f3",
+    "semantic_hash": ""
+  },
+  "results/audits/phase_3_4_3_concurrency.json": {
+    "mtime": 1796800393.2591748,
+    "ast_hash": "5d081bcba02fa377ab7d8516c3a128e1",
+    "semantic_hash": ""
+  },
+  "results/audits/phase_3_4_4_e2e.json": {
+    "mtime": 1796801771.2602649,
+    "ast_hash": "697dc6c93de6081a77563c4accaee930",
+    "semantic_hash": ""
+  },
+  "results/audits/phase_3_4_5_audit.json": {
+    "mtime": 1796802557.2714214,
+    "ast_hash": "7249c9adfa5b63cea235fc91688125ca",
+    "semantic_hash": ""
+  },
+  "results/expanded/manifest.json": {
+    "mtime": 1796805372.4476118,
+    "ast_hash": "3d3c987bc7e7a648c76342b890037681",
+    "semantic_hash": ""
+  },
+  "results/expanded/phase_3_4_2_budget_eval.json": {
+    "mtime": 1796795684.593002,
+    "ast_hash": "912d0428a57c54ca253a18087cb55118",
+    "semantic_hash": ""
+  },
+  "results/provenance_sidecar.json": {
+    "mtime": 1796805510.9749887,
+    "ast_hash": "ca643a088ca567fc0255a8ca86a5c2ed",
+    "semantic_hash": ""
+  },
+  "scripts/evaluation/eval_passage_budgets.py": {
+    "mtime": 1796805288.642184,
+    "ast_hash": "7253e05b104f7dec29ddccab40308999",
+    "semantic_hash": ""
+  },
+  "scripts/evaluation/eval_retrieval_profiles.py": {
+    "mtime": 1796805288.5242805,
+    "ast_hash": "0853464f2dbf0994fc927b0d09f69481",
+    "semantic_hash": ""
+  },
+  "scripts/evaluation/profile_pipeline.py": {
+    "mtime": 1796805288.757802,
+    "ast_hash": "edf46898d072b968d7e46e67faf77a5d",
+    "semantic_hash": ""
+  },
+  "scripts/evaluation/provenance.py": {
+    "mtime": 1796805288.418156,
+    "ast_hash": "25a9082b274435ac1f1ca99eed299c6d",
+    "semantic_hash": ""
+  },
+  "tests/test_reproducibility_scripts.py": {
+    "mtime": 1796805403.5912848,
+    "ast_hash": "0bd9c1157854efdfab0d32e2680dcace",
+    "semantic_hash": ""
+  },
+  "docs/reproducibility.md": {
+    "mtime": 1796805388.6303346,
+    "ast_hash": "a76b56d71a665f2c3588f668413fcfb0",
     "semantic_hash": ""
   }
 }
