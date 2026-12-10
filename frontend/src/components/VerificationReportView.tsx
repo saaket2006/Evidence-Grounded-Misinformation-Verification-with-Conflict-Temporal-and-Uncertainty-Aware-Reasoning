@@ -9,12 +9,14 @@ type EvidenceFilter = 'ALL' | 'SUPPORT' | 'CONTRADICT' | 'NEUTRAL';
 interface VerificationReportViewProps {
   result: VerificationResult;
   mode: ConfigMode;
+  processingTimeMs?: number | null;
   isLayoutPreview?: boolean;
 }
 
 export function VerificationReportView({
   result,
   mode,
+  processingTimeMs = null,
   isLayoutPreview = false,
 }: VerificationReportViewProps) {
   const [evidenceFilter, setEvidenceFilter] = useState<EvidenceFilter>('ALL');
@@ -113,6 +115,7 @@ export function VerificationReportView({
             </div>
             <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', marginTop: '4px' }}>
               {mode === 'baseline' ? 'Retrieval disabled' : 'Hybrid + NLI'}
+              {processingTimeMs != null ? ` • ${processingTimeMs.toFixed(0)} ms` : ''}
             </div>
           </div>
         </div>

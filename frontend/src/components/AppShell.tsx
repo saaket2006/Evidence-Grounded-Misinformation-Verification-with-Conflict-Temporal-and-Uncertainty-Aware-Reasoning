@@ -95,9 +95,9 @@ export function AppShell({ children }: { children: ReactNode }) {
 
         <div className="sidebar-footer">
           <div style={{ fontWeight: 500, color: 'var(--text-secondary)', marginBottom: '4px' }}>
-            Phase 2 Frontend
+            FastAPI + React Integration
           </div>
-          <div>API integration scheduled for Phase 4. Streamlit UI remains active.</div>
+          <div>Live textual claim verification connected via FastAPI (<code className="mono">/api</code>).</div>
         </div>
       </aside>
 

@@ -1,16 +1,37 @@
-import { useState, type FormEvent } from 'react';
-import { AlertCircle, Eye, FileText, Film, Image as ImageIcon, Loader2, RotateCcw, SearchCheck, Type } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
+import {
+  AlertCircle,
+  AlertTriangle,
+  Eye,
+  FileText,
+  Film,
+  Image as ImageIcon,
+  Loader2,
+  RefreshCw,
+  RotateCcw,
+  SearchCheck,
+  Type,
+} from 'lucide-react';
 import { VerificationReportView } from '../components/VerificationReportView';
 import { useSectionReveal } from '../hooks/useMotion';
+import { SAMPLE_CLAIMS, SAMPLE_LAYOUT_FIXTURES } from '../services/sampleFixtures';
 import {
-  ALLOWED_CONFIG_MODES,
-  SAMPLE_CLAIMS,
-  SAMPLE_LAYOUT_FIXTURES,
+  fetchConfigurations,
+  fetchHealthStatus,
+  MAX_CLAIM_LENGTH,
   submitClaimForVerification,
+  type HealthStatus,
+  type VerifyErrorCode,
 } from '../services/verificationClient';
-import type { ConfigMode, VerificationResult } from '../types/verification';
+import type {
+  ConfigMode,
+  ProfileMetadata,
+  UserFacingProfileId,
+  VerificationResult,
+} from '../types/verification';
 
 type InputCategory = 'text' | 'article' | 'document' | 'image' | 'video';
+type RequestLifecycleState = 'idle' | 'submitting' | 'verifying' | 'success' | 'error';
 
 const INPUT_CATEGORIES: Array<{
   id: InputCategory;
@@ -20,66 +41,162 @@ const INPUT_CATEGORIES: Array<{
   icon: typeof Type;
   description: string;
 }> = [
-  { id: 'text', label: 'Text Claim', phase: 'Active (Backend Ready)', available: true, icon: Type, description: 'Submit a single or compound factual proposition.' },
+  { id: 'text', label: 'Text Claim', phase: 'Active (FastAPI)', available: true, icon: Type, description: 'Submit a single or compound factual proposition.' },
   { id: 'article', label: 'Article URL', phase: 'Phase 6 (Planned)', available: false, icon: FileText, description: 'Extract and verify factual claims from news article URLs.' },
   { id: 'document', label: 'Document / PDF', phase: 'Phase 6 (Planned)', available: false, icon: FileText, description: 'Parse uploaded PDF or text documents into verifiable claims.' },
   { id: 'image', label: 'Image', phase: 'Phase 7 (Planned)', available: false, icon: ImageIcon, description: 'OCR text extraction and cross-modal consistency checks.' },
   { id: 'video', label: 'Video', phase: 'Phase 8 (Planned)', available: false, icon: Film, description: 'Speech transcription and keyframe multimodal verification.' },
 ];
 
-const MAX_CLAIM_LENGTH = 2000;
+const ERROR_TITLES: Record<VerifyErrorCode, string> = {
+  VALIDATION_ERROR: 'Claim Validation Error',
+  INVALID_CONFIGURATION: 'Invalid Configuration Profile',
+  BACKEND_UNAVAILABLE: 'Backend Unavailable',
+  BACKEND_NOT_READY: 'Backend Not Ready',
+  CAPACITY_EXHAUSTED: 'Verification Capacity Busy',
+  SERVICE_UNAVAILABLE: 'Verification Service Unavailable',
+  VERIFICATION_TIMEOUT: 'Client Request Timeout',
+  INTERNAL_ERROR: 'Unexpected Server Error',
+};
 
 export function VerifyPage() {
   const scopeRef = useSectionReveal([]);
   const [activeCategory, setActiveCategory] = useState<InputCategory>('text');
   const [claimText, setClaimText] = useState('');
-  const [mode, setMode] = useState<ConfigMode>('default');
-  const [isProcessing, setIsProcessing] = useState(false);
+  const [mode, setMode] = useState<UserFacingProfileId>('default');
+
+  const [profiles, setProfiles] = useState<ProfileMetadata[]>([]);
+  const [configLoading, setConfigLoading] = useState(true);
+  const [configError, setConfigError] = useState<string | null>(null);
+  const [health, setHealth] = useState<HealthStatus | null>(null);
+
+  const [requestState, setRequestState] = useState<RequestLifecycleState>('idle');
+  const inFlightRef = useRef(false);
   const [validationError, setValidationError] = useState<string | null>(null);
-  const [backendError, setBackendError] = useState<string | null>(null);
-  const [previewResult, setPreviewResult] = useState<VerificationResult | null>(null);
+  const [apiError, setApiError] = useState<{ code: VerifyErrorCode; message: string } | null>(null);
+
+  const [liveReport, setLiveReport] = useState<{
+    result: VerificationResult;
+    profile: UserFacingProfileId;
+    processingTimeMs: number;
+  } | null>(null);
+  const [layoutPreview, setLayoutPreview] = useState<{
+    result: VerificationResult;
+    mode: ConfigMode;
+  } | null>(null);
+
+  const loadBackendMetadata = useCallback(async () => {
+    setConfigLoading(true);
+    setConfigError(null);
+    const [healthRes, configRes] = await Promise.all([
+      fetchHealthStatus(),
+      fetchConfigurations(),
+    ]);
+    setHealth(healthRes);
+    if (configRes.ok) {
+      setProfiles(configRes.profiles);
+      if (configRes.profiles.length > 0) {
+        const hasCurrent = configRes.profiles.some((p) => p.id === mode);
+        if (!hasCurrent) {
+          const def = configRes.profiles.find((p) => p.id === configRes.defaultProfile) ?? configRes.profiles[0];
+          setMode(def.id as UserFacingProfileId);
+        }
+      }
+    } else {
+      setProfiles([]);
+      setConfigError(configRes.errorMessage ?? 'Unable to load backend configuration profiles.');
+    }
+    setConfigLoading(false);
+  }, [mode]);
+
+  useEffect(() => {
+    void loadBackendMetadata();
+    // Load metadata once on mount
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const selectedCat = INPUT_CATEGORIES.find((c) => c.id === activeCategory)!;
+  const selectedProfile = profiles.find((p) => p.id === mode) ?? null;
+  const effectiveMaxLength = selectedProfile?.max_claim_length ?? MAX_CLAIM_LENGTH;
   const trimmedLength = claimText.trim().length;
-  const isOverLimit = trimmedLength > MAX_CLAIM_LENGTH;
+  const isOverLimit = trimmedLength > effectiveMaxLength;
+  const isProcessing = requestState === 'submitting' || requestState === 'verifying';
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
+    if (inFlightRef.current || isProcessing) {
+      return;
+    }
+
     setValidationError(null);
-    setBackendError(null);
+    setApiError(null);
 
     if (trimmedLength === 0) {
       setValidationError('Enter a textual claim before submitting for verification.');
+      setRequestState('error');
       return;
     }
     if (isOverLimit) {
-      setValidationError(`Claim exceeds the ${MAX_CLAIM_LENGTH}-character limit (${trimmedLength} characters entered).`);
+      setValidationError(
+        `Claim exceeds the ${effectiveMaxLength}-character limit (${trimmedLength} characters entered).`,
+      );
+      setRequestState('error');
+      return;
+    }
+    if (!selectedProfile) {
+      setApiError({
+        code: 'BACKEND_UNAVAILABLE',
+        message: 'Verification profiles could not be loaded from the backend. Refresh backend status and retry.',
+      });
+      setRequestState('error');
       return;
     }
 
-    setIsProcessing(true);
-    const response = await submitClaimForVerification(claimText, mode);
-    setIsProcessing(false);
-
-    if (!response.ok) {
-      if (response.errorCode === 'VALIDATION_ERROR') {
-        setValidationError(response.errorMessage ?? 'Invalid input.');
-      } else {
-        setBackendError(response.errorMessage ?? 'Verification service unavailable.');
+    inFlightRef.current = true;
+    setLayoutPreview(null);
+    setRequestState('submitting');
+    const verifyingTimer = setTimeout(() => {
+      if (inFlightRef.current) {
+        setRequestState('verifying');
       }
-      return;
-    }
+    }, 80);
 
-    if (response.result) {
-      setPreviewResult(response.result);
+    try {
+      const response = await submitClaimForVerification(claimText, mode);
+      if (!response.ok || !response.result) {
+        const code = response.errorCode ?? 'INTERNAL_ERROR';
+        const message = response.errorMessage ?? 'Verification request failed.';
+        if (code === 'VALIDATION_ERROR') {
+          setValidationError(message);
+        } else {
+          setApiError({ code, message });
+        }
+        setRequestState('error');
+        return;
+      }
+
+      setLiveReport({
+        result: response.result,
+        profile: response.profile ?? mode,
+        processingTimeMs: response.processingTimeMs ?? 0,
+      });
+      setRequestState('success');
+    } finally {
+      clearTimeout(verifyingTimer);
+      inFlightRef.current = false;
     }
   }
 
   function handleReset() {
+    if (inFlightRef.current) {
+      return;
+    }
     setClaimText('');
     setValidationError(null);
-    setBackendError(null);
-    setPreviewResult(null);
+    setApiError(null);
+    setLiveReport(null);
+    setLayoutPreview(null);
+    setRequestState('idle');
   }
 
   return (
@@ -87,9 +204,42 @@ export function VerifyPage() {
       <header className="page-header" data-reveal>
         <h1>Verify Content</h1>
         <p className="page-description">
-          Submit a factual claim for evidence-grounded verification, or preview the Verification Report structure using sample fixtures.
+          Submit a factual claim for live evidence-grounded verification against the FastAPI backend, or inspect sample layout fixtures.
         </p>
       </header>
+
+      {/* Non-blocking Backend Readiness Banner */}
+      {health && !health.ready && (
+        <div
+          className={health.processAlive ? 'alert alert-warning' : 'alert'}
+          role="status"
+          data-reveal
+          style={{ justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 'var(--space-3)' }}
+        >
+          <div style={{ display: 'flex', gap: 'var(--space-2)', alignItems: 'flex-start' }}>
+            <AlertCircle size={18} strokeWidth={1.75} style={{ flexShrink: 0, marginTop: '2px' }} aria-hidden="true" />
+            <div>
+              <strong>
+                {health.processAlive
+                  ? `Backend Alive — Verification Not Ready (${health.defaultVerifierStatus})`
+                  : 'Backend Verification Server Unreachable'}
+              </strong>
+              <p style={{ margin: '4px 0 0', color: 'var(--text-secondary)' }}>
+                {health.message ?? 'Live verification is currently unavailable. Static pages and sample previews remain accessible.'}
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            className="btn btn-secondary"
+            onClick={() => void loadBackendMetadata()}
+            disabled={configLoading}
+          >
+            <RefreshCw size={14} strokeWidth={1.5} aria-hidden="true" />
+            <span>Retry Status</span>
+          </button>
+        </div>
+      )}
 
       {/* Input Category Selector */}
       <section data-reveal aria-label="Content input categories">
@@ -130,7 +280,7 @@ export function VerifyPage() {
           <div className="alert">
             <AlertCircle size={18} strokeWidth={1.75} style={{ flexShrink: 0, marginTop: '2px' }} aria-hidden="true" />
             <div>
-              <strong>Unavailable in Phase 2</strong>
+              <strong>Unavailable in Phase 4</strong>
               <p style={{ margin: '4px 0 0', color: 'var(--text-secondary)' }}>
                 This input modality is scheduled for <strong>{selectedCat.phase}</strong>. Only textual claim verification is implemented in the current backend.
               </p>
@@ -154,6 +304,7 @@ export function VerifyPage() {
                 onChange={(e) => {
                   setClaimText(e.target.value);
                   if (validationError) setValidationError(null);
+                  if (apiError) setApiError(null);
                 }}
                 aria-invalid={Boolean(validationError) || isOverLimit}
                 aria-describedby="claim-hint claim-error"
@@ -170,7 +321,7 @@ export function VerifyPage() {
               >
                 <span>Supports single propositions or compound statements joined by conjunctions.</span>
                 <span className="mono">
-                  {trimmedLength} / {MAX_CLAIM_LENGTH}
+                  {trimmedLength} / {effectiveMaxLength}
                 </span>
               </div>
               {validationError && (
@@ -182,31 +333,58 @@ export function VerifyPage() {
 
             <div style={{ marginBottom: 'var(--space-5)' }}>
               <label htmlFor="config-mode" className="field-label">
-                Allowlisted Pipeline Configuration
+                Verification Profile
               </label>
-              <select
-                id="config-mode"
-                className="select"
-                value={mode}
-                onChange={(e) => setMode(e.target.value as ConfigMode)}
-              >
-                {ALLOWED_CONFIG_MODES.map((m) => (
-                  <option key={m.id} value={m.id}>
-                    {m.label}
-                  </option>
-                ))}
-              </select>
-              <p className="field-hint" style={{ marginTop: 'var(--space-2)', marginBottom: 0 }}>
-                {ALLOWED_CONFIG_MODES.find((m) => m.id === mode)?.description}
-              </p>
+              {configLoading ? (
+                <p className="field-hint" style={{ margin: 0 }}>Loading allowlisted verification profiles...</p>
+              ) : configError ? (
+                <div className="alert alert-warning" role="alert" style={{ marginTop: 'var(--space-2)' }}>
+                  <AlertTriangle size={18} strokeWidth={1.75} style={{ flexShrink: 0, marginTop: '2px' }} aria-hidden="true" />
+                  <div>
+                    <strong>Unable to Load Profiles</strong>
+                    <p style={{ margin: '4px 0 0' }}>{configError}</p>
+                  </div>
+                </div>
+              ) : (
+                <>
+                  <select
+                    id="config-mode"
+                    className="select"
+                    value={mode}
+                    onChange={(e) => setMode(e.target.value as UserFacingProfileId)}
+                    disabled={isProcessing || profiles.length === 0}
+                  >
+                    {profiles.map((m) => (
+                      <option key={m.id} value={m.id}>
+                        {m.label} [{m.category}]{m.latency_note ? ` — ${m.latency_note}` : ''}
+                      </option>
+                    ))}
+                  </select>
+                  {selectedProfile && (
+                    <p className="field-hint" style={{ marginTop: 'var(--space-2)', marginBottom: 0 }}>
+                      {selectedProfile.description}
+                    </p>
+                  )}
+                  {selectedProfile?.warning && (
+                    <div className="alert alert-warning" role="note" style={{ marginTop: 'var(--space-3)' }}>
+                      <AlertTriangle size={16} strokeWidth={1.75} style={{ flexShrink: 0, marginTop: '2px' }} aria-hidden="true" />
+                      <div style={{ fontSize: 'var(--text-xs)' }}>{selectedProfile.warning}</div>
+                    </div>
+                  )}
+                </>
+              )}
             </div>
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-3)' }}>
-              <button type="submit" className="btn btn-primary" disabled={isProcessing}>
+              <button
+                type="submit"
+                className="btn btn-primary"
+                disabled={isProcessing || configLoading || Boolean(configError) || profiles.length === 0}
+              >
                 {isProcessing ? (
                   <>
                     <Loader2 size={16} className="spin" aria-hidden="true" />
-                    <span>Checking backend...</span>
+                    <span>{requestState === 'submitting' ? 'Submitting claim...' : 'Verifying against evidence...'}</span>
                   </>
                 ) : (
                   <>
@@ -221,12 +399,12 @@ export function VerifyPage() {
               </button>
             </div>
 
-            {backendError && (
-              <div className="alert alert-warning" role="status" style={{ marginTop: 'var(--space-5)' }}>
+            {apiError && (
+              <div className="alert alert-warning" role="alert" style={{ marginTop: 'var(--space-5)' }}>
                 <AlertCircle size={18} strokeWidth={1.75} style={{ flexShrink: 0, marginTop: '2px' }} aria-hidden="true" />
                 <div>
-                  <strong>Backend API Not Connected (Phase 2 Boundary)</strong>
-                  <p style={{ margin: '4px 0 0' }}>{backendError}</p>
+                  <strong>{ERROR_TITLES[apiError.code]}</strong>
+                  <p style={{ margin: '4px 0 0' }}>{apiError.message}</p>
                 </div>
               </div>
             )}
@@ -243,10 +421,14 @@ export function VerifyPage() {
                     type="button"
                     className="btn btn-secondary"
                     style={{ justifyContent: 'flex-start', textAlign: 'left', height: 'auto', padding: 'var(--space-2) var(--space-3)' }}
+                    disabled={isProcessing}
                     onClick={() => {
                       setClaimText(sample.claim);
-                      setMode(sample.mode);
+                      if (profiles.some((p) => p.id === sample.mode)) {
+                        setMode(sample.mode);
+                      }
                       setValidationError(null);
+                      setApiError(null);
                     }}
                   >
                     <div style={{ fontSize: 'var(--text-xs)' }}>
@@ -264,15 +446,16 @@ export function VerifyPage() {
                 <span>Report Layout Preview (Sample Fixtures)</span>
               </div>
               <p style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', marginBottom: 'var(--space-3)' }}>
-                Inspect the Phase 2 Verification Report UI with explicit sample fixtures (clearly marked as non-live data):
+                Inspect the Verification Report UI with explicit non-live sample fixtures:
               </p>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
                 <button
                   type="button"
                   className="btn btn-secondary"
+                  disabled={isProcessing}
                   onClick={() => {
-                    setPreviewResult(SAMPLE_LAYOUT_FIXTURES.conflict);
-                    setMode('controlled');
+                    setLiveReport(null);
+                    setLayoutPreview({ result: SAMPLE_LAYOUT_FIXTURES.conflict, mode: 'controlled' });
                   }}
                 >
                   Preview: Conflict Abstention
@@ -280,9 +463,10 @@ export function VerifyPage() {
                 <button
                   type="button"
                   className="btn btn-secondary"
+                  disabled={isProcessing}
                   onClick={() => {
-                    setPreviewResult(SAMPLE_LAYOUT_FIXTURES.supported);
-                    setMode('default');
+                    setLiveReport(null);
+                    setLayoutPreview({ result: SAMPLE_LAYOUT_FIXTURES.supported, mode: 'default' });
                   }}
                 >
                   Preview: Compound Supported
@@ -290,9 +474,10 @@ export function VerifyPage() {
                 <button
                   type="button"
                   className="btn btn-secondary"
+                  disabled={isProcessing}
                   onClick={() => {
-                    setPreviewResult(SAMPLE_LAYOUT_FIXTURES.contradicted);
-                    setMode('controlled');
+                    setLiveReport(null);
+                    setLayoutPreview({ result: SAMPLE_LAYOUT_FIXTURES.contradicted, mode: 'controlled' });
                   }}
                 >
                   Preview: Temporal Contradicted
@@ -303,17 +488,32 @@ export function VerifyPage() {
         </div>
       )}
 
-      {/* Report Empty State or Layout Preview */}
-      {activeCategory === 'text' && !previewResult && !backendError && (
+      {/* Report Empty State */}
+      {activeCategory === 'text' && !liveReport && !layoutPreview && !apiError && (
         <section className="surface-subtle" data-reveal aria-label="Empty report state">
           <p style={{ margin: 0, fontSize: 'var(--text-sm)', color: 'var(--text-secondary)' }}>
-            No verification report active. Submit a claim to test validation and backend status, or select a <strong>Report Layout Preview</strong> fixture on the right.
+            No verification report active. Submit a claim to run live verification, or select a <strong>Report Layout Preview</strong> fixture on the right.
           </p>
         </section>
       )}
 
-      {previewResult && (
-        <VerificationReportView result={previewResult} mode={mode} isLayoutPreview />
+      {/* Live Backend Verification Report */}
+      {liveReport && (
+        <VerificationReportView
+          result={liveReport.result}
+          mode={liveReport.profile}
+          processingTimeMs={liveReport.processingTimeMs}
+          isLayoutPreview={false}
+        />
+      )}
+
+      {/* Explicit Non-Live Sample Fixture Preview */}
+      {!liveReport && layoutPreview && (
+        <VerificationReportView
+          result={layoutPreview.result}
+          mode={layoutPreview.mode}
+          isLayoutPreview={true}
+        />
       )}
     </div>
   );

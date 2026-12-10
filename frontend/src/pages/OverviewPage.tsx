@@ -54,17 +54,17 @@ export function OverviewPage() {
             <li>End-to-end textual claim verification pipeline in Python (`MisinformationVerifier`).</li>
             <li>3-class canonical outcomes: <code className="mono">SUPPORTED</code>, <code className="mono">CONTRADICTED</code>, <code className="mono">INSUFFICIENT_EVIDENCE</code>.</li>
             <li>Regenerated Experiments A–D on Authentic FEVER (<span className="mono">N=60</span>) and Controlled (<span className="mono">N=9</span>) suites.</li>
-            <li>Existing Streamlit research dashboard (<code className="mono">ui/app.py</code>) remains operational.</li>
+            <li>Live FastAPI + React verification workflow (<code className="mono">/verify</code>) with dynamic profile selection.</li>
           </ul>
         </section>
 
         <section className="surface-card">
           <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)', marginBottom: 'var(--space-3)' }}>
             <Clock size={18} strokeWidth={1.75} style={{ color: 'var(--status-insufficient-fg)' }} aria-hidden="true" />
-            <h2 style={{ margin: 0, fontSize: 'var(--text-lg)' }}>Planned & Unavailable in Phase 2</h2>
+            <h2 style={{ margin: 0, fontSize: 'var(--text-lg)' }}>Planned &amp; Future Phases</h2>
           </div>
           <ul style={{ margin: 0, paddingLeft: '20px', color: 'var(--text-secondary)', fontSize: 'var(--text-sm)', display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
-            <li>Live FastAPI backend connection for React UI (scheduled for Phase 4).</li>
+            <li>Live Benchmark Dashboard backend integration (Phase 5).</li>
             <li>Article URL & PDF extraction (Phase 6), Image OCR/cross-modal (Phase 7), Video transcription (Phase 8).</li>
             <li>Experiment E (LLM-Assisted) remains <span className="mono">N/A — Not Evaluated</span> without API credentials.</li>
             <li>Persistent verification history (post-Phase 5, pending storage & privacy policy).</li>

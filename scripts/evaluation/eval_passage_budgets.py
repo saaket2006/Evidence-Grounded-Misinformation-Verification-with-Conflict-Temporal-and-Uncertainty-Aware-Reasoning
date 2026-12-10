@@ -19,15 +19,6 @@ from typing import Any, Dict, List, Optional
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 
 from scripts.evaluation.eval_retrieval_profiles import compute_ndcg_at_k, load_jsonl, normalize_gold_sets
-from scripts.evaluation.provenance import build_provenance_record
-from src.evaluation.metrics import (
-    canonicalize_doc_ids,
-    compute_retrieval_metrics,
-    compute_verification_metrics,
-    extract_document_ids,
-)
-from src.pipeline.verifier import MisinformationVerifier
-from src.utils.config import load_config
 
 
 def evaluate_budget(
@@ -36,6 +27,14 @@ def evaluate_budget(
     split_paths: Dict[str, Path],
     use_aliases: bool,
 ) -> Dict[str, Any]:
+    from src.evaluation.metrics import (
+        canonicalize_doc_ids,
+        compute_retrieval_metrics,
+        compute_verification_metrics,
+        extract_document_ids,
+    )
+    from src.pipeline.verifier import MisinformationVerifier
+
     cfg = copy.deepcopy(base_cfg)
     cfg["reranking"]["max_passages_for_rerank"] = budget
     verifier = MisinformationVerifier(config=cfg)
@@ -124,9 +123,13 @@ def main() -> None:
     parser.add_argument("--output", type=str, default="results/expanded/passage_budget_eval.json")
     args = parser.parse_args()
 
+    parsed_budgets = [None if b.lower() == "null" else int(b) for b in args.budgets]
+
+    from scripts.evaluation.provenance import build_provenance_record
+    from src.utils.config import load_config
+
     base_cfg = load_config(args.profile)
     split_paths = {"dev": Path(args.dev_path), "test": Path(args.test_path)}
-    parsed_budgets = [None if b.lower() == "null" else int(b) for b in args.budgets]
 
     payload = {
         "provenance": build_provenance_record(

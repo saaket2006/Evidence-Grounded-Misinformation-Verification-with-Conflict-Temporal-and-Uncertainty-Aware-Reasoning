@@ -137,4 +137,5 @@ When evidence is weak, absent, or irreconcilably contradictory, the system expli
 - **Dense Embeddings & Re-ranking**: `sentence-transformers` for bi-encoder embeddings and cross-encoder re-ranking.
 - **Lexical Indexing**: `rank-bm25` for Okapi BM25 scoring.
 - **NLP / Temporal Parsing**: Python `spacy` (`en_core_web_sm`) and `dateutil` regex temporal parsers.
-- **Serving / UI**: Streamlit / FastAPI for demonstration and API testing.
+- **Serving / API Layer**: FastAPI (`src/api/`) exposing `/api/health/live`, `/api/health/ready`, `/api/configurations`, and `/api/verify` over `MisinformationVerifier` with bounded single-verification concurrency.
+- **Frontend**: React 19 + TypeScript + Vite (`frontend/`) providing claim verification, evidence inspection, and benchmark reporting.

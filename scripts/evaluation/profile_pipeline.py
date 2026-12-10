@@ -18,11 +18,6 @@ from typing import Any, Dict, List
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 
-from scripts.evaluation.provenance import build_provenance_record
-from src.pipeline.lifecycle import reset_model_cache
-from src.pipeline.verifier import MisinformationVerifier
-from src.utils.config import load_config
-
 
 def load_claims(path: Path) -> List[str]:
     with open(path, "r", encoding="utf-8") as f:
@@ -30,6 +25,11 @@ def load_claims(path: Path) -> List[str]:
 
 
 def profile_profile(profile_name: str, split_paths: Dict[str, Path]) -> Dict[str, Any]:
+    from scripts.evaluation.provenance import build_provenance_record
+    from src.pipeline.lifecycle import reset_model_cache
+    from src.pipeline.verifier import MisinformationVerifier
+    from src.utils.config import load_config
+
     reset_model_cache()
     t0 = time.perf_counter()
     verifier = MisinformationVerifier(config_path=profile_name)

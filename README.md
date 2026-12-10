@@ -164,11 +164,16 @@ python scripts/run_pipeline.py "The Earth has experienced its hottest year on re
 python scripts/run_pipeline.py "The Earth has experienced its hottest year on record." --json
 ```
 
-### Interactive Web UI (Streamlit)
+### Interactive Web Application (FastAPI + React/Vite)
 ```bash
-streamlit run ui/app.py
+# Terminal 1 — Start FastAPI backend (offline mode, single worker)
+HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python -m uvicorn src.api.app:app --host 127.0.0.1 --port 8000
+
+# Terminal 2 — Start React + Vite frontend
+cd frontend
+npm run dev -- --host 127.0.0.1 --port 5173
 ```
-Access the interactive dashboard in your browser to inspect evidence passages, temporal flags, conflict indicators, and confidence bars.
+Open `http://127.0.0.1:5173/verify` in your browser to submit claims, select verification profiles (`default`, `expanded`, `controlled`), and inspect evidence passages, temporal flags, conflict indicators, and calibrated uncertainty.
 
 ---
 

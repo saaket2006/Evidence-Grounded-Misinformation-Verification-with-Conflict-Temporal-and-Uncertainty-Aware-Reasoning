@@ -18,11 +18,6 @@ from typing import Any, Dict, List, Optional, Set
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 
-from scripts.evaluation.provenance import build_provenance_record
-from src.evaluation.metrics import canonicalize_doc_ids, compute_retrieval_metrics, extract_document_ids
-from src.pipeline.verifier import MisinformationVerifier
-from src.utils.config import load_config
-
 
 def load_jsonl(path: Path) -> List[Dict[str, Any]]:
     with open(path, "r", encoding="utf-8") as f:
@@ -37,6 +32,8 @@ def normalize_gold_sets(item: Dict[str, Any], alias_map: Optional[Dict[str, str]
         else ([list(item.get("evidence_ids", []))] if item.get("evidence_ids") else [])
     )
     if alias_map:
+        from src.evaluation.metrics import canonicalize_doc_ids
+
         return [set(canonicalize_doc_ids(s, alias_map)) for s in sets_list if s]
     return [set(s) for s in sets_list if s]
 
@@ -69,6 +66,11 @@ def evaluate_profile(
     split_paths: Dict[str, Path],
     use_aliases: bool,
 ) -> Dict[str, Any]:
+    from scripts.evaluation.provenance import build_provenance_record
+    from src.evaluation.metrics import canonicalize_doc_ids, compute_retrieval_metrics, extract_document_ids
+    from src.pipeline.verifier import MisinformationVerifier
+    from src.utils.config import load_config
+
     cfg = load_config(profile_name)
     verifier = MisinformationVerifier(config=cfg)
     verifier.warm_up()
