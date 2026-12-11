@@ -170,3 +170,4 @@ huggingface/
 
 # Graphify caches and ephemeral artifacts
 graphify-out/cache/
+artifacts/

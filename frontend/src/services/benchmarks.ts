@@ -1,141 +1,225 @@
-import type { Verdict } from '../types/verification';
+import type {
+  BenchmarkSuiteKey,
+  BenchmarkSuiteResponse,
+  BenchmarkSuitesResponse,
+  ExpandedBudgetsResponse,
+  ExperimentDetailResponse,
+  ExperimentIndexItem,
+  ExperimentKey,
+  ProfilingResponse,
+} from '../types/benchmarks';
+import type { ApiErrorResponse } from '../types/verification';
 
-export type BenchmarkSuiteKey = 'fever' | 'controlled';
+export const DEFAULT_BENCHMARK_TIMEOUT_MS = 10_000;
 
-export interface SummaryRow {
-  Experiment: string;
-  Accuracy: number | 'N/A';
-  'Macro-F1': number | 'N/A';
-  'Recall@5': number | 'N/A';
-  MRR: number | 'N/A';
-  ECE: number | 'N/A';
-  'Brier (MC)': number | 'N/A';
-  Coverage: number | 'N/A';
-  'Selective Acc': number | 'N/A';
+export type FetchLike = typeof fetch;
+
+export interface BenchmarkFetchOptions {
+  fetchImpl?: FetchLike;
+  timeoutMs?: number;
 }
 
-export interface PerClassMetric {
-  precision: number;
-  recall: number;
-  f1: number;
-  support: number;
+export class BenchmarkApiError extends Error {
+  readonly status?: number;
+  readonly errorCode: string;
+  readonly details?: Record<string, unknown> | null;
+
+  constructor(
+    message: string,
+    options?: {
+      status?: number;
+      errorCode?: string;
+      details?: Record<string, unknown> | null;
+    },
+  ) {
+    super(message);
+    this.name = 'BenchmarkApiError';
+    this.status = options?.status;
+    this.errorCode = options?.errorCode ?? 'BENCHMARK_FETCH_ERROR';
+    this.details = options?.details ?? null;
+  }
 }
 
-export interface ExperimentDetail {
-  experiment_key: string;
-  name: string;
-  num_claims: number;
-  llm_status: string;
-  llm_calls_succeeded: number;
-  note?: string;
-  verification_metrics: {
-    accuracy: number;
-    macro_f1: number;
-    macro_precision: number;
-    macro_recall: number;
-    confusion_matrix: number[][];
-    labels: Verdict[];
-    per_class: Record<string, PerClassMetric>;
-    total_evaluated: number;
-  } | null;
-  retrieval_metrics: {
-    'recall@5': number;
-    'precision@5': number;
-    mrr: number;
-  } | null;
-  calibration_metrics: {
-    ece: number;
-    brier_score: number;
-    multiclass_brier: number;
-    normalized_brier: number;
-  } | null;
-  abstention_metrics: {
-    coverage: number;
-    selective_accuracy: number;
-    selective_risk: number;
-    overall_accuracy: number;
-    covered_count: number;
-    abstained_count: number;
-    total_count: number;
-  } | null;
-  claims_evaluated: Array<{
-    id: string;
-    claim: string;
-    true_label: Verdict;
-    pred_label: Verdict;
-    correct: boolean;
-    confidence: number;
-    uncertainty: number;
-    conflict_detected: boolean;
-    reasoning: string;
-  }>;
-}
-
-export interface BenchmarkSuiteBundle {
-  suite: BenchmarkSuiteKey;
-  title: string;
-  datasetPath: string;
-  corpusInfo: string;
-  summary: SummaryRow[];
-  experiments: Record<string, ExperimentDetail>;
-  unavailableFiles: string[];
-}
-
-const EXPERIMENT_FILES: Record<string, string> = {
-  baseline: 'baseline.json',
-  evidence_aware: 'evidence_aware.json',
-  temporal_conflict: 'temporal_conflict.json',
-  full_system: 'full_system.json',
-  llm_assisted: 'llm_assisted.json',
-};
-
-async function fetchJsonSafe<T>(url: string): Promise<T | null> {
+async function parseJsonSafely<T>(resp: Response): Promise<T | null> {
   try {
-    const res = await fetch(url);
-    if (!res.ok) return null;
-    return (await res.json()) as T;
+    return (await resp.json()) as T;
   } catch {
     return null;
   }
 }
 
-export async function loadBenchmarkSuite(suite: BenchmarkSuiteKey): Promise<BenchmarkSuiteBundle> {
-  const basePath = suite === 'fever' ? '/results' : '/results/controlled';
-  const summary = await fetchJsonSafe<SummaryRow[]>(`${basePath}/summary_table.json`);
+async function fetchBenchmarkJson<T>(
+  url: string,
+  options?: BenchmarkFetchOptions,
+): Promise<T> {
+  const fetchImpl = options?.fetchImpl ?? fetch;
+  const timeoutMs = options?.timeoutMs ?? DEFAULT_BENCHMARK_TIMEOUT_MS;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
 
-  if (!summary) {
-    throw new Error(
-      `Benchmark artifacts could not be loaded from ${basePath}/summary_table.json. Ensure the Vite dev/preview server is running with access to the repository results/ directory.`,
+  try {
+    const resp = await fetchImpl(url, {
+      method: 'GET',
+      headers: { Accept: 'application/json' },
+      signal: controller.signal,
+    });
+
+    if (!resp.ok) {
+      const errBody = await parseJsonSafely<ApiErrorResponse>(resp);
+      throw new BenchmarkApiError(
+        errBody?.message || `Benchmark API request failed (HTTP ${resp.status}).`,
+        {
+          status: resp.status,
+          errorCode: errBody?.error_code || `HTTP_${resp.status}`,
+          details: errBody?.details ?? null,
+        },
+      );
+    }
+
+    const data = await parseJsonSafely<T>(resp);
+    if (data === null) {
+      throw new BenchmarkApiError(
+        `Benchmark API returned a malformed JSON payload from ${url}.`,
+        {
+          status: resp.status,
+          errorCode: 'ARTIFACT_INVALID',
+        },
+      );
+    }
+    return data;
+  } catch (err) {
+    if (err instanceof BenchmarkApiError) {
+      throw err;
+    }
+    if (err instanceof Error && err.name === 'AbortError') {
+      throw new BenchmarkApiError(
+        `Benchmark API request timed out after ${Math.round(timeoutMs / 1000)}s.`,
+        { errorCode: 'TIMEOUT' },
+      );
+    }
+    throw new BenchmarkApiError(
+      'Unable to reach the backend benchmark API. Ensure FastAPI is running on port 8000.',
+      { errorCode: 'BACKEND_UNAVAILABLE' },
     );
+  } finally {
+    clearTimeout(timer);
   }
+}
 
-  const experiments: Record<string, ExperimentDetail> = {};
-  const unavailableFiles: string[] = [];
+export function fetchBenchmarkSuites(
+  options?: BenchmarkFetchOptions,
+): Promise<BenchmarkSuitesResponse> {
+  return fetchBenchmarkJson<BenchmarkSuitesResponse>('/api/benchmarks/suites', options);
+}
+
+export function fetchBenchmarkSuite(
+  suiteId: BenchmarkSuiteKey,
+  options?: BenchmarkFetchOptions,
+): Promise<BenchmarkSuiteResponse> {
+  return fetchBenchmarkJson<BenchmarkSuiteResponse>(
+    `/api/benchmarks/suites/${encodeURIComponent(suiteId)}`,
+    options,
+  );
+}
+
+export function fetchExperimentDetail(
+  suiteId: BenchmarkSuiteKey,
+  experimentKey: ExperimentKey,
+  options?: BenchmarkFetchOptions,
+): Promise<ExperimentDetailResponse> {
+  return fetchBenchmarkJson<ExperimentDetailResponse>(
+    `/api/benchmarks/suites/${encodeURIComponent(suiteId)}/experiments/${encodeURIComponent(experimentKey)}`,
+    options,
+  );
+}
+
+export function fetchExpandedBudgets(
+  options?: BenchmarkFetchOptions,
+): Promise<ExpandedBudgetsResponse> {
+  return fetchBenchmarkJson<ExpandedBudgetsResponse>(
+    '/api/benchmarks/research/expanded-budgets',
+    options,
+  );
+}
+
+export function fetchProfilingReport(
+  options?: BenchmarkFetchOptions,
+): Promise<ProfilingResponse> {
+  return fetchBenchmarkJson<ProfilingResponse>(
+    '/api/benchmarks/research/profiling',
+    options,
+  );
+}
+
+export interface BenchmarkSuiteBundle {
+  suite: BenchmarkSuiteResponse;
+  experiments: Partial<Record<ExperimentKey, ExperimentDetailResponse>>;
+  experimentErrors: Partial<Record<ExperimentKey, string>>;
+}
+
+export async function loadBenchmarkSuiteBundle(
+  suiteId: BenchmarkSuiteKey,
+  options?: BenchmarkFetchOptions,
+): Promise<BenchmarkSuiteBundle> {
+  const suite = await fetchBenchmarkSuite(suiteId, options);
+  const experiments: Partial<Record<ExperimentKey, ExperimentDetailResponse>> = {};
+  const experimentErrors: Partial<Record<ExperimentKey, string>> = {};
 
   await Promise.all(
-    Object.entries(EXPERIMENT_FILES).map(async ([key, file]) => {
-      const detail = await fetchJsonSafe<ExperimentDetail>(`${basePath}/${file}`);
-      if (detail) {
-        experiments[key] = detail;
-      } else {
-        unavailableFiles.push(`${basePath}/${file}`);
+    suite.experiments.map(async (item: ExperimentIndexItem) => {
+      if (item.status === 'unavailable' || item.status === 'invalid') {
+        experimentErrors[item.experiment_key] =
+          item.note ||
+          `Experiment '${item.experiment_key}' artifact is ${item.status} (${item.integrity.status}).`;
+        return;
+      }
+
+      try {
+        const detail = await fetchExperimentDetail(suiteId, item.experiment_key, options);
+        experiments[item.experiment_key] = detail;
+      } catch (err) {
+        experimentErrors[item.experiment_key] =
+          err instanceof Error ? err.message : `Failed to load experiment '${item.experiment_key}'.`;
       }
     }),
   );
 
   return {
     suite,
-    title:
-      suite === 'fever'
-        ? 'Authentic FEVER Held-Out Benchmark (N = 60)'
-        : 'Controlled Conflict & Temporal Scenarios (N = 9)',
-    datasetPath: suite === 'fever' ? 'data/processed/test.jsonl' : 'data/controlled/test.jsonl',
-    corpusInfo:
-      suite === 'fever'
-        ? '100 authentic Wikipedia abstracts (22.5% in-corpus coverage across 40 verifiable claims; zero synthetic passages).'
-        : '20 controlled synthetic passages testing opposing audits, temporal superseding, and ungrounded claims.',
-    summary,
     experiments,
-    unavailableFiles,
+    experimentErrors,
+  };
+}
+
+export interface ResearchBundle {
+  expandedBudgets: ExpandedBudgetsResponse | null;
+  expandedBudgetsError: string | null;
+  profiling: ProfilingResponse | null;
+  profilingError: string | null;
+}
+
+export async function loadResearchBundle(
+  options?: BenchmarkFetchOptions,
+): Promise<ResearchBundle> {
+  const [budgetsRes, profilingRes] = await Promise.allSettled([
+    fetchExpandedBudgets(options),
+    fetchProfilingReport(options),
+  ]);
+
+  return {
+    expandedBudgets: budgetsRes.status === 'fulfilled' ? budgetsRes.value : null,
+    expandedBudgetsError:
+      budgetsRes.status === 'rejected'
+        ? budgetsRes.reason instanceof Error
+          ? budgetsRes.reason.message
+          : 'Failed to load expanded budget evaluation.'
+        : null,
+    profiling: profilingRes.status === 'fulfilled' ? profilingRes.value : null,
+    profilingError:
+      profilingRes.status === 'rejected'
+        ? profilingRes.reason instanceof Error
+          ? profilingRes.reason.message
+          : 'Failed to load diagnostic profiling report.'
+        : null,
   };
 }

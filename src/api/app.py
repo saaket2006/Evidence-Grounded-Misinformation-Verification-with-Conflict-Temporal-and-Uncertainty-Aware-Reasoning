@@ -15,8 +15,10 @@ from src.api.dependencies import (
     get_cors_origins,
     init_concurrency_guard,
 )
+from src.api.benchmark_routes import benchmark_router
 from src.api.routes import router
 from src.api.schemas import ApiErrorResponse
+from src.evaluation.artifacts import ArtifactError
 from src.pipeline.lifecycle import (
     ModelLoadError,
     get_verifier,
@@ -108,6 +110,15 @@ def _register_exception_handlers(app: FastAPI) -> None:
         )
         return JSONResponse(status_code=503, content=err.model_dump())
 
+    @app.exception_handler(ArtifactError)
+    async def handle_artifact_error(_: Request, exc: ArtifactError):
+        err = ApiErrorResponse(
+            error_code=exc.error_code,
+            message=exc.message,
+            details=exc.details,
+        )
+        return JSONResponse(status_code=exc.status_code, content=err.model_dump())
+
     @app.exception_handler(Exception)
     async def handle_unexpected_error(_: Request, exc: Exception):
         logger.exception("Unhandled error during API request: %s", exc)
@@ -149,6 +160,7 @@ def create_app(
 
     _register_exception_handlers(app)
     app.include_router(router)
+    app.include_router(benchmark_router)
     return app
 
 
